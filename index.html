@@ -62,6 +62,15 @@ h2{font-size:17px;font-weight:600;letter-spacing:-.01em}
 .btn.p{background:var(--text);color:var(--surface)}
 .btn.s{background:transparent;color:var(--text-2);border:1.5px solid var(--line-2)}
 .btn.g{background:var(--line-green);color:var(--line-ink);font-size:16px;font-weight:600;padding:18px 20px}
+#error-line{margin-bottom:12px}
+.pending{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.pending:empty{display:none}
+.pending .ph{font-size:13px;font-weight:600;color:var(--text);text-align:center}
+.pending .pw{font-size:12.5px;color:var(--text-2);text-align:center}
+#request-items{margin:12px 0 0;padding:0;list-style:none;text-align:center;font-weight:600;line-height:1.8}
+#request-items:empty,#cards:empty{display:none}
+#cards{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+#request .btn+.btn{margin-top:12px}
 .btn.l{background:transparent;color:var(--text);border:1.5px solid var(--line-green);font-weight:500}
 .receipt{position:relative;background:var(--surface);border:1px solid var(--line-2);border-radius:14px}
 .receipt-rows{padding:3px 18px}
@@ -141,6 +150,8 @@ h1:focus{outline:none}
       <p class="sub" data-copy="homeNote"></p>
       <button id="line-connect" class="btn l mt-s" type="button" data-copy="lineConnect" hidden></button>
       <p id="line-connect-note" class="sub" data-copy="lineConnectNote" hidden></p>
+      <p id="line-privacy" class="sub" data-copy="linePrivacy" hidden></p>
+      <div id="pending" class="pending" aria-live="polite"></div>
     </section>
     <section id="camera" hidden aria-labelledby="camera-title">
       <h1 id="camera-title" tabindex="-1" data-copy="cameraTitle"></h1>
@@ -169,7 +180,23 @@ h1:focus{outline:none}
       <button id="line-link" class="btn g mt" type="button" data-copy="line"></button>
       <p id="line-note" class="sub" data-copy="lineNote"></p>
       <p id="received" class="note ok result-note" data-copy="receivedNote" hidden></p>
+      <div id="cards"></div>
+      <p id="trial" class="sub" data-copy="trialNote" hidden></p>
+      <div id="pending-result" class="pending" aria-live="polite"></div>
       <button class="btn s mt-s" data-home data-copy="scanAgain"></button>
+    </section>
+    <section id="request" hidden aria-labelledby="request-title">
+      <div class="error-body">
+        <div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v5l3 2"/></svg></div>
+        <h1 id="request-title" tabindex="-1"></h1>
+        <p id="request-body" class="sub"></p>
+        <ul id="request-items"></ul>
+        <p id="request-count" class="sub" aria-live="polite"></p>
+        <p id="request-note" class="note ok result-note" hidden></p>
+      </div>
+      <button id="request-check" class="btn p mt" type="button" hidden></button>
+      <button id="request-report" class="btn s" type="button" hidden></button>
+      <button class="btn s mt-s" data-home data-copy="back"></button>
     </section>
     <section id="error" hidden aria-labelledby="error-title">
       <div class="error-body">
@@ -177,6 +204,7 @@ h1:focus{outline:none}
         <h1 id="error-title" tabindex="-1" data-copy="errorTitle"></h1>
         <p class="sub copy" data-copy="errorBody"></p>
       </div>
+      <button id="error-line" class="btn l" type="button" data-copy="lineLogin" hidden></button>
       <button id="retry" class="btn p" data-copy="retry"></button>
       <a id="admin-link" class="btn g mt-s" target="_blank" rel="noopener noreferrer" data-copy="adminContact" hidden></a>
     </section>
@@ -188,7 +216,14 @@ h1:focus{outline:none}
 <script id="app-config">
   const CONFIG = {
     API_URL: 'https://beanhoundscan.mobile1234.site',
-    endpoints: {config: '/api/config', claim: '/api/claim', receive: '/api/claim/{id}/receive'},
+    endpoints: {config: '/api/config', claim: '/api/claim', receive: '/api/claim/{id}/receive',
+                request: '/api/cups/request/{token}', report: '/api/cups/request/{token}/report'},
+    // Cup points: a bill not yet in the POS Journal is checked again automatically at these
+    // seconds after the scan, then the customer chooses to wait or report. Request links are
+    // kept on this phone (localStorage) and in the address (?r=) so a refresh keeps the page.
+    cups: {autoCheckSeconds: [30, 60], tickMs: 1000, storeKey: 'beanhound.requests', cardsKey: 'beanhound.cards',
+           param: 'r', requestReasons: ['not_found', 'new_item', 'mismatch'],
+           messageReasons: ['delivery', 'no_cups', 'cup_expired', 'daily_limit']},
     fontUrl: 'https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=optional',
     locale: 'th-TH-u-ca-buddhist',
     currency: 'THB',
@@ -226,7 +261,7 @@ h1:focus{outline:none}
     // LINE Login runs through LIFF, so the SDK is a declared, server-gated dependency.
     // Nothing is fetched while the API reports line_login_enabled=false.
     line: {sdkUrl: 'https://static.line-scdn.net/liff/edge/2/sdk.js', sdkTimeoutMs: 15000,
-           tokenField: 'line_id_token', pictureProtocol: 'https:'},
+           tokenField: 'line_id_token', unavailableField: 'line_unavailable', unavailableValue: '1', pictureProtocol: 'https:'},
     messages: {
       title: 'รับแต้มจากใบเสร็จ | BEANHOUND',
       brand: 'BEANHOUND', byline: 'by Greyhound Café',
@@ -256,8 +291,33 @@ h1:focus{outline:none}
       lineConnectNote: 'เชื่อมบัญชีเพื่อให้แต้มผูกกับ LINE ของคุณ ไม่เชื่อมก็สแกนรับแต้มได้ตามปกติ',
       lineConnecting: 'กำลังเชื่อมบัญชี LINE…',
       lineConnectError: 'เชื่อมบัญชี LINE ไม่สำเร็จ สแกนรับแต้มต่อได้ตามปกติ',
+      lineLogin: 'เข้าสู่ระบบด้วย LINE',
+      lineRequiredNote: 'เข้าสู่ระบบ LINE ก่อนสแกนรับแต้ม เพื่อให้แต้มผูกกับ LINE ของคุณ',
+      lineRequiredTitle: 'เข้าสู่ระบบ LINE ก่อนรับแต้ม',
+      lineRequiredBody: 'สาขานี้รับแต้มผ่าน LINE กดปุ่มเข้าสู่ระบบด้วย LINE แล้วสแกนใบเสร็จอีกครั้ง',
+      linePrivacy: 'เราเก็บรหัสผู้ใช้ LINE และชื่อที่แสดง เพื่อใช้ตรวจสอบการรับแต้มเท่านั้น',
       linkedAs: 'เชื่อมกับบัญชี {name} แล้ว',
       linkedUnnamed: 'เชื่อมบัญชี LINE แล้ว',
+      trialNote: 'ระยะทดลองระบบ: 1 แก้ว = 1 แต้ม',
+      not_foundTitle: 'กำลังรอบิลเข้าระบบ',
+      not_foundBody: 'บิลจะเข้าระบบภายในประมาณ 1 นาทีหลังชำระเงิน ระบบจะตรวจให้อีกครั้งอัตโนมัติ',
+      not_foundStill: 'ยังไม่พบบิลนี้ รอ 1–2 นาทีแล้วกดตรวจอีกครั้ง หรือแจ้งปัญหาให้แอดมินตรวจสอบ',
+      new_itemTitle: 'บิลนี้มีเมนูใหม่',
+      new_itemBody: 'เมนูต่อไปนี้ยังไม่อยู่ในระบบ แจ้งคำขอแต้มได้เลย แอดมินจะตั้งค่าแล้วแต้มทั้งบิลจะรอคุณอยู่',
+      mismatchTitle: 'ยอดไม่ตรงกับบิลในระบบ',
+      mismatchBody: 'ยอดใน QR ไม่ตรงกับบิลที่ร้านบันทึกไว้ แจ้งคำขอให้แอดมินตรวจสอบได้',
+      rejectedTitle: 'คำขอนี้ไม่ผ่านการตรวจสอบ',
+      rejectedBody: 'แอดมินตรวจสอบคำขอนี้แล้ว หากมีข้อสงสัย กรุณาติดต่อพนักงาน',
+      countdown: 'ตรวจอีกครั้งอัตโนมัติใน {seconds} วินาที',
+      checkNow: 'รอ 1–2 นาที แล้วกดตรวจอีกครั้ง', checkAgain: 'ตรวจสถานะอีกครั้ง',
+      reportProblem: 'แจ้งปัญหา', reportRequest: 'แจ้งคำขอแต้ม',
+      reported: 'รับเรื่องแล้ว แอดมินจะตรวจสอบให้ แต้มของบิลนี้จะรอคุณอยู่ เปิดหน้านี้อีกครั้ง หรือสแกนใบเสร็จใบใหม่ด้วยมือถือเครื่องนี้ จะเห็นแต้มรอรับ',
+      checking: 'กำลังตรวจสอบบิล…', reporting: 'กำลังส่งคำขอ…',
+      pendingTitle: 'แต้มรอรับ', pendingClaim: 'รับแต้มบิล {bill} · {points} แต้ม',
+      pendingWaiting: 'รอแอดมินตรวจ {count} บิล', pendingCards: 'การ์ดที่ยังไม่ได้เปิด',
+      cardOpen: 'เปิดการ์ดที่ {n} · {points} แต้ม', cardsNote: 'บิลนี้ได้หลายการ์ด กดเปิดทีละการ์ดจนครบ',
+      deliveryTitle: 'บิลเดลิเวอรี', no_cupsTitle: 'บิลนี้ไม่มีแก้วที่นับแต้ม',
+      cup_expiredTitle: 'เกินเวลาสแกน', daily_limitTitle: 'ครบจำนวนบิลของวันนี้',
       retry: 'ลองอีกครั้ง', ready: '', initializing: 'กำลังเตรียมการสแกน…',
       openingCamera: 'กำลังเปิดกล้อง…', cameraFallback: 'ใช้การถ่ายรูปใบเสร็จแทนได้จากปุ่มด้านล่าง',
       decoding: 'กำลังอ่านใบเสร็จ…', submitting: 'กำลังตรวจสอบใบเสร็จ…',
@@ -1226,7 +1286,7 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
 <script id="app-main">
   'use strict';
   const $ = id => document.getElementById(id);
-  const state = {stream: null, timer: null, busy: false, generation: 0, ready: false, detector: null, controller: null, pending: null, liff: false};
+  const state = {stream: null, timer: null, busy: false, generation: 0, ready: false, detector: null, controller: null, pending: null, liff: false, lineRequired: [], lineLoading: null, request: null, requestTimer: null, shownCards: null};
   const base = $('base'), work = $('work');
   const baseContext = base.getContext('2d', {willReadFrequently: true});
   const workContext = work.getContext('2d', {willReadFrequently: true});
@@ -1244,18 +1304,20 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
   function setBusy(busy, message = 'ready') {
     state.busy = busy;
     document.querySelectorAll('button').forEach(button => { button.disabled = busy; });
-    $('start').disabled = busy || !state.ready;
+    $('start').disabled = busy || !state.ready || lineGate();
     document.querySelector('main').setAttribute('aria-busy', String(busy));
     setStatus(message);
   }
   function showScreen(name) {
     if (name !== 'camera') stopCamera();
-    for (const id of ['home', 'camera', 'result', 'error']) $(id).hidden = id !== name;
+    for (const id of ['home', 'camera', 'result', 'error', 'request']) $(id).hidden = id !== name;
     $(name).querySelector('h1, h2').focus({preventScroll: true});
     document.title = CONFIG.messages.title;
   }
   function showError(reason, details = {}) {
-    const kind = reason === 'already_received' ? 'alreadyReceived' : reason === 'duplicate' ? 'duplicate' : 'error';
+    const kind = reason === 'already_received' ? 'alreadyReceived' : reason === 'duplicate' ? 'duplicate'
+      : reason === 'line_required' ? 'lineRequired' : 'error';
+    $('error-line').hidden = !(reason === 'line_required' && state.liff);
     $('error-title').textContent = CONFIG.messages[kind + 'Title'];
     document.querySelector('#error .copy').textContent = CONFIG.messages[kind + 'Body'];
     if (reason === 'below_min' && Number.isFinite(details.amount) && Number.isFinite(details.minimum_amount)) {
@@ -1264,11 +1326,16 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
         .replace('{amount}', moneyFormat.format(details.amount))
         .replace('{minimum}', moneyFormat.format(details.minimum_amount));
     }
+    if (CONFIG.cups.messageReasons.includes(reason) && details.message) {
+      $('error-title').textContent = CONFIG.messages[reason + 'Title'];
+      document.querySelector('#error .copy').textContent = details.message;
+    }
     state.pending = null;
     setBusy(false);
     showScreen('error');
   }
   function reset() {
+    stopRequest();
     state.generation++;
     state.controller?.abort();
     stopCamera();
@@ -1278,6 +1345,7 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
     setBusy(false);
     showIdentity();
     showScreen('home');
+    renderPending();
     if (!state.ready) initialize();
   }
   async function timedFetch(url, options = {}, timeout = CONFIG.fetchTimeoutMs) {
@@ -1304,6 +1372,8 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
           }
         } catch { /* Invalid contact configuration does not block scanning. */ }
       }
+      state.lineRequired = remote.line_login_enabled && Array.isArray(remote.line_login_required)
+        ? remote.line_login_required.filter(code => typeof code === 'string') : [];
       CONFIG.etaxPattern = new RegExp(remote.etax_url_pattern, 'i');
       CONFIG.maxUploadBytes = Number(remote.max_upload_mb) * CONFIG.bytesPerMB;
       if (!Number.isFinite(CONFIG.maxUploadBytes) || CONFIG.maxUploadBytes <= 0) throw new Error('config');
@@ -1316,7 +1386,9 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
       state.ready = true;
       setBusy(false);
       // Scanning must not wait for the LINE SDK, so identity attaches on its own.
-      startLine(remote);
+      // Where every shop requires LINE, Start stays off until the SDK settles (lineGate).
+      state.lineLoading = startLine(remote);
+      openFromLink();
     } catch { state.ready = false; showError(); }
   }
   function loadScript(url) {
@@ -1338,8 +1410,11 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
   }
   function showIdentity() {
     const profile = linkedProfile();
-    $('line-connect').hidden = Boolean(profile);
-    $('line-connect-note').hidden = Boolean(profile);
+    $('line-connect').hidden = Boolean(profile) || !state.liff;
+    $('line-connect-note').hidden = Boolean(profile) || !state.liff;
+    $('line-connect-note').textContent = CONFIG.messages[state.lineRequired.includes('*') ? 'lineRequiredNote' : 'lineConnectNote'];
+    $('line-privacy').hidden = !state.liff;
+    $('start').disabled = state.busy || !state.ready || lineGate();
     $('linked').hidden = !profile;
     if (!profile) return;
     $('linked-name').textContent = profile.name
@@ -1364,7 +1439,18 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
       await liff.init({liffId: remote.line_liff_id});
       state.liff = true;
     } catch { state.liff = false; }
+    state.lineLoading = null;
     showIdentity();
+  }
+  function needsLine(shop) {
+    return state.lineRequired.includes('*') || state.lineRequired.includes(shop);
+  }
+  function lineGate() {
+    // Every shop requires LINE: wait for the SDK, then require a login. If LINE cannot load,
+    // scanning stays open and the claim is sent as 'LINE unavailable' (owner decision 22 Dec 2026).
+    if (!state.lineRequired.includes('*')) return false;
+    if (state.lineLoading) return true;
+    return state.liff && !liff.isLoggedIn();
   }
   function connectLine() {
     if (state.busy) return;
@@ -1496,29 +1582,49 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
     const form = new FormData();
     for (const [key, value] of Object.entries(parsed)) form.append(key, value);
     form.append('image', blob, CONFIG.uploadFilename);
+    if (state.lineLoading) await state.lineLoading;
+    if (generation !== state.generation) return;
     const token = identityToken();
     if (token) form.append(CONFIG.line.tokenField, token);
+    else if (needsLine(parsed.shop)) {
+      if (state.liff) { const failure = new Error('claim'); failure.reason = 'line_required'; throw failure; }
+      form.append(CONFIG.line.unavailableField, CONFIG.line.unavailableValue);
+    }
     const result = await timedFetch(CONFIG.API_URL + CONFIG.endpoints.claim, {method: 'POST', body: form});
     const body = await result.json();
     if (generation !== state.generation) return;
+    if (!body.ok && body.request_token && CONFIG.cups.requestReasons.includes(body.reason)) {
+      saveRequest(body.request_token);
+      setBusy(false);
+      showRequest(body.request_token, {kind: body.reason, waiting_for: body.reason, new_items: body.new_items,
+                                       status: body.request_status}, 0);
+      return;
+    }
     if (!result.ok || !body.ok) {
       const failure = new Error('claim');
       failure.reason = body.reason;
       failure.details = body;
       throw failure;
     }
+    showClaim(body);
+  }
+  function showClaim(body) {
     if (!body.claim_id || !body.claim_token) throw new Error('claim');
     state.pending = {id: body.claim_id, token: body.claim_token};
+    $('cards').replaceChildren();
+    state.shownCards = null;
+    $('trial').hidden = body.mode !== 'cups';
     $('points').textContent = numberFormat.format(body.points);
     $('bill-value').textContent = body.bill_no;
     $('shop-value').textContent = body.shop_name;
     $('date-value').textContent = dateFormat.format(new Date(body.date + CONFIG.dateSuffix));
     $('amount-value').textContent = moneyFormat.format(body.amount);
     $('capped').hidden = !body.capped;
-    setReceived(false);
+    setReceived(Boolean(body.reward_received));
     showIdentity();
     setBusy(false);
     showScreen('result');
+    renderPending();
   }
   function setReceived(done) {
     $('line-link').hidden = done;
@@ -1536,6 +1642,20 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
       if (!result.ok || !body.ok) throw new Error('receive');
       const url = new URL(body.line_url);
       if (url.protocol !== 'https:') throw new Error('link');
+      if (Array.isArray(body.cards) && body.cards.length > 1) {
+        // Several cards (more than one card's worth of cups): keep them on this phone and
+        // show one button each, so coming back from LINE still lists the cards not yet opened.
+        const cards = body.cards.map(card => ({points: card.points, url: safeUrl(card.url), opened: false}));
+        if (cards.some(card => !card.url)) throw new Error('link');
+        const claimId = state.pending.id;
+        storeCards(claimId, cards);
+        state.pending = null;
+        setReceived(true);
+        setBusy(false, 'received');
+        renderCards(claimId, cards);
+        renderPending();
+        return;
+      }
       // The server issues this link once per receipt. Drop the claim and its button
       // before leaving, so returning to this page from LINE, the back button or a
       // restored tab never offers it again. replace() also keeps this page out of
@@ -1547,6 +1667,173 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
     } catch {
       setBusy(false, 'receiveError');
     }
+  }
+  function safeUrl(value) {
+    try { const url = new URL(value); return url.protocol === 'https:' ? url.href : null; } catch { return null; }
+  }
+  function readStore(key, fallback) {
+    try { const value = JSON.parse(localStorage.getItem(key)); return value ?? fallback; } catch { return fallback; }
+  }
+  function writeStore(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* Private mode: the ?r= link still works. */ }
+  }
+  function saveRequest(token) {
+    const tokens = readStore(CONFIG.cups.storeKey, []).filter(item => item !== token);
+    writeStore(CONFIG.cups.storeKey, [token, ...tokens]);
+  }
+  function forgetRequest(token) {
+    writeStore(CONFIG.cups.storeKey, readStore(CONFIG.cups.storeKey, []).filter(item => item !== token));
+  }
+  function storeCards(id, cards) {
+    const all = readStore(CONFIG.cups.cardsKey, {});
+    all[id] = cards;
+    writeStore(CONFIG.cups.cardsKey, all);
+  }
+  function cardButton(id, card, index) {
+    const link = document.createElement('a');
+    link.className = card.opened ? 'btn s' : 'btn g';
+    link.href = card.url;
+    link.textContent = CONFIG.messages.cardOpen.replace('{n}', index + 1).replace('{points}', card.points);
+    link.addEventListener('click', () => {
+      const all = readStore(CONFIG.cups.cardsKey, {});
+      if (all[id]) { all[id][index].opened = true; writeStore(CONFIG.cups.cardsKey, all); }
+    });
+    return link;
+  }
+  function renderCards(id, cards) {
+    const note = document.createElement('p');
+    note.className = 'sub';
+    note.textContent = CONFIG.messages.cardsNote;
+    state.shownCards = String(id);
+    $('cards').replaceChildren(note, ...cards.map((card, index) => cardButton(id, card, index)));
+  }
+  function stopRequest() {
+    clearTimeout(state.requestTimer);
+    state.requestTimer = null;
+    state.request = null;
+    if (new URL(location.href).searchParams.has(CONFIG.cups.param)) {
+      const url = new URL(location.href);
+      url.searchParams.delete(CONFIG.cups.param);
+      history.replaceState(null, '', url.href);
+    }
+  }
+  function showRequest(token, info, checks = CONFIG.cups.autoCheckSeconds.length) {
+    clearTimeout(state.requestTimer);
+    const kind = info.status === 'rejected' ? 'rejected' : info.waiting_for || info.kind;
+    const reported = info.status === 'open' || info.status === 'approved';
+    const auto = kind === 'not_found' && checks < CONFIG.cups.autoCheckSeconds.length;
+    state.request = {token, kind};
+    const url = new URL(location.href);
+    url.searchParams.set(CONFIG.cups.param, token);
+    history.replaceState(null, '', url.href);
+    $('request-title').textContent = CONFIG.messages[kind + 'Title'] ?? CONFIG.messages.errorTitle;
+    $('request-body').textContent = kind === 'rejected' && info.note ? info.note
+      : CONFIG.messages[kind === 'not_found' && !auto ? 'not_foundStill' : kind + 'Body'] ?? '';
+    $('request-items').replaceChildren(...(kind === 'new_item' ? info.new_items ?? [] : []).map(name => {
+      const item = document.createElement('li'); item.textContent = name; return item;
+    }));
+    $('request-note').textContent = CONFIG.messages.reported;
+    $('request-note').hidden = !reported;
+    $('request-count').textContent = '';
+    $('request-report').textContent = CONFIG.messages[kind === 'not_found' ? 'reportProblem' : 'reportRequest'];
+    $('request-check').textContent = CONFIG.messages[kind === 'not_found' && !reported ? 'checkNow' : 'checkAgain'];
+    $('request-check').hidden = auto || kind === 'rejected';
+    $('request-report').hidden = auto || reported || kind === 'rejected';
+    if (kind === 'rejected') forgetRequest(token);
+    showScreen('request');
+    if (auto) {
+      const previous = checks ? CONFIG.cups.autoCheckSeconds[checks - 1] : 0;
+      countdown(token, CONFIG.cups.autoCheckSeconds[checks] - previous, checks);
+    }
+  }
+  function countdown(token, seconds, checks) {
+    if (state.request?.token !== token) return;
+    $('request-count').textContent = CONFIG.messages.countdown.replace('{seconds}', seconds);
+    if (seconds <= 0) { checkRequest(token, checks + 1); return; }
+    state.requestTimer = setTimeout(() => countdown(token, seconds - 1, checks), CONFIG.cups.tickMs);
+  }
+  async function fetchRequest(token) {
+    const result = await timedFetch(CONFIG.API_URL + CONFIG.endpoints.request.replace('{token}', encodeURIComponent(token)));
+    const body = await result.json();
+    if (!result.ok || !body.ok) throw new Error('request');
+    return body;
+  }
+  async function checkRequest(token, checks = CONFIG.cups.autoCheckSeconds.length) {
+    if (state.busy) return;
+    setBusy(true, 'checking');
+    try {
+      const body = await fetchRequest(token);
+      setBusy(false);
+      if (state.request && state.request.token !== token) return;
+      if (body.status === 'claimed' && body.claim) {
+        stopRequest();
+        if (body.claim.reward_received) forgetRequest(token);
+        showClaim(body.claim);
+        return;
+      }
+      showRequest(token, body, checks);
+    } catch { setBusy(false, 'receiveError'); }
+  }
+  function openFromLink() {
+    const token = new URL(location.href).searchParams.get(CONFIG.cups.param);
+    if (token) { saveRequest(token); checkRequest(token); } else renderPending();
+  }
+  async function reportRequest() {
+    if (state.busy || !state.request) return;
+    const token = state.request.token;
+    setBusy(true, 'reporting');
+    try {
+      const result = await timedFetch(CONFIG.API_URL + CONFIG.endpoints.report.replace('{token}', encodeURIComponent(token)),
+        {method: 'POST'});
+      const body = await result.json();
+      if (!result.ok || !body.ok) throw new Error('report');
+      saveRequest(token);
+      setBusy(false);
+      showRequest(token, {kind: state.request.kind, waiting_for: state.request.kind, status: body.status,
+                          new_items: [...$('request-items').children].map(item => item.textContent)});
+    } catch { setBusy(false, 'receiveError'); }
+  }
+  async function renderPending() {
+    const tokens = readStore(CONFIG.cups.storeKey, []);
+    const cards = readStore(CONFIG.cups.cardsKey, {});
+    const nodes = [];
+    for (const [id, list] of Object.entries(cards)) {
+      if (list.every(card => card.opened)) { delete cards[id]; continue; }
+      if (id === state.shownCards && !$('result').hidden) continue;
+      const head = document.createElement('p'); head.className = 'ph'; head.textContent = CONFIG.messages.pendingCards;
+      nodes.push(head, ...list.map((card, index) => cardButton(id, card, index)).filter((_, index) => !list[index].opened));
+    }
+    writeStore(CONFIG.cups.cardsKey, cards);
+    let waiting = 0;
+    for (const token of tokens) {
+      try {
+        const body = await fetchRequest(token);
+        if (body.status === 'claimed' && body.claim && !body.claim.reward_received) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'btn g';
+          button.textContent = CONFIG.messages.pendingClaim.replace('{bill}', body.bill_no).replace('{points}', body.claim.points);
+          button.addEventListener('click', () => { forgetRequest(token); showClaim(body.claim); });
+          nodes.push(button);
+        } else if (body.status === 'claimed' || body.status === 'rejected') {
+          if (body.status === 'claimed') forgetRequest(token);
+          else waiting++;
+        } else waiting++;
+      } catch { waiting++; }
+    }
+    if (waiting) {
+      const note = document.createElement('p'); note.className = 'pw';
+      note.textContent = CONFIG.messages.pendingWaiting.replace('{count}', waiting);
+      nodes.push(note);
+    }
+    if (nodes.length) {
+      const title = document.createElement('p'); title.className = 'ph'; title.textContent = CONFIG.messages.pendingTitle;
+      nodes.unshift(title);
+    }
+    const target = $('result').hidden ? $('pending') : $('pending-result');
+    $('pending').replaceChildren();
+    $('pending-result').replaceChildren();
+    target.replaceChildren(...nodes);
   }
   async function scanLive(generation) {
     if (generation !== state.generation || !state.stream || state.busy) return;
@@ -1597,10 +1884,13 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
   const font = document.createElement('link'); font.rel = 'stylesheet'; font.href = CONFIG.fontUrl; document.head.append(font);
   $('start').addEventListener('click', openCamera);
   $('line-connect').addEventListener('click', connectLine);
+  $('error-line').addEventListener('click', connectLine);
   $('photo').addEventListener('click', () => $('file').click());
   $('file').addEventListener('change', handlePhoto);
   $('retry').addEventListener('click', reset);
   $('line-link').addEventListener('click', receiveReward);
+  $('request-check').addEventListener('click', () => state.request && checkRequest(state.request.token));
+  $('request-report').addEventListener('click', reportRequest);
   document.querySelectorAll('[data-home]').forEach(button => button.addEventListener('click', reset));
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && state.stream) {
