@@ -327,6 +327,45 @@ tr.cups-option td{color:var(--muted)}
 .cups-req-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:var(--panel-pad)}
 @media (max-width:900px){.cups-req-grid{grid-template-columns:1fr}}
 #cups input[type=checkbox]{width:18px;height:18px;padding:0;flex:none;accent-color:var(--accent);cursor:pointer}
+
+/* ── Plain style (like the CM POS report pages): flat panels, small titles, dense tables, no helper prose ── */
+:root{--bg:#f4f4f4;--line:#d6d6d6;--table-line:#dcdcdc;--table-head:#f0ebe4;--table-stripe:#fafafa;--radius:4px;--control-radius:3px;
+ --heading:18px;--subheading:14px;--metric:20px;--control:32px;--panel-pad:12px;--gap:10px;--space:16px;--row-pad:6px;--cell-pad-x:10px;
+ --head-pad-y:7px;--metric-height:0px;--metric-pad:10px;--metric-icon:20px;--line-height:1.5;--text:13px;--small:12px;--mascot:34px}
+header{background:var(--accent);border-bottom:0;padding-top:calc(8px + var(--safe-top));padding-bottom:8px;color:var(--paper)}
+header .brand,header .byline{color:var(--paper)}header .byline{opacity:.8}
+header .brand-stamp{background:var(--paper);color:var(--accent)}
+header .header-actions button{min-height:30px;padding:4px 12px;background:transparent;color:var(--paper);border-color:#ffffff66}
+header .header-actions button:hover:not(:disabled){background:#ffffff26;border-color:var(--paper);color:var(--paper)}
+main{padding-top:4px}
+.views{width:100%;max-width:none;padding:0;gap:0;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;margin-bottom:var(--panel-pad)}
+.view-tab{border-radius:0;border:0;border-bottom:3px solid transparent;min-height:38px;padding:6px 16px;color:var(--muted)}
+.view-tab:hover:not(:disabled){background:transparent;border-color:transparent;border-bottom-color:var(--line);color:var(--ink)}
+.view-tab[aria-current=page],.view-tab[aria-current=page]:hover:not(:disabled){background:transparent;border-color:transparent;border-bottom-color:var(--accent);color:var(--accent);font-weight:600}
+.eyebrow,.summary-note,[data-copy=intro],[data-copy=crmIntro],[data-copy=cupsIntro],[data-copy=footer],#caption,
+.report-heading .panel-note[data-copy],#filter-note{display:none!important}
+.topline{margin-bottom:8px}
+h1{letter-spacing:0;margin:0}
+.report,.panel,.filters,.crm-filters,.metric,.cups-tabs{box-shadow:none}
+.report-head{padding:8px var(--panel-pad);background:var(--table-head);border-bottom-color:var(--line)}
+.report-head h2,.panel>h2{color:var(--accent);font-weight:600}
+.report-heading>.icon{display:none}
+.panel>h2{margin:-12px -12px 10px;padding:8px 12px;background:var(--table-head);border-bottom:1px solid var(--line)}
+.panel>h2 .icon{display:none}
+.metrics{grid-auto-rows:auto}
+.metric{padding:8px 12px}
+.metric>.icon{opacity:.6}
+button{min-height:var(--control);padding:4px 12px}
+input,select{padding:4px 8px}
+label{margin-bottom:3px}
+.table-scroll th{font-weight:600}
+.table-scroll td button,.table-scroll td .chip{min-height:26px;padding:2px 10px}
+.cups-tabs{padding:0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;gap:0}
+.cups-tabs .chip,.cups-tabs .chip[aria-pressed=true]{border-radius:0;border:0;border-bottom:3px solid transparent;background:transparent;min-height:34px;padding:4px 14px;color:var(--muted)}
+.cups-tabs .chip[aria-pressed=true],.cups-tabs .chip[aria-pressed=true]:hover:not(:disabled){border-bottom-color:var(--accent);color:var(--accent);font-weight:600;background:transparent}
+.cups-tabs .chip:hover:not(:disabled){background:transparent;border-bottom-color:var(--line)}
+.panel-note{color:var(--muted)}
+.cups-boxes{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:4px 14px}
 </style>
 </head>
 <body>
