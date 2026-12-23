@@ -299,6 +299,8 @@ button.chip[aria-pressed=true]{border-color:var(--accent);background:var(--accen
 .cups-filters{align-items:start}
 .cups-shops{flex:3;min-width:280px;border:0;padding:0;margin:0}
 .cups-shops legend{margin-bottom:6px}
+.staff-code{font-size:18px;font-weight:600;margin-top:10px}
+.staff-code:empty{display:none}
 .cups-boxes{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:8px}
 .cups-check{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:var(--small)}
 .cups-check input{width:18px;height:18px;flex:none}
@@ -486,6 +488,12 @@ label{margin-bottom:3px}
    </div>
    <p class="panel-note" data-copy="cupsFieldsNote"></p>
   </div>
+  <div class="panel crm-section" id="staff-codes"><h2 data-copy="staffTitle"></h2><p class="panel-note" data-copy="staffNote"></p>
+   <div class="cups-fields"><div><label for="staff-shop" data-copy="staffShop"></label><select id="staff-shop"></select></div></div>
+   <p id="staff-state" class="panel-note"></p>
+   <div class="cups-row"><button type="button" id="staff-issue"></button><button type="button" class="secondary" id="staff-revoke" data-copy="staffRevoke" hidden></button></div>
+   <p id="staff-code" role="status" class="staff-code"></p>
+  </div>
   <section class="report crm-section" aria-labelledby="cups-log-title">
    <div class="report-head"><div class="report-heading"><span class="icon" data-icon="clock" aria-hidden="true"></span><div><h2 id="cups-log-title" data-copy="cupsLogTitle"></h2><p class="panel-note" id="cups-log-note"></p></div></div></div>
    <div id="cups-log-table"></div>
@@ -662,7 +670,7 @@ CONFIG.cups={
  pulls:{realtime:'Real Time',closed:'ปิดวัน',items:'รายการสินค้า'},
  triggers:{cron:'อัตโนมัติ',admin:'กดจากหน้านี้',test:'ทดสอบ'},
  searchDelayMs:300,
- editorKey:'beanhound.admin.editor',
+ editorKey:'beanhound.admin.editor',staffShop:'2017',
  reqScopes:{active:'รอดำเนินการ',all:'ทั้งหมด (ล่าสุด)'},
  reqKinds:{not_found:'ยังไม่พบบิล',new_item:'เมนูใหม่',mismatch:'ยอดไม่ตรง'},
  reqStatuses:{waiting:'ลูกค้ายังไม่กดแจ้ง',open:'รอตรวจ',approved:'อนุมัติแล้ว (รอลูกค้ารับ)',claimed:'ลูกค้ารับแต้มแล้ว',rejected:'ปฏิเสธ'},
@@ -697,6 +705,9 @@ Object.assign(CONFIG.messages,{
  cupsRuleSaved:'บันทึกกติกาแล้ว',
  cupsTabRequests:'คำขอจากลูกค้า',
  cupsPointsTitle:'ให้แต้มตามแก้ว (ขั้นที่ 2)',cupsPointsNote:'สาขาที่ติ๊กจะให้แต้ม 1 แก้ว = 1 แต้ม ทันทีที่ลูกค้าสแกน (การ์ดละไม่เกิน 10 แต้ม เพดาน 20 แก้วต่อบิล) · สาขาที่ไม่ติ๊กใช้แต้มตามยอดเงินแบบเดิม · ยกเลิกติ๊กเพื่อกลับแบบเดิมได้ทันที',
+ staffTitle:'รหัสพนักงานหน้าร้าน',staffNote:'พนักงานใช้รหัสสาขากับรหัส 8 หลักนี้เข้าหน้า /Staff/ ดูบิลของสาขาตัวเองได้อย่างเดียว ดู CRM หรือแก้อะไรไม่ได้',
+ staffShop:'สาขา',staffNone:'สาขานี้ยังไม่มีรหัส พนักงานจึงยังเข้าไม่ได้',staffHas:'มีรหัสแล้ว สร้างเมื่อ {when}',staffIssue:'สร้างรหัส',staffReissue:'เปลี่ยนรหัสใหม่',staffRevoke:'ยกเลิกรหัส',
+ staffShow:'รหัสสาขา {shop} คือ {code} จดไว้ตอนนี้ ระบบจะไม่แสดงอีก',staffRevoked:'ยกเลิกรหัสสาขา {shop} แล้ว',staffConfirm:'มือถือทุกเครื่องของสาขา {shop} จะออกจากระบบ ทำต่อไหม',
  cupsPointsShops:'สาขาที่ให้แต้มตามแก้ว',cupsWindow:'ต้องสแกนภายใน (ชั่วโมงหลังซื้อ, 0 = ไม่จำกัด)',cupsDaily:'จำกัดบิลต่อบัญชี LINE ต่อวัน (0 = ไม่จำกัด)',
  cupsDelivery:'บิลเดลิเวอรี (Grab, LINE MAN, Robinhood) ได้แต้ม',
  cupsFieldsNote:'จำกัดต่อบัญชี LINE ใช้ได้เมื่อเปิด LINE Login เท่านั้น · คำขอที่แอดมินอนุมัติไม่ติดเวลาสแกน เพราะความล่าช้ามาจากระบบ',
@@ -1308,7 +1319,7 @@ renderAttachments();
 <script id="app-cups">
 // ── Cup counting (step 1) ──────────────────────────────────────────────────
 const CU=CONFIG.cups;
-const cup={loaded:false,meta:null,tab:'bills',generation:0,bills:null,items:null,picked:new Set(),detail:null,timer:0,requests:null,request:null,image:null,blocking:false};
+const cup={loaded:false,meta:null,staff:{},tab:'bills',generation:0,bills:null,items:null,picked:new Set(),detail:null,timer:0,requests:null,request:null,image:null,blocking:false};
 const cupStateKeys=Object.keys(CU.states);
 
 const tableName=name=>copy('cupsTableOf',{name});
@@ -1317,6 +1328,7 @@ function cupsReset(){
  for(const id of ['cups-shop-boxes','cups-kpis','cups-bill-table','cups-detail-body','cups-item-table','cups-shop-table','cups-log-table','cups-dept','cups-item-shop','cups-scope','cups-state'])$(id).replaceChildren();
  for(const id of ['cups-last','cups-bills-note','cups-items-note','cups-log-note','cups-picked'])$(id).textContent='';
  $('cups-detail').hidden=true;$('cups-error').hidden=true;
+ cup.staff={};$('staff-shop').replaceChildren();$('staff-code').textContent='';$('staff-state').textContent='';
  cup.requests=null;cup.request=null;showCupBlock([]);$('cups-req-detail').hidden=true;$('cups-req-count').textContent='';
  if(cup.image){URL.revokeObjectURL(cup.image);cup.image=null;}
 }
@@ -1332,7 +1344,7 @@ async function cupsStart(){
   await loadCupRequests();
  }catch(error){cupsError(error);}
 }
-async function cupsMeta(){const meta=await cupsJson('/meta');cup.meta=meta;renderCupsMeta();return meta;}
+async function cupsMeta(){const meta=await cupsJson('/meta');cup.meta=meta;renderCupsMeta();loadStaffCodes();return meta;}
 function enabledShops(){return (cup.meta?.shops||[]).filter(shop=>shop.enabled);}
 function shopName(code){return (cup.meta?.shops||[]).find(shop=>shop.shop_code===code)?.shop_name||code;}
 function renderCupsMeta(){
@@ -1471,6 +1483,29 @@ async function setCupItems(codes,value,signed=false){
 }
 
 // ── Shops, rules and pull log ──
+// ── Staff codes: one per branch, shown once ──
+async function loadStaffCodes(){
+ const generation=cup.generation;
+ try{const body=await cupsJson('/staff-codes');if(generation!==cup.generation||!cup.meta)return;cup.staff=body.codes||{};}catch{return;}
+ const picked=$('staff-shop').value,shops=enabledShops();
+ $('staff-shop').replaceChildren(...shops.map(shop=>option(shop.shop_code,shop.shop_code+' '+shop.shop_name)));
+ $('staff-shop').value=shops.some(shop=>shop.shop_code===picked)?picked:shops.some(shop=>shop.shop_code===CU.staffShop)?CU.staffShop:shops[0]?.shop_code||'';
+ renderStaffCode();
+}
+function renderStaffCode(){
+ const at=cup.staff[$('staff-shop').value];
+ $('staff-state').textContent=at?copy('staffHas',{when:when(at)}):copy('staffNone');
+ $('staff-issue').textContent=copy(at?'staffReissue':'staffIssue');$('staff-issue').disabled=!$('staff-shop').value;$('staff-revoke').hidden=!at;
+}
+async function setStaffCode(action){
+ const shop=$('staff-shop').value;if(!shop||(cup.staff[shop]&&!confirm(copy('staffConfirm',{shop}))))return;
+ $('staff-code').textContent='';
+ try{
+  const body=await cupsPost('/staff-codes',{shop_code:shop,action});
+  if(body.code)cup.staff[shop]=Date.now()/1000;else delete cup.staff[shop];
+  renderStaffCode();$('staff-code').textContent=body.code?copy('staffShow',{shop,code:body.code}):copy('staffRevoked',{shop});
+ }catch(error){status(error.message,true);}
+}
 function renderCupShops(){
  $('cups-shop-table').replaceChildren(dataTable([
   [copy('colPull'),shop=>{const box=node('input',{type:'checkbox','aria-label':shop.shop_code,disabled:!shop.active,onchange:event=>setCupShop(shop,event.target)});box.checked=!!shop.enabled;return box;}],
@@ -1639,6 +1674,9 @@ $('cups-bulk-no').addEventListener('click',()=>setCupItems([...cup.picked],false
 $('cups-bulk-reset').addEventListener('click',()=>setCupItems([...cup.picked],null));
 $('cups-count-free').addEventListener('change',async event=>{try{await cupsPost('/settings',{count_free:event.target.checked});status(copy('cupsRuleSaved'));if(cup.bills)await loadCupBills();}catch(error){event.target.checked=!event.target.checked;status(error.message,true);}});
 $('cups-pull').addEventListener('click',pullCupsNow);
+$('staff-shop').addEventListener('change',()=>{$('staff-code').textContent='';renderStaffCode();});
+$('staff-issue').addEventListener('click',()=>setStaffCode('issue'));
+$('staff-revoke').addEventListener('click',()=>setStaffCode('revoke'));
 $('cups-retry').addEventListener('click',cupsStart);
 renderPicked();
 </script>

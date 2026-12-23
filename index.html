@@ -4,8 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
-<meta name="theme-color" content="#151518" media="(prefers-color-scheme:dark)">
+<meta name="theme-color" content="#6a452b">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -20,6 +19,8 @@
   --line:#e4e4e7;--line-2:#d4d4d8;
   --ok:#0f7a4d;--ok-bg:#e8f5ee;--bad:#b4231f;--bad-bg:#fdeceb;
   --line-green:#06C755;--line-ink:#04361a;
+  --brown:#6a452b;--ink:#241710;--sun:#ffd469;--sun-soft:#ffedc0;--link:#6a452b;
+  --done:#1f5c3a;--todo:#8a4300;--alert:#a8281f;--bar:#ddd5ce;--band:#f0ece8;
   --safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);
   --safe-left:env(safe-area-inset-left,0px);--safe-right:env(safe-area-inset-right,0px);
 }
@@ -29,6 +30,7 @@
   --line:#27272b;--line-2:#3a3a40;
   --ok:#4ade80;--ok-bg:#0e2a1c;--bad:#f87171;--bad-bg:#2c1413;
   --line-green:#3ee27f;--line-ink:#04240f;
+  --sun-soft:#3a2c12;--link:#f0c9a8;--done:#4ade80;--todo:#ffc46b;--alert:#f87171;--bar:#3a3a40;--band:#0c0c0e;
 }}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{font-family:'Prompt',-apple-system,sans-serif;background:var(--bg);color:var(--text);
@@ -36,10 +38,11 @@ body{font-family:'Prompt',-apple-system,sans-serif;background:var(--bg);color:va
 .svgic{width:1em;height:1em;fill:currentColor;display:inline-block;vertical-align:-.14em;flex-shrink:0}
 .app{width:100%;max-width:430px;min-height:100vh;min-height:100dvh;background:var(--surface);
   display:flex;flex-direction:column;box-shadow:0 0 40px rgba(0,0,0,.07)}
-.top{border-bottom:1px solid var(--line);
-  padding:calc(16px + var(--safe-top)) calc(20px + var(--safe-right)) 16px calc(20px + var(--safe-left))}
-.top b{font-size:13px;font-weight:700;letter-spacing:.16em;display:block}
-.top span{font-size:9px;letter-spacing:.1em;color:var(--text-3);margin-top:3px;display:block}
+.top{background:var(--brown);color:#fff;display:flex;align-items:center;gap:9px;
+  padding:calc(10px + var(--safe-top)) calc(16px + var(--safe-right)) 10px calc(16px + var(--safe-left))}
+.top svg{width:30px;height:30px;flex:none}
+.top b{font-size:18px;font-weight:600;line-height:1.25;display:block}
+.top span{font-size:12px;color:#f0e2d6;display:block}
 main{flex:1;padding:24px calc(20px + var(--safe-right)) calc(40px + var(--safe-bottom)) calc(20px + var(--safe-left))}
 .scr{display:none}.scr.on{display:block;animation:in .28s cubic-bezier(.2,.8,.2,1)}
 @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -55,11 +58,13 @@ h2{font-size:17px;font-weight:600;letter-spacing:-.01em}
 .row+.row{border-top:1px solid var(--line)}
 .row .k{color:var(--text-2);font-size:13px;flex-shrink:0}
 .row .v{font-weight:500;text-align:right}
-.btn{width:100%;border:none;border-radius:50px;padding:17px 20px;font-family:inherit;font-size:15px;
+.btn{width:100%;border:none;border-radius:10px;padding:17px 20px;font-family:inherit;font-size:15px;
   font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;
   text-decoration:none;transition:transform .12s cubic-bezier(.2,.8,.2,1)}
 .btn:active{transform:scale(.96)}
-.btn.p{background:var(--text);color:var(--surface)}
+.btn.p{background:var(--sun);color:var(--ink);font-weight:600}
+#start{min-height:68px;font-size:20px}
+#start svg{width:28px;height:28px;flex:none}
 .btn.s{background:transparent;color:var(--text-2);border:1.5px solid var(--line-2)}
 .btn.g{background:var(--line-green);color:var(--line-ink);font-size:16px;font-weight:600;padding:18px 20px}
 #error-line{margin-bottom:12px}
@@ -88,14 +93,11 @@ noscript .nojs{display:block;margin:24px 0;padding:16px 18px;border:1px solid va
   color:var(--text-3);text-align:center;padding:14px 0;cursor:pointer;text-decoration:underline;
   text-underline-offset:3px}
 .mt{margin-top:22px}.mt-s{margin-top:12px}
-.hero{text-align:center;padding:30px 0 12px}
-.heroic{width:88px;height:88px;border-radius:26px;background:var(--surface-2);
-  display:grid;place-items:center;margin:0 auto 24px;font-size:38px;color:var(--text)}
 .cam{position:relative;width:100%;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#0a0a0a}
 .cam video{width:100%;height:100%;object-fit:cover;display:block}
 .cam canvas{display:none}
 .frame{position:absolute;inset:13%;border-radius:16px;box-shadow:0 0 0 100vmax rgba(0,0,0,.5);pointer-events:none}
-.frame::before,.frame::after{content:'';position:absolute;width:36px;height:36px;border:3px solid #fff}
+.frame::before,.frame::after{content:'';position:absolute;width:40px;height:40px;border:5px solid var(--sun)}
 .frame::before{top:-2px;left:-2px;border-right:0;border-bottom:0;border-radius:14px 0 0 0}
 .frame::after{bottom:-2px;right:-2px;border-left:0;border-top:0;border-radius:0 0 14px 0}
 .sl{position:absolute;left:13%;right:13%;height:2px;background:#fff;opacity:.9;
@@ -122,9 +124,9 @@ h1,.sub{white-space:pre-line}
 button:disabled{opacity:.55;cursor:wait}
 :focus-visible{outline:3px solid var(--ok);outline-offset:4px}
 h1:focus{outline:none}
-.heroic svg{width:38px;height:38px}
 .row .v{overflow-wrap:anywhere;min-width:0}
-.result-tag{text-align:center;padding:2px 0 14px}
+.result-tag{text-align:center;padding:2px 0 0}
+#result .receipt{margin-top:18px}
 .result-tag h1{font-size:17px;margin-top:12px}
 .points-label{text-align:center;margin-bottom:12px}
 .result-note{margin-top:16px}
@@ -132,26 +134,82 @@ h1:focus{outline:none}
 .error-body .copy{max-width:290px;margin:9px auto 0}
 .ring svg{width:32px;height:32px}
 #status{font-size:13px;color:var(--text-2);text-align:center;margin-top:16px;line-height:1.7}
+.howto{margin:-24px calc(-20px - var(--safe-right)) 0 calc(-20px - var(--safe-left));background:var(--ink)}
+.howto .pic{position:relative;aspect-ratio:16/9;background:var(--brown)}
+.howto video{width:100%;height:100%;object-fit:cover;display:block}
+.howto .play{position:absolute;inset:0;width:100%;border:0;background:transparent;cursor:pointer;display:grid;place-items:center}
+.howto .play:focus-visible{outline-color:var(--sun);outline-offset:-5px}
+.howto .play i{width:66px;height:66px;border-radius:50%;background:var(--sun);color:var(--ink);display:grid;place-items:center}
+.howto .play.on i{visibility:hidden}
+.howto .play svg{width:30px;height:30px}
+.howto .off{width:100%;min-height:48px;border:0;background:var(--ink);color:#fff;font:inherit;font-size:14.5px;cursor:pointer}
+.howto .off:focus-visible{outline-color:var(--sun);outline-offset:-4px}
+.textbtn{display:block;width:100%;min-height:44px;border:0;background:none;color:var(--link);font:inherit;font-size:14.5px;font-weight:500;
+  text-align:center;text-decoration:underline;text-underline-offset:4px;cursor:pointer;line-height:44px}
+#home h1{margin-top:20px}
+.band{margin:20px calc(-20px - var(--safe-right)) 0 calc(-20px - var(--safe-left));border-top:8px solid var(--band);padding-top:12px}
+.band h2{padding:0 calc(20px + var(--safe-left)) 4px}
+.bill{width:100%;min-height:68px;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;
+  display:grid;grid-template-columns:minmax(0,1fr) 128px 16px;gap:10px;align-items:center;padding:9px calc(20px + var(--safe-right)) 9px calc(20px + var(--safe-left))}
+.bill:focus-visible{outline-offset:-3px}
+.bill>span>*{display:block}
+.bill .no{font-size:18px;font-weight:600;color:var(--link);text-decoration:underline;text-underline-offset:3px;font-variant-numeric:tabular-nums}
+.bill .meta{font-size:13.5px;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bill .say{font-size:13.5px;font-weight:600;white-space:nowrap}
+.bill svg{width:16px;height:16px;color:var(--text-2)}
+.bar{display:grid!important;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:5px}
+.bar i{height:7px;border-radius:2px;background:var(--bar)}.bar .ok{background:#2f8a57}.bar .now{background:#f2a900}
+.t-done{color:var(--done)}.t-todo{color:var(--todo)}.t-alert{color:var(--alert)}
+#bills h1{text-align:left}#bills .sub{text-align:left;margin-top:2px}
+.find{width:100%;height:48px;margin-top:12px;padding:0 14px;border:1px solid #8d7a6c;border-radius:8px;background:var(--surface);color:var(--text);font:inherit;font-size:16px}
+.tabs{display:flex;margin:6px calc(-20px - var(--safe-right)) 0 calc(-20px - var(--safe-left));padding:0 12px;border-bottom:1px solid var(--line-2)}
+.tabs button{flex:1 1 auto;min-height:46px;border:0;background:none;color:var(--text-2);font:inherit;font-size:14.5px;white-space:nowrap;cursor:pointer}
+.tabs button[aria-pressed=true]{color:var(--link);font-weight:600;box-shadow:inset 0 -3px 0 var(--link)}
+.rows{margin:0 calc(-20px - var(--safe-right)) 0 calc(-20px - var(--safe-left))}
+.empty{padding:26px 20px 12px;font-size:14.5px;line-height:1.7;color:var(--text-2)}
+.next{margin:14px 0 0;padding:12px 14px;border-radius:8px;background:var(--sun-soft);font-size:13.5px;line-height:1.6}
+.next b{display:block;font-size:17px;font-weight:600}.next.over{background:var(--ok-bg)}
+.steps{list-style:none;padding:18px 0 0}
+.steps li{display:grid;grid-template-columns:28px 1fr;column-gap:12px;min-height:44px;position:relative;font-size:15px;line-height:28px}
+.steps li:last-child{min-height:28px}
+.steps i{width:28px;height:28px;border-radius:50%;border:3px solid #8d7a6c;display:grid;place-items:center;font-style:normal;font-size:13px;line-height:1;font-weight:600;background:var(--surface);z-index:1}
+.steps li:not(:last-child)::after{content:'';position:absolute;left:12.5px;top:28px;bottom:0;width:3px;background:var(--bar)}
+.steps .ok i{background:#1f5c3a;border-color:#1f5c3a;color:#fff}.steps li.ok:not(:last-child)::after{background:#1f5c3a}
+.steps .now{font-weight:600}.steps .now i{background:#f2a900;border-color:#f2a900;color:var(--ink)}
+.nav{position:sticky;bottom:0;z-index:2;display:grid;grid-template-columns:1fr 1fr;background:var(--surface);border-top:1px solid var(--line-2);padding-bottom:var(--safe-bottom)}
+.nav button{min-height:58px;border:0;background:none;color:var(--text);font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+.nav button[aria-current]{background:var(--brown);color:#fff}
+.nav button:focus-visible{outline-offset:-5px}.nav button[aria-current]:focus-visible{outline-color:var(--sun)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="app">
-  <header class="top"><b data-copy="brand"></b><span data-copy="byline"></span></header>
+  <header class="top"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m22.118,5c-.51,0-.978-.3-1.19-.764-.345-.751-1.157-1.236-2.07-1.236h-.858V.941c0-.3-.144-.588-.386-.77-.236-.177-.531-.232-.81-.153-1.046.302-1.805,1.346-1.805,2.481v1.756l-.994,2.754c-.214.593-.781.991-1.411.991l-5.101.003c-1.707,0-3.234.784-4.243,2.008-.393-.233-2.255-1.498-2.255-4.512,0-.276-.224-.5-.5-.5S-.003,5.224-.003,5.5C-.003,8.91,2.041,10.44,2.688,10.839c-.439.79-.69,1.699-.69,2.665l.002,8.002c0,1.377,1.122,2.498,2.499,2.498s2.499-1.121,2.499-2.499v-3.506l7.003-.003v3.505c0,1.378,1.121,2.499,2.505,2.499s2.499-1.121,2.499-2.499l-.008-3.411,1.23-6.681c.044-.237.25-.409.492-.409,1.81,0,3.283-1.473,3.283-3.283v-.717c0-1.467-1.125-2-1.882-2Zm.882,2.717c0,1.259-1.024,2.283-2.283,2.283-.724,0-1.344.517-1.475,1.229l-1.239,6.771v3.501c0,.826-.672,1.499-1.505,1.499-.826,0-1.499-.672-1.499-1.499v-4.006c0-.133-.053-.26-.146-.354s-.221-.146-.354-.146h0l-8.003.004c-.276,0-.5.224-.5.5v4.006c0,.826-.672,1.499-1.499,1.499s-1.498-.672-1.499-1.498l-.002-8.002c0-2.48,2.017-4.5,4.498-4.501l5.101-.003c1.049,0,1.994-.664,2.351-1.651l1.023-2.836c.02-.055.03-.112.03-.17v-1.843c0-.689.465-1.342,1-1.559v2.559c0,.276.224.5.5.5h1.358c.515,0,.981.262,1.161.652.375.819,1.199,1.348,2.099,1.348.147,0,.882.048.882,1v.717Z"/></svg><div><b data-copy="brand"></b><span data-copy="byline"></span></div></header>
   <main>
     <noscript><p class="nojs">กรุณาเปิด JavaScript เพื่อสแกนใบเสร็จ</p></noscript>
     <section id="home" aria-labelledby="home-title">
-      <div class="hero">
-        <div class="heroic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 2h7v7H2zM15 2h7v7h-7zM2 15h7v7H2zM15 15h3v3h4v4h-7z"/></svg></div>
-        <h1 id="home-title" tabindex="-1" data-copy="homeTitle"></h1>
-        <p class="sub" data-copy="homeBody"></p>
+      <div id="howto" class="howto" hidden>
+        <div class="pic"><video id="howto-video" muted playsinline preload="metadata"></video><button id="howto-play" class="play" type="button"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l14 8-14 8z"/></svg></i></button></div>
+        <button id="howto-off" class="off" type="button" data-copy="videoOff"></button>
       </div>
-      <button id="start" class="btn p mt" data-copy="start" disabled></button>
+      <h1 id="home-title" tabindex="-1" data-copy="homeTitle"></h1>
+      <button id="start" class="btn p mt-s" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M2 2h7v7H2zM15 2h7v7h-7zM2 15h7v7H2zM15 15h3v3h4v4h-7z"/></svg><span data-copy="start"></span></button>
       <p class="sub" data-copy="homeNote"></p>
+      <button id="howto-on" class="textbtn" type="button" data-copy="videoOn" hidden></button>
       <button id="line-connect" class="btn l mt-s" type="button" data-copy="lineConnect" hidden></button>
       <p id="line-connect-note" class="sub" data-copy="lineConnectNote" hidden></p>
       <p id="line-privacy" class="sub" data-copy="linePrivacy" hidden></p>
       <div id="pending" class="pending" aria-live="polite"></div>
+      <div id="todo" class="band" hidden><h2 id="todo-title"></h2><div id="todo-rows"></div></div>
+    </section>
+    <section id="bills" hidden aria-labelledby="bills-title">
+      <h1 id="bills-title" tabindex="-1" data-copy="billsTitle"></h1>
+      <p class="sub" data-copy="billsNote"></p>
+      <input id="bills-find" class="find" type="search" autocomplete="off" enterkeyhint="search">
+      <div id="bills-tabs" class="tabs"></div>
+      <div id="bills-rows" class="rows"></div>
+      <a class="textbtn mt-s" href="Staff/" data-copy="staffLink"></a>
     </section>
     <section id="camera" hidden aria-labelledby="camera-title">
       <h1 id="camera-title" tabindex="-1" data-copy="cameraTitle"></h1>
@@ -162,6 +220,13 @@ h1:focus{outline:none}
     </section>
     <section id="result" hidden aria-labelledby="result-title">
       <div class="result-tag"><span class="tag ok" data-copy="resultTag"></span><h1 id="result-title" tabindex="-1" data-copy="resultTitle"></h1></div>
+      <p id="next" class="next"></p>
+      <p id="linked" class="linked" hidden><img id="linked-avatar" alt=""><span id="linked-name"></span></p>
+      <button id="line-link" class="btn g mt-s" type="button"></button>
+      <p id="line-note" class="sub" data-copy="lineNote"></p>
+      <p id="received" class="note ok result-note" data-copy="receivedNote" hidden></p>
+      <div id="cards"></div>
+      <ol id="steps" class="steps"></ol>
       <div class="receipt">
         <dl class="receipt-rows">
           <div class="row"><dt class="k" data-copy="bill"></dt><dd class="v" id="bill-value"></dd></div>
@@ -176,11 +241,6 @@ h1:focus{outline:none}
           <p id="capped" class="note ok result-note" data-copy="capped" hidden></p>
         </div>
       </div>
-      <p id="linked" class="linked" hidden><img id="linked-avatar" alt=""><span id="linked-name"></span></p>
-      <button id="line-link" class="btn g mt" type="button" data-copy="line"></button>
-      <p id="line-note" class="sub" data-copy="lineNote"></p>
-      <p id="received" class="note ok result-note" data-copy="receivedNote" hidden></p>
-      <div id="cards"></div>
       <p id="trial" class="sub" data-copy="trialNote" hidden></p>
       <div id="pending-result" class="pending" aria-live="polite"></div>
       <button class="btn s mt-s" data-home data-copy="scanAgain"></button>
@@ -210,6 +270,7 @@ h1:focus{outline:none}
     </section>
     <p id="status" role="status" aria-live="polite"></p>
   </main>
+  <nav class="nav" id="nav"><button type="button" data-tab="home" data-copy="navScan"></button><button type="button" data-tab="bills" data-copy="navBills"></button></nav>
   <input id="file" type="file" capture="environment" hidden>
   <canvas id="base" hidden></canvas><canvas id="work" hidden></canvas>
 </div>
@@ -224,7 +285,12 @@ h1:focus{outline:none}
     cups: {autoCheckSeconds: [30, 60], tickMs: 1000, storeKey: 'beanhound.requests', cardsKey: 'beanhound.cards',
            param: 'r', requestReasons: ['not_found', 'new_item', 'mismatch'],
            messageReasons: ['delivery', 'no_cups', 'cup_expired', 'daily_limit']},
-    fontUrl: 'https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=optional',
+    // Bills scanned on this phone. A bill still waiting for step 3 keeps its receive token, so the
+    // customer can come back and finish; the token is dropped as soon as the reward link is issued.
+    bills: {storeKey: 'beanhound.bills', max: 30, home: 3},
+    // Silent clip with on-screen captions; 'hidden' holds the date it was closed for.
+    video: {src: 'media/how-to-customer.mp4', poster: 'media/how-to-customer.jpg', hiddenKey: 'beanhound.video.hidden'},
+    fontUrl: 'Admin/fonts/prompt.css',
     locale: 'th-TH-u-ca-buddhist',
     currency: 'THB',
     dateOptions: {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Bangkok'},
@@ -264,15 +330,24 @@ h1:focus{outline:none}
            tokenField: 'line_id_token', unavailableField: 'line_unavailable', unavailableValue: '1', pictureProtocol: 'https:'},
     messages: {
       title: 'รับแต้มจากใบเสร็จ | BEANHOUND',
-      brand: 'BEANHOUND', byline: 'by Greyhound Café',
-      homeTag: 'ความสุขในทุกแก้ว', homeTitle: 'สแกนใบเสร็จ\nเพื่อรับแต้ม',
-      homeBody: 'เก็บแต้มจากแก้วโปรดของคุณ\nเพียงสแกนใบเสร็จ แล้วรับแต้มบน LINE',
+      brand: 'Beanhound', byline: 'by Greyhound Café',
+      homeTag: 'ความสุขในทุกแก้ว', homeTitle: 'สแกนใบเสร็จเพื่อรับแต้ม',
       start: 'สแกน QR บนใบเสร็จ', homeNote: 'เตรียมใบเสร็จให้เห็นทั้งใบและ QR ชัดเจน',
+      videoOff: 'ปิดวิดีโอ วันนี้ไม่ต้องแสดงอีก', videoOn: 'ดูวิดีโอวิธีสแกน', videoLabel: 'วิดีโอวิธีสแกนใบเสร็จรับแต้ม ไม่มีเสียง มีคำบรรยายในภาพ',
+      videoPlay: 'เล่นวิดีโอ', videoPause: 'หยุดวิดีโอ', navLabel: 'เมนูหลัก', navScan: 'สแกน', navBills: 'บิลของฉัน',
+      billsTitle: 'บิลของฉัน', billsNote: 'บิลที่สแกนด้วยมือถือเครื่องนี้', billsFind: 'ค้นเลขบิลหรือสาขา', staffLink: 'สำหรับพนักงาน',
+      tabAll: 'ทั้งหมด {n}', tabLeft: 'ยังไม่ครบ {n}', tabOver: 'จบแล้ว {n}',
+      billsNone: 'ยังไม่มีบิล กดสแกนเพื่อเริ่มสะสมแต้ม', billsNoMatch: 'ไม่เจอบิลนี้ ลองตรวจเลขบนใบเสร็จอีกครั้ง',
+      todoTitle: 'ยังไม่ครบขั้นตอน {n} บิล', billMeta: '{date} {shop}',
+      step1: 'สแกนใบเสร็จ', step2: 'ตรวจใบเสร็จ', step3: 'กดรับแต้มบน LINE',
+      leftSteps: 'เสร็จแล้ว {done} จาก 3 ขั้น เหลืออีก {left} ขั้น', noSteps: 'ครบทุกขั้นแล้ว',
+      say_claim: 'เหลือกดรับแต้ม', say_cards: 'เหลือเปิดการ์ด', say_review: 'รอแอดมินตรวจ', say_report: 'รอตรวจบิล', say_done: 'ครบแล้ว', say_rejected: 'ไม่ผ่านการตรวจ',
+      next_claim: 'กดปุ่มสีเขียวเพื่อรับแต้มบน LINE', next_cards: 'กดเปิดการ์ดด้านล่างให้ครบทุกใบ', next_done: 'เปิดหน้ารับแต้มบน LINE แล้ว',
       cameraTitle: 'วางใบเสร็จในกรอบ', cameraBody: 'ให้เห็นทั้งใบ รวมถึง QR ด้านล่าง',
       photo: 'สแกนไม่ได้ — ถ่ายรูปแทน', back: 'กลับหน้าหลัก',
       resultTag: 'พบข้อมูลใบเสร็จ', resultTitle: 'รับแต้มได้แล้ว',
       points: 'แต้ม', pointsLabel: 'แต้มที่จะได้รับ', scanAgain: 'สแกนใบใหม่', bill: 'เลขที่ใบเสร็จ', shop: 'สาขา', date: 'วันที่', amount: 'ยอดที่ใช้รับแต้ม',
-      line: 'รับแต้มบน LINE', lineNote: 'กดปุ่มเพื่อเปิด LINE และรับแต้มให้เรียบร้อย',
+      line: 'รับ {points} แต้มบน LINE', lineNote: 'กดปุ่มเพื่อเปิด LINE และรับแต้มให้เรียบร้อย',
       capped: 'ได้รับแต้มตามเพดานต่อใบเสร็จ',
       duplicateTitle: 'ใบเสร็จซ้ำ',
       duplicateBody: 'ใบเสร็จนี้ถูกบันทึกว่าใช้สิทธิ์แล้ว หากยังไม่ได้รับแต้ม กรุณาติดต่อพนักงานหรือแอดมิน',
@@ -1286,12 +1361,13 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
 <script id="app-main">
   'use strict';
   const $ = id => document.getElementById(id);
-  const state = {stream: null, timer: null, busy: false, generation: 0, ready: false, detector: null, controller: null, pending: null, liff: false, lineRequired: [], lineLoading: null, request: null, requestTimer: null, shownCards: null};
+  const state = {stream: null, timer: null, busy: false, generation: 0, ready: false, detector: null, controller: null, pending: null, liff: false, lineRequired: [], lineLoading: null, tab: 'All', videoFailed: false, request: null, requestTimer: null, shownCards: null};
   const base = $('base'), work = $('work');
   const baseContext = base.getContext('2d', {willReadFrequently: true});
   const workContext = work.getContext('2d', {willReadFrequently: true});
   const moneyFormat = new Intl.NumberFormat(CONFIG.locale, CONFIG.moneyOptions);
   const dateFormat = new Intl.DateTimeFormat(CONFIG.locale, CONFIG.dateOptions);
+  const shortDate = new Intl.DateTimeFormat(CONFIG.locale, {day: 'numeric', month: 'short', timeZone: CONFIG.dateOptions.timeZone});
   const numberFormat = new Intl.NumberFormat(CONFIG.locale);
 
   function setStatus(key) { $('status').textContent = CONFIG.messages[key]; }
@@ -1310,7 +1386,13 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
   }
   function showScreen(name) {
     if (name !== 'camera') stopCamera();
-    for (const id of ['home', 'camera', 'result', 'error', 'request']) $(id).hidden = id !== name;
+    for (const id of ['home', 'bills', 'camera', 'result', 'error', 'request']) $(id).hidden = id !== name;
+    $('nav').hidden = name === 'camera';
+    document.querySelectorAll('[data-tab]').forEach(tab => {
+      if (tab.dataset.tab === name) tab.setAttribute('aria-current', 'page'); else tab.removeAttribute('aria-current');
+    });
+    if (name === 'home') showVideo(); else $('howto-video').pause();
+    if (name !== 'camera') scrollTo(0, 0);
     $(name).querySelector('h1, h2').focus({preventScroll: true});
     document.title = CONFIG.messages.title;
   }
@@ -1345,8 +1427,119 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
     setBusy(false);
     showIdentity();
     showScreen('home');
+    renderTodo();
     renderPending();
     if (!state.ready) initialize();
+  }
+  function localDay() { return new Date().toLocaleDateString('en-CA'); }
+  function showVideo() {
+    const video = $('howto-video'), hidden = state.videoFailed || readStore(CONFIG.video.hiddenKey, '') === localDay();
+    $('howto').hidden = hidden;
+    $('howto-on').hidden = !hidden || Boolean(state.videoFailed);
+    if (hidden) { video.pause(); return; }
+    if (!video.src) { video.poster = CONFIG.video.poster; video.src = CONFIG.video.src; }
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !video.ended) video.play().catch(() => { /* The play button stays. */ });
+  }
+  function videoState() {
+    const playing = !$('howto-video').paused;
+    $('howto-play').classList.toggle('on', playing);
+    $('howto-play').setAttribute('aria-label', CONFIG.messages[playing ? 'videoPause' : 'videoPlay']);
+  }
+  // ---- bills scanned on this phone
+  function billKey(bill) { return [bill.shop, bill.bill_no, bill.date].join('|'); }
+  function readBills() {
+    const list = readStore(CONFIG.bills.storeKey, []);
+    return Array.isArray(list) ? list.filter(bill => bill && bill.bill_no && bill.date) : [];
+  }
+  function saveBill(bill) {
+    if (!bill.bill_no || !bill.date) return;
+    const list = readBills(), key = billKey(bill), old = list.find(item => billKey(item) === key);
+    const next = {...old, ...bill, at: old?.at ?? Date.now()};
+    if (next.state !== 'claim') { delete next.claim_id; delete next.claim_token; }
+    writeStore(CONFIG.bills.storeKey, [next, ...list.filter(item => item !== old)].sort((a, b) => b.at - a.at).slice(0, CONFIG.bills.max));
+  }
+  function saveClaim(body) {
+    const {bill_no, shop, shop_name, date, amount, points, capped, mode, claim_id, claim_token} = body;
+    saveBill({bill_no, shop, shop_name, date, amount, points, capped, mode, card_id: claim_id, claim_id, claim_token,
+              request: null, state: body.reward_received ? 'done' : 'claim'});
+  }
+  function saveRequestBill(token, body) {
+    if (body.status === 'claimed' && body.claim) { saveClaim(body.claim); return; }
+    saveBill({bill_no: body.bill_no, shop: body.shop, date: body.date, request: token,
+              state: body.status === 'rejected' ? 'rejected' : body.status === 'open' || body.status === 'approved' ? 'review' : 'report'});
+  }
+  function billState(bill) {
+    if (bill.state !== 'done') return bill.state;
+    const cards = readStore(CONFIG.cups.cardsKey, {})[bill.card_id];
+    return cards?.some(card => !card.opened) ? 'cards' : 'done';
+  }
+  const STEP = {report: 1, review: 1, claim: 2, cards: 2, done: 3, rejected: 3};
+  function fillSteps(target, reached, tag) {
+    target.replaceChildren(...[1, 2, 3].map(number => {
+      const item = document.createElement(tag);
+      item.className = number <= reached ? 'ok' : number === reached + 1 ? 'now' : '';
+      if (tag === 'li') {
+        const dot = document.createElement('i');
+        dot.textContent = number <= reached ? '✓' : number;
+        item.append(dot, CONFIG.messages['step' + number]);
+      }
+      return item;
+    }));
+  }
+  function billRow(bill) {
+    const kind = billState(bill), row = document.createElement('button');
+    const span = (name, text) => { const node = document.createElement('span'); node.className = name; node.textContent = text; return node; };
+    const left = document.createElement('span'), right = document.createElement('span'), bar = span('bar', '');
+    row.type = 'button';
+    row.className = 'bill';
+    left.append(span('no', bill.bill_no), span('meta', CONFIG.messages.billMeta
+      .replace('{date}', shortDate.format(new Date(bill.date + CONFIG.dateSuffix))).replace('{shop}', bill.shop_name ?? '').trim()));
+    right.append(span('say ' + (kind === 'done' ? 't-done' : kind === 'claim' || kind === 'cards' ? 't-todo' : 't-alert'), CONFIG.messages['say_' + kind]));
+    if (kind !== 'rejected') { bar.setAttribute('aria-hidden', 'true'); fillSteps(bar, STEP[kind], 'i'); right.append(bar); }
+    row.append(left, right);
+    row.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>');
+    row.addEventListener('click', () => openBill(bill, kind));
+    return row;
+  }
+  function openBill(bill, kind) {
+    if (state.busy) return;
+    if (bill.request && kind !== 'claim' && kind !== 'done') { checkRequest(bill.request); return; }
+    showResult({...bill, reward_received: kind === 'claim' ? 0 : 1});
+    const cards = readStore(CONFIG.cups.cardsKey, {})[bill.card_id];
+    if (kind === 'cards') renderCards(bill.card_id, cards);
+  }
+  function renderTodo(shown = []) {
+    const left = readBills().filter(bill => STEP[billState(bill)] < 3 && !shown.includes(billKey(bill)));
+    $('todo').hidden = !left.length;
+    $('todo-title').textContent = CONFIG.messages.todoTitle.replace('{n}', left.length);
+    $('todo-rows').replaceChildren(...left.slice(0, CONFIG.bills.home).map(billRow));
+  }
+  function renderBills() {
+    const all = readBills(), left = all.filter(bill => STEP[billState(bill)] < 3), over = all.filter(bill => !left.includes(bill));
+    const pools = {All: all, Left: left, Over: over}, find = $('bills-find').value.trim().toLowerCase();
+    $('bills-tabs').replaceChildren(...Object.entries(pools).map(([name, pool]) => {
+      const tab = document.createElement('button');
+      tab.type = 'button';
+      tab.textContent = CONFIG.messages['tab' + name].replace('{n}', pool.length);
+      tab.setAttribute('aria-pressed', String(state.tab === name));
+      tab.addEventListener('click', () => { state.tab = name; renderBills(); [...$('bills-tabs').children][Object.keys(pools).indexOf(name)].focus(); });
+      return tab;
+    }));
+    const rows = pools[state.tab].filter(bill => (bill.bill_no + ' ' + (bill.shop_name ?? '')).toLowerCase().includes(find));
+    const empty = document.createElement('p');
+    empty.className = 'empty';
+    empty.textContent = CONFIG.messages[all.length ? 'billsNoMatch' : 'billsNone'];
+    $('bills-rows').replaceChildren(...(rows.length ? rows.map(billRow) : [empty]));
+  }
+  function openTab(name) {
+    if (state.busy) return;
+    if (name === 'home') { reset(); return; }
+    stopRequest();
+    state.generation++;
+    state.pending = null;
+    setStatus('ready');
+    renderBills();
+    showScreen('bills');
   }
   async function timedFetch(url, options = {}, timeout = CONFIG.fetchTimeoutMs) {
     const controller = new AbortController();
@@ -1595,6 +1788,7 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
     if (generation !== state.generation) return;
     if (!body.ok && body.request_token && CONFIG.cups.requestReasons.includes(body.reason)) {
       saveRequest(body.request_token);
+      saveRequestBill(body.request_token, {status: body.request_status, bill_no: parsed.bill_no, shop: parsed.shop, date: parsed.bill_date});
       setBusy(false);
       showRequest(body.request_token, {kind: body.reason, waiting_for: body.reason, new_items: body.new_items,
                                        status: body.request_status}, 0);
@@ -1610,17 +1804,23 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
   }
   function showClaim(body) {
     if (!body.claim_id || !body.claim_token) throw new Error('claim');
-    state.pending = {id: body.claim_id, token: body.claim_token};
+    saveClaim(body);
+    showResult(body);
+  }
+  function showResult(body) {
+    const open = !body.reward_received && body.claim_id && body.claim_token;
+    state.pending = open ? {id: body.claim_id, token: body.claim_token, bill: body} : null;
     $('cards').replaceChildren();
     state.shownCards = null;
     $('trial').hidden = body.mode !== 'cups';
     $('points').textContent = numberFormat.format(body.points);
+    $('line-link').textContent = CONFIG.messages.line.replace('{points}', numberFormat.format(body.points));
     $('bill-value').textContent = body.bill_no;
     $('shop-value').textContent = body.shop_name;
     $('date-value').textContent = dateFormat.format(new Date(body.date + CONFIG.dateSuffix));
     $('amount-value').textContent = moneyFormat.format(body.amount);
     $('capped').hidden = !body.capped;
-    setReceived(Boolean(body.reward_received));
+    setReceived(!open);
     showIdentity();
     setBusy(false);
     showScreen('result');
@@ -1630,6 +1830,11 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
     $('line-link').hidden = done;
     $('line-note').hidden = done;
     $('received').hidden = !done;
+    const next = $('next'), action = document.createElement('b');
+    action.textContent = CONFIG.messages[done ? 'next_done' : 'next_claim'];
+    next.replaceChildren(done ? CONFIG.messages.noSteps : CONFIG.messages.leftSteps.replace('{done}', 2).replace('{left}', 1), action);
+    next.classList.toggle('over', done);
+    fillSteps($('steps'), done ? 3 : 2, 'li');
   }
   async function receiveReward() {
     if (state.busy || !state.pending) return;
@@ -1638,8 +1843,9 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
       const result = await timedFetch(CONFIG.API_URL + CONFIG.endpoints.receive.replace('{id}', state.pending.id),
         {method: 'POST', headers: {Authorization: 'Bearer ' + state.pending.token}});
       const body = await result.json();
-      if (body.reason === 'already_received') { showError(body.reason); return; }
+      if (body.reason === 'already_received') { saveBill({...state.pending.bill, state: 'done'}); showError(body.reason); return; }
       if (!result.ok || !body.ok) throw new Error('receive');
+      saveBill({...state.pending.bill, card_id: state.pending.id, state: 'done'});
       const url = new URL(body.line_url);
       if (url.protocol !== 'https:') throw new Error('link');
       if (Array.isArray(body.cards) && body.cards.length > 1) {
@@ -1706,6 +1912,7 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
     note.textContent = CONFIG.messages.cardsNote;
     state.shownCards = String(id);
     $('cards').replaceChildren(note, ...cards.map((card, index) => cardButton(id, card, index)));
+    if (cards.some(card => !card.opened)) $('next').querySelector('b').textContent = CONFIG.messages.next_cards;
   }
   function stopRequest() {
     clearTimeout(state.requestTimer);
@@ -1756,6 +1963,7 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
     const result = await timedFetch(CONFIG.API_URL + CONFIG.endpoints.request.replace('{token}', encodeURIComponent(token)));
     const body = await result.json();
     if (!result.ok || !body.ok) throw new Error('request');
+    saveRequestBill(token, body);
     return body;
   }
   async function checkRequest(token, checks = CONFIG.cups.autoCheckSeconds.length) {
@@ -1788,6 +1996,8 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
       const body = await result.json();
       if (!result.ok || !body.ok) throw new Error('report');
       saveRequest(token);
+      const bill = readBills().find(item => item.request === token);
+      if (bill) saveBill({...bill, state: 'review'});
       setBusy(false);
       showRequest(token, {kind: state.request.kind, waiting_for: state.request.kind, status: body.status,
                           new_items: [...$('request-items').children].map(item => item.textContent)});
@@ -1805,6 +2015,8 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
     }
     writeStore(CONFIG.cups.cardsKey, cards);
     let waiting = 0;
+    const shown = [];
+    const known = token => readBills().some(bill => bill.request === token);
     for (const token of tokens) {
       try {
         const body = await fetchRequest(token);
@@ -1815,11 +2027,12 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
           button.textContent = CONFIG.messages.pendingClaim.replace('{bill}', body.bill_no).replace('{points}', body.claim.points);
           button.addEventListener('click', () => { forgetRequest(token); showClaim(body.claim); });
           nodes.push(button);
+          shown.push(billKey(body.claim));
         } else if (body.status === 'claimed' || body.status === 'rejected') {
           if (body.status === 'claimed') forgetRequest(token);
           else waiting++;
-        } else waiting++;
-      } catch { waiting++; }
+        } else if (!known(token)) waiting++;
+      } catch { if (!known(token)) waiting++; }
     }
     if (waiting) {
       const note = document.createElement('p'); note.className = 'pw';
@@ -1834,6 +2047,7 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
     $('pending').replaceChildren();
     $('pending-result').replaceChildren();
     target.replaceChildren(...nodes);
+    if (!$('home').hidden) renderTodo(shown);
   }
   async function scanLive(generation) {
     if (generation !== state.generation || !state.stream || state.busy) return;
@@ -1883,6 +2097,19 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
   $('file').accept = CONFIG.imageAccept;
   const font = document.createElement('link'); font.rel = 'stylesheet'; font.href = CONFIG.fontUrl; document.head.append(font);
   $('start').addEventListener('click', openCamera);
+  $('nav').setAttribute('aria-label', CONFIG.messages.navLabel);
+  document.querySelectorAll('[data-tab]').forEach(tab => tab.addEventListener('click', () => openTab(tab.dataset.tab)));
+  $('bills-find').placeholder = CONFIG.messages.billsFind;
+  $('bills-find').setAttribute('aria-label', CONFIG.messages.billsFind);
+  $('bills-find').addEventListener('input', renderBills);
+  $('howto-video').muted = true;
+  $('howto-video').setAttribute('aria-label', CONFIG.messages.videoLabel);
+  for (const type of ['play', 'pause', 'ended']) $('howto-video').addEventListener(type, videoState);
+  $('howto-video').addEventListener('error', () => { state.videoFailed = true; showVideo(); });
+  $('howto-play').addEventListener('click', () => { const video = $('howto-video'); if (video.paused) video.play().catch(() => {}); else video.pause(); });
+  $('howto-off').addEventListener('click', () => { writeStore(CONFIG.video.hiddenKey, localDay()); showVideo(); $('howto-on').focus(); });
+  $('howto-on').addEventListener('click', () => { writeStore(CONFIG.video.hiddenKey, ''); $('howto-video').currentTime = 0; showVideo(); $('howto-play').focus(); });
+  videoState();
   $('line-connect').addEventListener('click', connectLine);
   $('error-line').addEventListener('click', connectLine);
   $('photo').addEventListener('click', () => $('file').click());
@@ -1898,6 +2125,9 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
     }
   });
   window.addEventListener('pagehide', stopCamera);
+  document.querySelector('[data-tab=home]').setAttribute('aria-current', 'page');
+  showVideo();
+  renderTodo();
   initialize();
   </script>
 </body>

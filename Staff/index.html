@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6a452b">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>บิลสาขา | Beanhound</title>
+<link rel="stylesheet" href="../Admin/fonts/prompt.css">
+<style>
+:root{--brown:#6a452b;--ink:#241710;--soft:#5c4d43;--line:#e2dcd6;--edge:#8d7a6c;--sun:#ffd469;--sun-soft:#ffedc0;--done:#1f5c3a;--todo:#8a4300;--alert:#a8281f;
+  --l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px);--b:env(safe-area-inset-bottom,0px)}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:Prompt,'Noto Sans Thai',sans-serif;font-size:16px;line-height:1.5;color:var(--ink);background:var(--line)}
+[hidden]{display:none!important}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+button:disabled{opacity:.55;cursor:wait}
+:focus-visible{outline:3px solid #0b57a4;outline-offset:-3px}h1:focus,h2:focus{outline:none}
+.app{max-width:560px;min-height:100vh;min-height:100dvh;margin:0 auto;background:#fff;display:flex;flex-direction:column}
+.top{background:var(--brown);color:#fff;display:flex;align-items:center;gap:9px;padding:calc(10px + env(safe-area-inset-top,0px)) calc(16px + var(--r)) 10px calc(16px + var(--l))}
+.top svg{width:30px;height:30px;flex:none}.top b{font-size:18px;font-weight:600;flex:1}
+.top button{min-height:44px;padding:0 12px;border:1px solid #cbb09c;border-radius:8px;font-size:14.5px}
+.top :focus-visible{outline-color:var(--sun)}
+main{flex:1;padding-bottom:calc(24px + var(--b))}
+.pad{padding:18px calc(16px + var(--r)) 0 calc(16px + var(--l))}
+h1{font-size:23px;font-weight:600;line-height:1.35}
+.note{font-size:14px;color:var(--soft)}
+form{display:grid;gap:14px;margin-top:16px}
+label{font-size:15px;font-weight:500}
+.field{width:100%;height:52px;margin-top:4px;padding:0 14px;border:1px solid var(--edge);border-radius:8px;background:#fff;font-size:18px}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:400}.check input{width:22px;height:22px;accent-color:var(--brown)}
+.main{width:100%;min-height:56px;border-radius:10px;background:var(--sun);font-size:18px;font-weight:600}
+.text{display:block;width:100%;min-height:48px;color:var(--brown);font-weight:500;text-decoration:underline;text-underline-offset:4px;text-align:center;line-height:48px;font-size:15px}
+.error{color:var(--alert);font-weight:500}
+.howto{background:var(--ink)}.pic{position:relative;aspect-ratio:16/9;background:var(--brown)}.howto video{width:100%;height:100%;object-fit:cover;display:block}
+.play{position:absolute;inset:0;width:100%;display:grid;place-items:center}.play i{width:66px;height:66px;border-radius:50%;background:var(--sun);color:var(--ink);display:grid;place-items:center}
+.play.on i{visibility:hidden}.play svg{width:30px;height:30px}.off{width:100%;min-height:48px;color:#fff;font-size:14.5px}.howto :focus-visible{outline-color:var(--sun)}
+.day{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;margin-top:12px;border:1px solid var(--edge);border-radius:8px;text-align:center}
+.day button{min-height:48px;font-size:24px;line-height:1;color:var(--brown)}.day button:disabled{opacity:.35;cursor:default}.day b{font-weight:600}
+.find{margin-top:10px}
+.fresh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
+.fresh button{min-height:44px;color:var(--brown);font-size:14.5px;font-weight:500;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+.tabs{display:flex;padding:0 10px;border-bottom:1px solid #cbbfb5}
+.tabs button{flex:1 1 auto;min-height:46px;font-size:15px;white-space:nowrap;color:var(--soft)}
+.tabs button[aria-pressed=true]{color:var(--brown);font-weight:600;box-shadow:inset 0 -3px 0 var(--brown)}
+.bill{width:100%;min-height:68px;border-bottom:1px solid var(--line);text-align:left;display:grid;grid-template-columns:minmax(0,1fr) 128px 16px;gap:10px;align-items:center;padding:9px calc(16px + var(--r)) 9px calc(16px + var(--l))}
+.bill>span>*{display:block}.bill .no{font-size:18px;font-weight:600;color:var(--brown);text-decoration:underline;text-underline-offset:3px;font-variant-numeric:tabular-nums}
+.bill .meta{font-size:14px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.say{font-size:14px;font-weight:600;white-space:nowrap}
+.bill svg{width:16px;height:16px;color:var(--soft)}
+.bar{display:grid!important;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:5px}.bar i{height:7px;border-radius:2px;background:#ddd5ce}.bar .ok{background:#2f8a57}.bar .now{background:#f2a900}
+.done{color:var(--done)}.todo{color:var(--todo)}.alert{color:var(--alert)}.mute{color:var(--soft)}
+.empty{padding:26px 16px;color:var(--soft)}
+dialog{position:fixed;inset:auto 0 0;width:100%;max-width:560px;max-height:94dvh;margin:0 auto;border:0;background:none;padding:0 12px calc(14px + var(--b));color:inherit;overflow:visible}
+dialog[open]{display:flex;flex-direction:column;animation:up .22s ease-out}@keyframes up{from{transform:translateY(40px)}}
+dialog::backdrop{background:rgba(36,23,16,.78)}
+.slip{background:#fff;padding:18px 18px 14px;overflow-y:auto;min-height:0}
+.tear{height:7px;flex:none;background:conic-gradient(from -45deg at 50% 100%,#fff 90deg,#0000 0) 0 0/14px 7px repeat-x}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px}.head h2{font-size:26px;font-weight:600;line-height:1.3;font-variant-numeric:tabular-nums}
+.stamp{transform:rotate(-5deg);border:3px solid;border-radius:6px;padding:3px 10px;font-size:17px;font-weight:600;white-space:nowrap}
+.next{margin-top:16px;padding:12px 14px;border-radius:6px;background:var(--sun-soft);font-size:14px}.next b{display:block;font-size:18px;line-height:1.45;font-weight:600}.next.over{background:#e6efe9}
+.steps{list-style:none;padding-top:18px}.steps li{display:grid;grid-template-columns:28px 1fr auto;column-gap:12px;min-height:44px;line-height:28px;position:relative}.steps li:last-child{min-height:30px}
+.steps i{width:28px;height:28px;border-radius:50%;border:3px solid var(--edge);display:grid;place-items:center;font-style:normal;font-size:13px;line-height:1;font-weight:600;background:#fff;z-index:1}
+.steps li:not(:last-child)::after{content:'';position:absolute;left:12.5px;top:28px;bottom:0;width:3px;background:#ddd5ce}
+.steps .ok i{background:var(--done);border-color:var(--done);color:#fff}.steps li.ok:not(:last-child)::after{background:var(--done)}.steps .now{font-weight:600}.steps .now i{background:#f2a900;border-color:#f2a900}
+.steps span{font-size:14px;color:var(--soft);font-weight:400;font-variant-numeric:tabular-nums}
+.items{margin-top:12px;border:dashed #a8978a;border-width:2px 0;padding:6px 0}.items div{display:flex;justify-content:space-between;gap:12px;padding:4px 0}.items small{display:block;font-size:14px;color:var(--soft)}.items span:last-child{white-space:nowrap}
+.sum{display:flex;justify-content:space-between;padding-top:8px}.sum b{font-size:18px;font-weight:600}
+dialog .main{margin-top:12px;flex:none}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="top"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m22.118,5c-.51,0-.978-.3-1.19-.764-.345-.751-1.157-1.236-2.07-1.236h-.858V.941c0-.3-.144-.588-.386-.77-.236-.177-.531-.232-.81-.153-1.046.302-1.805,1.346-1.805,2.481v1.756l-.994,2.754c-.214.593-.781.991-1.411.991l-5.101.003c-1.707,0-3.234.784-4.243,2.008-.393-.233-2.255-1.498-2.255-4.512,0-.276-.224-.5-.5-.5S-.003,5.224-.003,5.5C-.003,8.91,2.041,10.44,2.688,10.839c-.439.79-.69,1.699-.69,2.665l.002,8.002c0,1.377,1.122,2.498,2.499,2.498s2.499-1.121,2.499-2.499v-3.506l7.003-.003v3.505c0,1.378,1.121,2.499,2.505,2.499s2.499-1.121,2.499-2.499l-.008-3.411,1.23-6.681c.044-.237.25-.409.492-.409,1.81,0,3.283-1.473,3.283-3.283v-.717c0-1.467-1.125-2-1.882-2Zm.882,2.717c0,1.259-1.024,2.283-2.283,2.283-.724,0-1.344.517-1.475,1.229l-1.239,6.771v3.501c0,.826-.672,1.499-1.505,1.499-.826,0-1.499-.672-1.499-1.499v-4.006c0-.133-.053-.26-.146-.354s-.221-.146-.354-.146h0l-8.003.004c-.276,0-.5.224-.5.5v4.006c0,.826-.672,1.499-1.499,1.499s-1.498-.672-1.499-1.498l-.002-8.002c0-2.48,2.017-4.5,4.498-4.501l5.101-.003c1.049,0,1.994-.664,2.351-1.651l1.023-2.836c.02-.055.03-.112.03-.17v-1.843c0-.689.465-1.342,1-1.559v2.559c0,.276.224.5.5.5h1.358c.515,0,.981.262,1.161.652.375.819,1.199,1.348,2.099,1.348.147,0,.882.048.882,1v.717Z"/></svg><b>Beanhound</b><button id="logout" type="button" hidden>ออกจากระบบ</button></header>
+ <main>
+  <noscript><p class="empty">กรุณาเปิด JavaScript เพื่อใช้งานหน้านี้</p></noscript>
+  <section id="login" class="pad" hidden>
+   <h1 tabindex="-1">เข้าสู่ระบบพนักงาน</h1><p class="note">ดูบิลของสาขาตัวเองได้อย่างเดียว ขอรหัสจากแอดมิน</p>
+   <form id="login-form" novalidate>
+    <div><label for="shop">รหัสสาขา</label><input id="shop" name="username" class="field" inputmode="numeric" autocomplete="username" placeholder="เช่น 2017"></div>
+    <div><label for="code">รหัสพนักงาน 8 หลัก</label><input id="code" name="password" class="field" type="password" inputmode="numeric" maxlength="8" autocomplete="current-password"></div>
+    <label class="check"><input id="show" type="checkbox">แสดงรหัส</label>
+    <p id="login-error" class="error" role="alert"></p>
+    <button id="enter" class="main" type="submit">เข้าสู่ระบบ</button>
+   </form>
+   <a class="text" href="../">กลับหน้าสแกนของลูกค้า</a>
+  </section>
+  <section id="work" hidden>
+   <div id="howto" class="howto" hidden><div class="pic"><video id="video" muted playsinline preload="metadata" aria-label="วิดีโอวิธีเช็กบิลให้ลูกค้า ไม่มีเสียง มีคำบรรยายในภาพ"></video><button id="play" class="play" type="button"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l14 8-14 8z"/></svg></i></button></div><button id="video-off" class="off" type="button">ปิดวิดีโอ วันนี้ไม่ต้องแสดงอีก</button></div>
+   <div class="pad"><h1 id="title" tabindex="-1">บิลสาขา</h1><p id="rule" class="note"></p>
+    <div class="day"><button id="prev" type="button" aria-label="วันก่อนหน้า">‹</button><b id="day" aria-live="polite"></b><button id="nextday" type="button" aria-label="วันถัดไป">›</button></div>
+    <input id="find" class="field find" type="search" autocomplete="off" enterkeyhint="search" placeholder="ค้นเลขบิลหรือชื่อเมนู" aria-label="ค้นเลขบิลหรือชื่อเมนู">
+    <div class="fresh"><span id="fresh" class="note" role="status"></span><button id="pull" type="button">ดึงบิลล่าสุด</button></div></div>
+   <div id="tabs" class="tabs"></div><div id="rows"></div>
+   <button id="video-on" class="text" type="button" hidden>ดูวิดีโอวิธีใช้</button>
+  </section>
+ </main>
+</div>
+<dialog id="sheet" aria-labelledby="s-no"><div class="slip" tabindex="0"><div class="head"><div><h2 id="s-no"></h2><p id="s-when" class="note"></p></div><div id="s-stamp" class="stamp"></div></div>
+ <p id="s-next" class="next"></p><ol id="s-steps" class="steps"></ol><div id="s-items" class="items"></div><div class="sum"><span id="s-total"></span><b id="s-points"></b></div></div>
+ <div class="tear" aria-hidden="true"></div><button id="s-close" class="main" type="button">ปิด</button></dialog>
+<script>
+'use strict';
+const CONFIG={API:'https://beanhoundscan.mobile1234.site/api/staff',timeoutMs:30000,pullTimeoutMs:90000,refreshMs:60000,
+ keys:{session:'beanhound.staff',hidden:'beanhound.staff.video.hidden',shop:'beanhound.staff.shop'},
+ video:{src:'../media/how-to-staff.mp4',poster:'../media/how-to-staff.jpg'},offset:'T12:00:00+07:00',locale:'th-TH-u-ca-buddhist',zone:'Asia/Bangkok'};
+// reached = finished steps out of 3; over = nothing left to do.
+const STATES={none:{reached:0,say:'ยังไม่สแกน',tone:'todo'},report:{reached:1,say:'รอตรวจบิล',tone:'alert'},review:{reached:1,say:'รอแอดมินตรวจ',tone:'alert'},
+ claim:{reached:2,say:'เหลือกดรับแต้ม',tone:'todo'},done:{reached:3,say:'ครบแล้ว',stamp:'รับแต้มแล้ว',tone:'done',over:true},
+ rejected:{over:true,say:'ไม่ผ่านการตรวจ',tone:'alert'},expired:{over:true,say:'เกินเวลา',tone:'mute'},zero:{over:true,say:'ไม่มีแต้ม',tone:'mute'}};
+const STEPS=['สแกนใบเสร็จ','ตรวจใบเสร็จ','กดรับแต้มบน LINE'];
+const $=id=>document.getElementById(id);
+const state={token:null,shop:'',day:'',data:null,tab:'all',timer:null,run:0,failed:false};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k));}catch{return null;}},set(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v));}catch{}}};
+const fmt=options=>new Intl.DateTimeFormat(CONFIG.locale,{timeZone:CONFIG.zone,...options});
+const longDay=fmt({weekday:'short',day:'numeric',month:'short',year:'numeric'}),shortDay=fmt({day:'numeric',month:'short'}),hour=fmt({hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const money=new Intl.NumberFormat('th-TH',{maximumFractionDigits:2});
+const dayDate=day=>new Date(day+CONFIG.offset);
+const shift=(day,n)=>{const d=new Date(day+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);};
+const clock=text=>!text?'':(text.slice(0,10)===state.data.date?'':shortDay.format(dayDate(text.slice(0,10)))+' ')+text.slice(11,16);
+function el(tag,cls,...kids){const n=document.createElement(tag);if(cls)n.className=cls;n.append(...kids.filter(k=>k!==null&&k!==undefined));return n;}
+
+async function api(path,options={},timeout=CONFIG.timeoutMs){
+ const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),timeout),token=state.token;
+ try{
+  const response=await fetch(CONFIG.API+path,{...options,signal:abort.signal,cache:'no-store',credentials:'omit',headers:{...(token?{Authorization:'Bearer '+token}:{}),...options.headers}});
+  const body=await response.json().catch(()=>({}));
+  if(!response.ok){const error=new Error(typeof body.detail==='string'?body.detail:'ระบบยังไม่พร้อม กรุณาลองใหม่');error.status=response.status;throw error;}
+  return body;
+ }catch(error){if(error.status)throw error;throw new Error('เชื่อมต่อไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่');}
+ finally{clearTimeout(timer);}
+}
+function showLogin(message=''){
+ state.run++;state.token=null;state.data=null;clearInterval(state.timer);store.set(CONFIG.keys.session,null);if($('sheet').open)$('sheet').close();
+ $('video').pause();$('rows').replaceChildren();$('work').hidden=true;$('logout').hidden=true;$('login').hidden=false;$('code').value='';$('login-error').textContent=message;
+ $('shop').value=store.get(CONFIG.keys.shop)||'';$('login').querySelector('h1').focus();
+}
+function showWork(){
+ $('login').hidden=true;$('work').hidden=false;$('logout').hidden=false;$('title').textContent='บิลสาขา '+state.shop;$('title').focus({preventScroll:true});scrollTo(0,0);
+ showVideo();load();clearInterval(state.timer);
+ state.timer=setInterval(()=>{if(!document.hidden&&!$('sheet').open)load();},CONFIG.refreshMs);
+}
+async function load(pull=false){
+ const run=++state.run,day=state.day;
+ if(pull){$('pull').disabled=true;$('fresh').textContent='กำลังดึงบิลจากระบบร้าน รอได้ถึง 1 นาที';}
+ try{
+  const data=await api('/bills?'+new URLSearchParams({date:day,...(pull?{refresh:'1'}:{})}),{},pull?CONFIG.pullTimeoutMs:CONFIG.timeoutMs);
+  if(run!==state.run)return;
+  state.data=data;state.day=data.date===data.today?'':data.date;render();
+ }catch(error){
+  if(run!==state.run)return;
+  if(error.status===401){showLogin(error.message);return;}
+  $('fresh').textContent=error.message;
+ }finally{if(pull)$('pull').disabled=false;}
+}
+function render(){
+ const d=state.data,today=d.date===d.today;
+ $('title').textContent='บิลสาขา '+d.shop_name.replace(/^.*?Beanhound\s*/i,'');
+ $('rule').textContent=d.cup_mode?'1 แก้ว = 1 แต้ม':d.minimum?'ได้แต้มเมื่อยอดบิลถึง '+money.format(d.minimum)+' บาท':'';
+ $('day').textContent=(today?'วันนี้ ':'')+longDay.format(dayDate(d.date));
+ $('prev').disabled=d.date<=shift(d.today,-d.days_back);$('nextday').disabled=today;$('pull').hidden=!today;
+ $('fresh').textContent=d.fetched_at?'บิลล่าสุดเข้าระบบ '+hour.format(new Date(d.fetched_at*1000))+' น.':'ยังไม่มีบิลของวันนี้ในระบบ';
+ const left=d.bills.filter(b=>!STATES[b.state].over),over=d.bills.filter(b=>STATES[b.state].over);
+ const pools={all:['ทั้งหมด',d.bills],left:['ยังไม่ครบ',left],over:['จบแล้ว',over]};
+ const focused=[...$('tabs').children].indexOf(document.activeElement);
+ $('tabs').replaceChildren(...Object.entries(pools).map(([key,[name,pool]])=>{const tab=el('button','',name+' '+pool.length);tab.type='button';tab.setAttribute('aria-pressed',String(state.tab===key));tab.onclick=()=>{state.tab=key;render();};return tab;}));
+ if(focused>=0)$('tabs').children[focused].focus();
+ const q=$('find').value.trim().toLowerCase();
+ const rows=pools[state.tab][1].filter(b=>(b.bill_no+' '+b.items.map(i=>i.name).join(' ')).toLowerCase().includes(q));
+ const at=[...$('rows').children].indexOf(document.activeElement);
+ $('rows').replaceChildren(...(rows.length?rows.map(row):[el('p','empty',q?'ไม่เจอบิลนี้ ลองกดดึงบิลล่าสุด หรือดูวันอื่น':'ยังไม่มีบิลในช่องนี้')]));
+ if(at>=0)$('rows').children[at]?.focus?.();
+}
+const title=b=>b.items.map(i=>i.name+(i.qty>1?' x'+i.qty:'')).join(', ')||'รอรายการจากระบบร้าน';
+function steps(b,tag){const reached=STATES[b.state].reached;return STEPS.map((name,i)=>{
+ const node=el(tag,i<reached?'ok':i===reached?'now':'');
+ if(tag==='li')node.append(el('i','',i<reached?'✓':String(i+1)),name,el('span','',i<reached?clock(i===2?b.received_at:b.scanned_at):i===reached?'ถึงขั้นนี้':''));return node;});}
+function row(b){
+ const s=STATES[b.state],right=el('span','',el('span','say '+s.tone,s.say));
+ if('reached' in s){const bar=el('span','bar',...steps(b,'i'));bar.setAttribute('aria-hidden','true');right.append(bar);}
+ const node=el('button','bill',el('span','',el('span','no',b.bill_no),el('span','meta',(b.time?b.time+' น. ':'')+title(b))),right);
+ node.type='button';node.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>');
+ node.onclick=()=>openBill(b);return node;
+}
+function nextText(b){
+ const again=b.again?' มีคนสแกนซ้ำ '+b.again+' ครั้ง รับอีกไม่ได้':'';
+ return {none:'ให้ลูกค้าสแกนใบเสร็จ'+(b.scan_until?' ได้ถึง '+shortDay.format(dayDate(b.scan_until.slice(0,10)))+' '+b.scan_until.slice(11,16)+' น.':''),
+  claim:'ให้ลูกค้าเปิดหน้าสแกนในมือถือเครื่องที่ใช้สแกน แล้วกดที่บิลนี้เพื่อรับแต้ม',
+  report:b.reason==='not_found'?'บิลยังไม่เข้าระบบ รอ 1–2 นาที แล้วให้ลูกค้ากดตรวจอีกครั้ง':'ให้ลูกค้ากดแจ้งคำขอแต้มในหน้าสแกน',
+  review:'รอแอดมินตรวจ ลูกค้าไม่ต้องสแกนใหม่',done:'ลูกค้าเปิดหน้ารับแต้มบน LINE แล้ว'+again,
+  rejected:b.reason||'แอดมินตรวจแล้ว ไม่ผ่าน',expired:'เกินเวลาสแกนแล้ว รับแต้มไม่ได้',
+  zero:{below_min:'ยอดไม่ถึง '+money.format(state.data.minimum||0)+' บาท จึงไม่ได้แต้ม',delivery:'บิลเดลิเวอรียังไม่ได้แต้ม',no_cups:'บิลนี้ไม่มีเครื่องดื่มที่นับแต้ม'}[b.reason]||'บิลนี้ไม่ได้แต้ม'}[b.state];
+}
+function openBill(b){
+ const s=STATES[b.state];$('video').pause();
+ $('s-no').textContent=b.bill_no;$('s-when').textContent=shortDay.format(dayDate(state.data.date))+(b.time?' '+b.time+' น.':'');
+ $('s-stamp').textContent=s.stamp||s.say;$('s-stamp').className='stamp '+s.tone;
+ $('s-next').className='next'+(b.state==='done'?' over':'');
+ $('s-next').replaceChildren(s.over?'ไม่ต้องทำอะไรต่อ':'เสร็จแล้ว '+s.reached+' จาก 3 ขั้น เหลืออีก '+(3-s.reached)+' ขั้น',el('b','',nextText(b)));
+ $('s-steps').hidden=!('reached' in s);$('s-steps').replaceChildren(...('reached' in s?steps(b,'li'):[]));
+ $('s-items').replaceChildren(...(b.items.length?b.items:[{name:title(b),qty:0,options:[]}]).map(i=>el('div','',el('span','',i.name,i.options.length?el('small','',i.options.join(', ')):null),
+  el('span','',i.cups===null||i.cups===undefined?(i.qty?'x'+i.qty:''):i.cups?i.cups+' แก้ว':'ไม่นับ'))));
+ $('s-total').textContent=b.total===null?'':'ยอดบิล '+money.format(b.total)+' บาท';
+ $('s-points').textContent=b.points===null||s.over&&b.state!=='done'?'':(b.state==='none'?'จะได้ ':'')+b.points+' แต้ม';
+ $('sheet').showModal();$('sheet').querySelector('.slip').scrollTop=0;
+}
+const localDay=()=>new Date().toLocaleDateString('en-CA');
+function showVideo(){
+ const v=$('video'),off=state.failed||store.get(CONFIG.keys.hidden)===localDay();$('howto').hidden=off;$('video-on').hidden=!off||state.failed;
+ if(off){v.pause();return;}
+ if(!v.src){v.poster=CONFIG.video.poster;v.src=CONFIG.video.src;}
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!v.ended)v.play().catch(()=>{});
+}
+function videoState(){const on=!$('video').paused;$('play').classList.toggle('on',on);$('play').setAttribute('aria-label',on?'หยุดวิดีโอ':'เล่นวิดีโอ');}
+for(const type of ['play','pause','ended'])$('video').addEventListener(type,videoState);
+$('video').muted=true;$('video').addEventListener('error',()=>{state.failed=true;showVideo();});videoState();
+$('play').onclick=()=>{const v=$('video');v.paused?v.play().catch(()=>{}):v.pause();};
+$('video-off').onclick=()=>{store.set(CONFIG.keys.hidden,localDay());showVideo();$('video-on').focus();};
+$('video-on').onclick=()=>{store.set(CONFIG.keys.hidden,null);$('video').currentTime=0;showVideo();scrollTo(0,0);$('play').focus();};
+$('show').onchange=event=>{$('code').type=event.target.checked?'text':'password';};
+$('login-form').onsubmit=async event=>{
+ event.preventDefault();const shop=$('shop').value.trim(),code=$('code').value.trim();
+ if(!shop||!/^\d{8}$/.test(code)){$('login-error').textContent='ใส่รหัสสาขา และรหัสพนักงานให้ครบ 8 หลัก';(shop?$('code'):$('shop')).focus();return;}
+ $('enter').disabled=true;$('login-error').textContent='';
+ try{
+  const body=await api('/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({shop,code})});
+  Object.assign(state,{token:body.token,shop:body.shop,day:'',tab:'all'});$('code').value='';$('find').value='';
+  store.set(CONFIG.keys.shop,body.shop);store.set(CONFIG.keys.session,{token:body.token,shop:body.shop,until:Date.now()+body.expires_in*1000});showWork();
+ }catch(error){$('login-error').textContent=error.message;}finally{$('enter').disabled=false;}
+};
+$('logout').onclick=()=>{api('/logout',{method:'POST'}).catch(()=>{});showLogin();};
+const move=n=>{if(!state.data)return;state.day=shift(state.data.date,n);load();};
+$('prev').onclick=()=>move(-1);$('nextday').onclick=()=>move(1);
+$('find').oninput=()=>state.data&&render();$('pull').onclick=()=>load(true);
+$('s-close').onclick=()=>$('sheet').close();$('sheet').onclick=event=>{if(event.target===$('sheet'))$('sheet').close();};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&state.token&&!$('sheet').open)load();});
+const saved=store.get(CONFIG.keys.session);
+if(saved&&saved.token&&saved.until>Date.now()){state.token=saved.token;state.shop=saved.shop;showWork();}else showLogin();
+</script>
+</body>
+</html>
