@@ -14,7 +14,7 @@
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{font-family:Prompt,'Noto Sans Thai',sans-serif;font-size:16px;line-height:1.5;color:var(--ink);background:var(--line)}
 [hidden]{display:none!important}
-button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
 button:disabled{opacity:.55;cursor:wait}
 :focus-visible{outline:3px solid #0b57a4;outline-offset:-3px}h1:focus,h2:focus{outline:none}
 .app{max-width:560px;min-height:100vh;min-height:100dvh;margin:0 auto;background:#fff;display:flex;flex-direction:column}
@@ -38,7 +38,7 @@ label{font-size:15px;font-weight:500}
 .play.on i{visibility:hidden}.play svg{width:30px;height:30px}.off{width:100%;min-height:48px;color:#fff;font-size:14.5px}.howto :focus-visible{outline-color:var(--sun)}
 .day{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;margin-top:12px;border:1px solid var(--edge);border-radius:8px;text-align:center}
 .day button{min-height:48px;font-size:24px;line-height:1;color:var(--brown)}.day button:disabled{opacity:.35;cursor:default}.day b{font-weight:600}
-.find{margin-top:10px}
+.branch{margin-top:10px}.find{margin-top:10px}
 .fresh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
 .fresh button{min-height:44px;color:var(--brown);font-size:14.5px;font-weight:500;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
 .tabs{display:flex;padding:0 10px;border-bottom:1px solid #cbbfb5}
@@ -67,6 +67,7 @@ dialog::backdrop{background:rgba(36,23,16,.78)}
 .items{margin-top:12px;border:dashed #a8978a;border-width:2px 0;padding:6px 0}.items div{display:flex;justify-content:space-between;gap:12px;padding:4px 0}.items small{display:block;font-size:14px;color:var(--soft)}.items span:last-child{white-space:nowrap}
 .sum{display:flex;justify-content:space-between;padding-top:8px}.sum b{font-size:18px;font-weight:600}
 dialog .main{margin-top:12px;flex:none}
+#pin-form{margin:0;gap:12px;border-radius:12px}#pin-form .main{margin:0}#pin-form h2{font-size:23px;font-weight:600;line-height:1.35}
 @media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
 </style>
 </head>
@@ -76,19 +77,19 @@ dialog .main{margin-top:12px;flex:none}
  <main>
   <noscript><p class="empty">กรุณาเปิด JavaScript เพื่อใช้งานหน้านี้</p></noscript>
   <section id="login" class="pad" hidden>
-   <h1 tabindex="-1">เข้าสู่ระบบพนักงาน</h1><p class="note">ดูบิลของสาขาตัวเองได้อย่างเดียว ขอรหัสจากแอดมิน</p>
+   <h1 tabindex="-1">เข้าสู่ระบบพนักงาน</h1><p class="note">ดูบิลของสาขาตัวเองได้อย่างเดียว</p>
    <form id="login-form" novalidate>
-    <div><label for="shop">รหัสสาขา</label><input id="shop" name="username" class="field" inputmode="numeric" autocomplete="username" placeholder="เช่น 2017"></div>
-    <div><label for="code">รหัสพนักงาน 8 หลัก</label><input id="code" name="password" class="field" type="password" inputmode="numeric" maxlength="8" autocomplete="current-password"></div>
-    <label class="check"><input id="show" type="checkbox">แสดงรหัส</label>
+    <div><label for="shop">รหัสสาขา</label><input id="shop" class="field" inputmode="numeric" autocomplete="off" placeholder="เช่น 2017"></div>
+    <div><label for="employee">เลขพนักงาน</label><input id="employee" class="field" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" placeholder="เช่น 00001234"></div>
     <p id="login-error" class="error" role="alert"></p>
-    <button id="enter" class="main" type="submit">เข้าสู่ระบบ</button>
+    <button id="enter" class="main" type="submit">ถัดไป</button>
    </form>
    <a class="text" href="../">กลับหน้าสแกนของลูกค้า</a>
   </section>
   <section id="work" hidden>
    <div id="howto" class="howto" hidden><div class="pic"><video id="video" muted playsinline preload="metadata" aria-label="วิดีโอวิธีเช็กบิลให้ลูกค้า ไม่มีเสียง มีคำบรรยายในภาพ"></video><button id="play" class="play" type="button"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l14 8-14 8z"/></svg></i></button></div><button id="video-off" class="off" type="button">ปิดวิดีโอ วันนี้ไม่ต้องแสดงอีก</button></div>
    <div class="pad"><h1 id="title" tabindex="-1">บิลสาขา</h1><p id="rule" class="note"></p>
+    <div id="branch-row" class="branch" hidden><label for="branch">ดูสาขา</label><select id="branch" class="field"></select></div>
     <div class="day"><button id="prev" type="button" aria-label="วันก่อนหน้า">‹</button><b id="day" aria-live="polite"></b><button id="nextday" type="button" aria-label="วันถัดไป">›</button></div>
     <input id="find" class="field find" type="search" autocomplete="off" enterkeyhint="search" placeholder="ค้นเลขบิลหรือชื่อเมนู" aria-label="ค้นเลขบิลหรือชื่อเมนู">
     <div class="fresh"><span id="fresh" class="note" role="status"></span><button id="pull" type="button">ดึงบิลล่าสุด</button></div></div>
@@ -100,6 +101,12 @@ dialog .main{margin-top:12px;flex:none}
 <dialog id="sheet" aria-labelledby="s-no"><div class="slip" tabindex="0"><div class="head"><div><h2 id="s-no"></h2><p id="s-when" class="note"></p></div><div id="s-stamp" class="stamp"></div></div>
  <p id="s-next" class="next"></p><ol id="s-steps" class="steps"></ol><div id="s-items" class="items"></div><div class="sum"><span id="s-total"></span><b id="s-points"></b></div></div>
  <div class="tear" aria-hidden="true"></div><button id="s-close" class="main" type="button">ปิด</button></dialog>
+<dialog id="pin-box" aria-labelledby="p-title"><form id="pin-form" class="slip" novalidate><h2 id="p-title"></h2><p id="p-note" class="note"></p>
+ <div><label for="pin">PIN</label><input id="pin" class="field" type="password" autocomplete="off" autocapitalize="none"></div>
+ <div id="again-row"><label for="again">ใส่ PIN อีกครั้ง</label><input id="again" class="field" type="password" inputmode="numeric" maxlength="6" autocomplete="off"></div>
+ <label class="check"><input id="show" type="checkbox">แสดง PIN</label>
+ <p id="pin-error" class="error" role="alert"></p>
+ <button id="pin-ok" class="main" type="submit"></button><button id="pin-back" class="text" type="button">กลับไปแก้เลขพนักงาน</button></form></dialog>
 <script>
 'use strict';
 const CONFIG={API:'https://beanhoundscan.mobile1234.site/api/staff',timeoutMs:30000,pullTimeoutMs:90000,refreshMs:60000,
@@ -111,7 +118,7 @@ const STATES={none:{reached:0,say:'ยังไม่สแกน',tone:'todo'},
  rejected:{over:true,say:'ไม่ผ่านการตรวจ',tone:'alert'},expired:{over:true,say:'เกินเวลา',tone:'mute'},zero:{over:true,say:'ไม่มีแต้ม',tone:'mute'}};
 const STEPS=['สแกนใบเสร็จ','ตรวจใบเสร็จ','กดรับแต้มบน LINE'];
 const $=id=>document.getElementById(id);
-const state={token:null,shop:'',day:'',data:null,tab:'all',timer:null,run:0,failed:false};
+const state={token:null,shop:'',view:'',day:'',data:null,tab:'all',timer:null,run:0,failed:false};
 const store={get(k){try{return JSON.parse(localStorage.getItem(k));}catch{return null;}},set(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v));}catch{}}};
 const fmt=options=>new Intl.DateTimeFormat(CONFIG.locale,{timeZone:CONFIG.zone,...options});
 const longDay=fmt({weekday:'short',day:'numeric',month:'short',year:'numeric'}),shortDay=fmt({day:'numeric',month:'short'}),hour=fmt({hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
@@ -132,12 +139,12 @@ async function api(path,options={},timeout=CONFIG.timeoutMs){
  finally{clearTimeout(timer);}
 }
 function showLogin(message=''){
- state.run++;state.token=null;state.data=null;clearInterval(state.timer);store.set(CONFIG.keys.session,null);if($('sheet').open)$('sheet').close();
- $('video').pause();$('rows').replaceChildren();$('work').hidden=true;$('logout').hidden=true;$('login').hidden=false;$('code').value='';$('login-error').textContent=message;
+ state.run++;state.token=null;state.data=null;clearInterval(state.timer);store.set(CONFIG.keys.session,null);for(const id of ['sheet','pin-box'])if($(id).open)$(id).close();
+ $('video').pause();$('rows').replaceChildren();$('work').hidden=true;$('logout').hidden=true;$('login').hidden=false;$('employee').value='';$('login-error').textContent=message;
  $('shop').value=store.get(CONFIG.keys.shop)||'';$('login').querySelector('h1').focus();
 }
 function showWork(){
- $('login').hidden=true;$('work').hidden=false;$('logout').hidden=false;$('title').textContent='บิลสาขา '+state.shop;$('title').focus({preventScroll:true});scrollTo(0,0);
+ $('login').hidden=true;$('work').hidden=false;$('logout').hidden=false;$('title').textContent='บิลสาขา '+(state.view||state.shop);$('title').focus({preventScroll:true});scrollTo(0,0);
  showVideo();load();clearInterval(state.timer);
  state.timer=setInterval(()=>{if(!document.hidden&&!$('sheet').open)load();},CONFIG.refreshMs);
 }
@@ -145,7 +152,7 @@ async function load(pull=false){
  const run=++state.run,day=state.day;
  if(pull){$('pull').disabled=true;$('fresh').textContent='กำลังดึงบิลจากระบบร้าน รอได้ถึง 1 นาที';}
  try{
-  const data=await api('/bills?'+new URLSearchParams({date:day,...(pull?{refresh:'1'}:{})}),{},pull?CONFIG.pullTimeoutMs:CONFIG.timeoutMs);
+  const data=await api('/bills?'+new URLSearchParams({shop:state.view,date:day,...(pull?{refresh:'1'}:{})}),{},pull?CONFIG.pullTimeoutMs:CONFIG.timeoutMs);
   if(run!==state.run)return;
   state.data=data;state.day=data.date===data.today?'':data.date;render();
  }catch(error){
@@ -154,9 +161,12 @@ async function load(pull=false){
   $('fresh').textContent=error.message;
  }finally{if(pull)$('pull').disabled=false;}
 }
+const shopLabel=name=>name.replace(/^.*?Bean\s?hound\s*/i,'')||name;
 function render(){
  const d=state.data,today=d.date===d.today;
- $('title').textContent='บิลสาขา '+d.shop_name.replace(/^.*?Beanhound\s*/i,'');
+ const many=d.branches.length>1;$('branch-row').hidden=!many;
+ if(many){$('branch').replaceChildren(...d.branches.map(b=>new Option(b.shop+' '+shopLabel(b.name),b.shop)));$('branch').value=d.shop;}
+ $('title').textContent='บิลสาขา '+shopLabel(d.shop_name);
  $('rule').textContent=d.cup_mode?'1 แก้ว = 1 แต้ม':d.minimum?'ได้แต้มเมื่อยอดบิลถึง '+money.format(d.minimum)+' บาท':'';
  $('day').textContent=(today?'วันนี้ ':'')+longDay.format(dayDate(d.date));
  $('prev').disabled=d.date<=shift(d.today,-d.days_back);$('nextday').disabled=today;$('pull').hidden=!today;
@@ -218,25 +228,52 @@ $('video').muted=true;$('video').addEventListener('error',()=>{state.failed=true
 $('play').onclick=()=>{const v=$('video');v.paused?v.play().catch(()=>{}):v.pause();};
 $('video-off').onclick=()=>{store.set(CONFIG.keys.hidden,localDay());showVideo();$('video-on').focus();};
 $('video-on').onclick=()=>{store.set(CONFIG.keys.hidden,null);$('video').currentTime=0;showVideo();scrollTo(0,0);$('play').focus();};
-$('show').onchange=event=>{$('code').type=event.target.checked?'text':'password';};
+const login=data=>api('/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+let entry=null; // who is signing in: {shop,employee,fresh,digits}
+function showPin(on){for(const id of ['pin','again'])$(id).type=on?'text':'password';}
+$('show').onchange=event=>showPin(event.target.checked);
+function askPin(){
+ const {employee,fresh,digits}=entry,pin=$('pin');
+ $('p-title').textContent=fresh?'ตั้ง PIN ของคุณ':'ใส่ PIN';
+ $('p-note').textContent='เลขพนักงาน '+employee+(fresh?' เข้าครั้งแรก ตั้งเลข 6 หลักที่จำได้ ห้ามใช้เลขซ้ำหรือเลขเรียง และอย่าบอกใคร':'');
+ pin.inputMode=digits?'numeric':'text';digits?pin.maxLength=6:pin.removeAttribute('maxlength');
+ pin.value=$('again').value='';$('show').checked=false;showPin(false);$('again-row').hidden=!fresh;$('pin-error').textContent='';
+ $('pin-ok').textContent=fresh?'ตั้ง PIN และเข้าใช้':'เข้าสู่ระบบ';
+ if(!$('pin-box').open)$('pin-box').showModal();pin.focus();
+}
 $('login-form').onsubmit=async event=>{
- event.preventDefault();const shop=$('shop').value.trim(),code=$('code').value.trim();
- if(!shop||!/^\d{8}$/.test(code)){$('login-error').textContent='ใส่รหัสสาขา และรหัสพนักงานให้ครบ 8 หลัก';(shop?$('code'):$('shop')).focus();return;}
+ event.preventDefault();const shop=$('shop').value.trim(),employee=$('employee').value.trim();
+ if(!shop||!employee){$('login-error').textContent='ใส่รหัสสาขาและเลขพนักงานให้ครบ';(shop?$('employee'):$('shop')).focus();return;}
  $('enter').disabled=true;$('login-error').textContent='';
- try{
-  const body=await api('/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({shop,code})});
-  Object.assign(state,{token:body.token,shop:body.shop,day:'',tab:'all'});$('code').value='';$('find').value='';
-  store.set(CONFIG.keys.shop,body.shop);store.set(CONFIG.keys.session,{token:body.token,shop:body.shop,until:Date.now()+body.expires_in*1000});showWork();
- }catch(error){$('login-error').textContent=error.message;}finally{$('enter').disabled=false;}
+ try{const body=await login({shop,employee});entry={shop,employee,fresh:body.step==='new',digits:body.digits};askPin();}
+ catch(error){$('login-error').textContent=error.message;}finally{$('enter').disabled=false;}
 };
+$('pin-form').onsubmit=async event=>{
+ event.preventDefault();const pin=$('pin').value.trim(),{shop,employee,fresh,digits}=entry;
+ const wrong=digits&&!/^\d{6}$/.test(pin)?'PIN ต้องเป็นตัวเลข 6 หลัก':!pin?'ใส่ PIN':fresh&&pin!==$('again').value.trim()?'PIN สองช่องไม่ตรงกัน':'';
+ if(wrong){$('pin-error').textContent=wrong;(fresh&&/สองช่อง/.test(wrong)?$('again'):$('pin')).focus();return;}
+ $('pin-ok').disabled=true;$('pin-error').textContent='';
+ try{
+  const body=await login({shop,employee,pin,new:fresh});
+  $('pin').value=$('again').value='';$('pin-box').close();
+  Object.assign(state,{token:body.token,shop:body.shop,view:'',day:'',tab:'all'});$('find').value='';
+  store.set(CONFIG.keys.shop,body.shop);store.set(CONFIG.keys.session,{token:body.token,shop:body.shop,until:Date.now()+body.expires_in*1000});showWork();
+ }catch(error){
+  // Someone set or cleared the PIN in between: ask the first step again.
+  if(error.status===409){$('pin-box').close();$('login-error').textContent=error.message;return;}
+  $('pin-error').textContent=error.message;$('pin').value=$('again').value='';$('pin').focus();
+ }finally{$('pin-ok').disabled=false;}
+};
+$('pin-back').onclick=()=>$('pin-box').close();$('pin-box').onclose=()=>{$('pin').value=$('again').value='';if(!state.token)$('employee').focus();};
 $('logout').onclick=()=>{api('/logout',{method:'POST'}).catch(()=>{});showLogin();};
 const move=n=>{if(!state.data)return;state.day=shift(state.data.date,n);load();};
 $('prev').onclick=()=>move(-1);$('nextday').onclick=()=>move(1);
+$('branch').onchange=()=>{state.view=$('branch').value;$('find').value='';store.set(CONFIG.keys.session,{...store.get(CONFIG.keys.session),view:state.view});load();};
 $('find').oninput=()=>state.data&&render();$('pull').onclick=()=>load(true);
 $('s-close').onclick=()=>$('sheet').close();$('sheet').onclick=event=>{if(event.target===$('sheet'))$('sheet').close();};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&state.token&&!$('sheet').open)load();});
 const saved=store.get(CONFIG.keys.session);
-if(saved&&saved.token&&saved.until>Date.now()){state.token=saved.token;state.shop=saved.shop;showWork();}else showLogin();
+if(saved&&saved.token&&saved.until>Date.now()){state.token=saved.token;state.shop=saved.shop;state.view=saved.view||'';showWork();}else showLogin();
 </script>
 </body>
 </html>

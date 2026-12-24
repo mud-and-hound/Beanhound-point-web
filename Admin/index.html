@@ -299,8 +299,8 @@ button.chip[aria-pressed=true]{border-color:var(--accent);background:var(--accen
 .cups-filters{align-items:start}
 .cups-shops{flex:3;min-width:280px;border:0;padding:0;margin:0}
 .cups-shops legend{margin-bottom:6px}
-.staff-code{font-size:18px;font-weight:600;margin-top:10px}
-.staff-code:empty{display:none}
+#staff-new{display:block;width:100%;max-width:520px;min-height:104px;margin:6px 0 10px;padding:8px 10px;border:1px solid var(--line);border-radius:var(--control-radius);font:inherit;resize:vertical;background:var(--paper)}
+#staff-test:empty,#staff-state:empty{display:none}
 .cups-boxes{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:8px}
 .cups-check{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:var(--small)}
 .cups-check input{width:18px;height:18px;flex:none}
@@ -576,11 +576,12 @@ body:has(#cups:not([hidden]) :is(#cups-detail,#cups-req-detail):not([hidden])){o
    </div>
    <p class="panel-note" data-copy="cupsFieldsNote"></p>
   </div>
-  <div class="panel crm-section" id="staff-codes"><h2 data-copy="staffTitle"></h2><p class="panel-note" data-copy="staffNote"></p>
+  <div class="panel crm-section" id="staff-people"><h2 data-copy="staffTitle"></h2><p class="panel-note" data-copy="staffNote"></p>
+   <p id="staff-test" class="panel-note"></p>
    <div class="cups-fields"><div><label for="staff-shop" data-copy="staffShop"></label><select id="staff-shop"></select></div></div>
-   <p id="staff-state" class="panel-note"></p>
-   <div class="cups-row"><button type="button" id="staff-issue"></button><button type="button" class="secondary" id="staff-revoke" data-copy="staffRevoke" hidden></button></div>
-   <p id="staff-code" role="status" class="staff-code"></p>
+   <label for="staff-new" data-copy="staffNew"></label><textarea id="staff-new" rows="4" spellcheck="false" data-copy-placeholder="staffNewHint"></textarea>
+   <div class="cups-row"><button type="button" id="staff-add" data-copy="staffAdd"></button></div>
+   <p id="staff-state" class="panel-note" role="status"></p><div id="staff-table"></div>
   </div>
   <section class="report crm-section" aria-labelledby="cups-log-title">
    <div class="report-head"><div class="report-heading"><span class="icon" data-icon="clock" aria-hidden="true"></span><div><h2 id="cups-log-title" data-copy="cupsLogTitle"></h2><p class="panel-note" id="cups-log-note"></p></div></div></div>
@@ -759,7 +760,7 @@ CONFIG.cups={
  pulls:{realtime:'Real Time',closed:'ปิดวัน',items:'รายการสินค้า'},
  triggers:{cron:'อัตโนมัติ',admin:'กดจากหน้านี้',test:'ทดสอบ'},
  searchDelayMs:300,
- editorKey:'beanhound.admin.editor',staffShop:'2017',
+ editorKey:'beanhound.admin.editor',staffShop:'2017',staffBatch:20,allShops:'*',
  reqScopes:{active:'รอดำเนินการ',all:'ทั้งหมด (ล่าสุด)'},
  reqKinds:{not_found:'ยังไม่พบบิล',new_item:'เมนูใหม่',mismatch:'ยอดไม่ตรง'},
  reqStatuses:{waiting:'ลูกค้ายังไม่กดแจ้ง',open:'รอตรวจ',approved:'อนุมัติแล้ว (รอลูกค้ารับ)',claimed:'ลูกค้ารับแต้มแล้ว',rejected:'ปฏิเสธ'},
@@ -794,9 +795,13 @@ Object.assign(CONFIG.messages,{
  cupsRuleSaved:'บันทึกกติกาแล้ว',
  cupsTabRequests:'คำขอจากลูกค้า',
  cupsPointsTitle:'ให้แต้มตามแก้ว (ขั้นที่ 2)',cupsPointsNote:'สาขาที่ติ๊กจะให้แต้ม 1 แก้ว = 1 แต้ม ทันทีที่ลูกค้าสแกน (การ์ดละไม่เกิน 10 แต้ม เพดาน 20 แก้วต่อบิล) · สาขาที่ไม่ติ๊กใช้แต้มตามยอดเงินแบบเดิม · ยกเลิกติ๊กเพื่อกลับแบบเดิมได้ทันที',
- staffTitle:'รหัสพนักงานหน้าร้าน',staffNote:'พนักงานใช้รหัสสาขากับรหัส 8 หลักนี้เข้าหน้า /Staff/ ดูบิลของสาขาตัวเองได้อย่างเดียว ดู CRM หรือแก้อะไรไม่ได้',
- staffShop:'สาขา',staffNone:'สาขานี้ยังไม่มีรหัส พนักงานจึงยังเข้าไม่ได้',staffHas:'มีรหัสแล้ว สร้างเมื่อ {when}',staffIssue:'สร้างรหัส',staffReissue:'เปลี่ยนรหัสใหม่',staffRevoke:'ยกเลิกรหัส',
- staffShow:'รหัสสาขา {shop} คือ {code} จดไว้ตอนนี้ ระบบจะไม่แสดงอีก',staffRevoked:'ยกเลิกรหัสสาขา {shop} แล้ว',staffConfirm:'มือถือทุกเครื่องของสาขา {shop} จะออกจากระบบ ทำต่อไหม',
+ staffTitle:'พนักงานที่เข้าหน้า Staff ได้',staffNote:'พนักงานเข้าหน้า /Staff/ ด้วยรหัสสาขา เลขพนักงาน และ PIN 6 หลักที่ตั้งเองตอนเข้าครั้งแรก ดูบิลของสาขาตัวเองได้อย่างเดียว',
+ staffShop:'สาขา',staffAll:'ทุกสาขา (เฉพาะ IT / สำนักงานใหญ่)',staffNew:'เพิ่มพนักงาน (บรรทัดละ 1 คน)',staffNewHint:'เลขพนักงาน เว้นวรรค ชื่อ\nวางจาก Excel ได้',staffAdd:'เพิ่มรายชื่อ',
+ staffTest:'เปิดบัญชีทดสอบอยู่: สาขา {shop} เลขพนักงาน {user} ใช้ได้ถึง {until} แล้วปิดเอง',
+ staffCount:'มีรายชื่อ {count} คน',staffNone:'ยังไม่มีรายชื่อ',staffHere:'นอกจากนี้มี {count} คนที่ดูได้ทุกสาขา',staffAdded:'เพิ่มแล้ว {count} คน',
+ colEmployee:'เลขพนักงาน',colPerson:'ชื่อ',colSeen:'เข้าล่าสุด',colManage:'จัดการ',staffPinSet:'ตั้งเมื่อ {when}',staffPinNone:'ยังไม่ตั้ง',
+ staffClear:'ล้าง PIN',staffRemove:'เอาออก',staffClearAsk:'{who} จะออกจากระบบทุกเครื่อง และต้องตั้ง PIN ใหม่ ทำต่อไหม',staffRemoveAsk:'เอา {who} ออกจาก {shop} ไหม',
+ staffCleared:'ล้าง PIN ของ {who} แล้ว',staffRemoved:'เอา {who} ออกแล้ว',
  cupsPointsShops:'สาขาที่ให้แต้มตามแก้ว',cupsWindow:'ต้องสแกนภายใน (ชั่วโมงหลังซื้อ, 0 = ไม่จำกัด)',cupsDaily:'จำกัดบิลต่อบัญชี LINE ต่อวัน (0 = ไม่จำกัด)',
  cupsDelivery:'บิลเดลิเวอรี (Grab, LINE MAN, Robinhood) ได้แต้ม',
  cupsFieldsNote:'จำกัดต่อบัญชี LINE ใช้ได้เมื่อเปิด LINE Login เท่านั้น · คำขอที่แอดมินอนุมัติไม่ติดเวลาสแกน เพราะความล่าช้ามาจากระบบ',
@@ -1423,7 +1428,7 @@ renderAttachments();
 <script id="app-cups">
 // ── Cup counting (step 1) ──────────────────────────────────────────────────
 const CU=CONFIG.cups;
-const cup={loaded:false,meta:null,staff:{},tab:'bills',generation:0,bills:null,items:null,picked:new Set(),detail:null,timer:0,requests:null,request:null,image:null,blocking:false};
+const cup={loaded:false,meta:null,staff:[],tab:'bills',generation:0,bills:null,items:null,picked:new Set(),detail:null,timer:0,requests:null,request:null,image:null,blocking:false};
 const cupStateKeys=Object.keys(CU.states);
 
 const tableName=name=>copy('cupsTableOf',{name});
@@ -1432,7 +1437,7 @@ function cupsReset(){
  for(const id of ['cups-shop-boxes','cups-kpis','cups-bill-table','cups-detail-body','cups-item-table','cups-shop-table','cups-log-table','cups-dept','cups-item-shop','cups-scope','cups-state'])$(id).replaceChildren();
  for(const id of ['cups-last','cups-bills-note','cups-items-note','cups-log-note','cups-picked'])$(id).textContent='';
  $('cups-detail').hidden=true;$('cups-error').hidden=true;
- cup.staff={};$('staff-shop').replaceChildren();$('staff-code').textContent='';$('staff-state').textContent='';
+ cup.staff=[];for(const id of ['staff-shop','staff-table'])$(id).replaceChildren();for(const id of ['staff-state','staff-test'])$(id).textContent='';$('staff-new').value='';
  cup.requests=null;cup.request=null;showCupBlock([]);$('cups-req-detail').hidden=true;$('cups-req-count').textContent='';
  if(cup.image){URL.revokeObjectURL(cup.image);cup.image=null;}
 }
@@ -1448,7 +1453,7 @@ async function cupsStart(){
   await loadCupRequests();
  }catch(error){cupsError(error);}
 }
-async function cupsMeta(){const meta=await cupsJson('/meta');cup.meta=meta;renderCupsMeta();loadStaffCodes();return meta;}
+async function cupsMeta(){const meta=await cupsJson('/meta');cup.meta=meta;renderCupsMeta();loadStaff();return meta;}
 function enabledShops(){return (cup.meta?.shops||[]).filter(shop=>shop.enabled);}
 function shopName(code){return (cup.meta?.shops||[]).find(shop=>shop.shop_code===code)?.shop_name||code;}
 function renderCupsMeta(){
@@ -1588,28 +1593,41 @@ async function setCupItems(codes,value,signed=false){
 }
 
 // ── Shops, rules and pull log ──
-// ── Staff codes: one per branch, shown once ──
-async function loadStaffCodes(){
+// ── Staff: who may open /Staff/ for each branch ──
+function keepStaff(body){cup.staff=body.people;$('staff-test').textContent=body.test?copy('staffTest',{...body.test,until:day(body.test.until)}):'';}
+async function loadStaff(){
  const generation=cup.generation;
- try{const body=await cupsJson('/staff-codes');if(generation!==cup.generation||!cup.meta)return;cup.staff=body.codes||{};}catch{return;}
+ try{const body=await cupsJson('/staff');if(generation!==cup.generation||!cup.meta)return;keepStaff(body);}catch{return;}
  const picked=$('staff-shop').value,shops=enabledShops();
- $('staff-shop').replaceChildren(...shops.map(shop=>option(shop.shop_code,shop.shop_code+' '+shop.shop_name)));
- $('staff-shop').value=shops.some(shop=>shop.shop_code===picked)?picked:shops.some(shop=>shop.shop_code===CU.staffShop)?CU.staffShop:shops[0]?.shop_code||'';
- renderStaffCode();
+ $('staff-shop').replaceChildren(...shops.map(shop=>option(shop.shop_code,shop.shop_code+' '+shop.shop_name)),option(CU.allShops,copy('staffAll')));
+ $('staff-shop').value=picked===CU.allShops||shops.some(shop=>shop.shop_code===picked)?picked:shops.some(shop=>shop.shop_code===CU.staffShop)?CU.staffShop:shops[0]?.shop_code||'';
+ renderStaff();
 }
-function renderStaffCode(){
- const at=cup.staff[$('staff-shop').value];
- $('staff-state').textContent=at?copy('staffHas',{when:when(at)}):copy('staffNone');
- $('staff-issue').textContent=copy(at?'staffReissue':'staffIssue');$('staff-issue').disabled=!$('staff-shop').value;$('staff-revoke').hidden=!at;
+function renderStaff(message){
+ const shop=$('staff-shop').value,rows=cup.staff.filter(person=>person.shops.includes(shop)),all=shop===CU.allShops?0:cup.staff.filter(person=>person.shops.includes(CU.allShops)).length;
+ $('staff-add').disabled=!shop;$('staff-state').textContent=(message||(rows.length?copy('staffCount',{count:number.format(rows.length)}):copy('staffNone')))+(all?' · '+copy('staffHere',{count:number.format(all)}):'');
+ $('staff-table').replaceChildren(...(rows.length?[dataTable([
+  [copy('colEmployee'),row=>row.emp_no,false,'lead'],[copy('colPerson'),row=>row.name||null],
+  ['PIN',row=>row.pin_at?copy('staffPinSet',{when:when(row.pin_at)}):copy('staffPinNone')],[copy('colSeen'),row=>row.seen?when(row.seen):null],
+  [copy('colManage'),row=>node('span',{class:'cups-actions'},
+   row.pin_at?node('button',{type:'button',class:'secondary',text:copy('staffClear'),onclick:()=>changeStaff('clear',row)}):null,
+   node('button',{type:'button',class:'secondary',text:copy('staffRemove'),onclick:()=>changeStaff('remove',row)})),false,'wide'],
+ ],rows,tableName(copy('staffTitle')))]:[]));
 }
-async function setStaffCode(action){
- const shop=$('staff-shop').value;if(!shop||(cup.staff[shop]&&!confirm(copy('staffConfirm',{shop}))))return;
- $('staff-code').textContent='';
+async function addStaff(){
+ const shop=$('staff-shop').value,people=$('staff-new').value.split('\n').map(line=>line.trim()).filter(Boolean).map(line=>{const [emp_no,...name]=line.split(/[\s,]+/);return {emp_no,name:name.join(' ')};});
+ if(!people.length){$('staff-new').focus();return;}
+ $('staff-add').disabled=true;
  try{
-  const body=await cupsPost('/staff-codes',{shop_code:shop,action});
-  if(body.code)cup.staff[shop]=Date.now()/1000;else delete cup.staff[shop];
-  renderStaffCode();$('staff-code').textContent=body.code?copy('staffShow',{shop,code:body.code}):copy('staffRevoked',{shop});
- }catch(error){status(error.message,true);}
+  for(let at=0;at<people.length;at+=CU.staffBatch)keepStaff(await cupsPost('/staff',{action:'add',shop_code:shop,people:people.slice(at,at+CU.staffBatch)}));
+  $('staff-new').value='';renderStaff(copy('staffAdded',{count:number.format(people.length)}));
+ }catch(error){renderStaff();status(error.message,true);}
+}
+async function changeStaff(action,row){
+ const shop=$('staff-shop').value,who=row.emp_no+(row.name?' '+row.name:'');
+ if(!confirm(copy(action==='clear'?'staffClearAsk':'staffRemoveAsk',{who,shop:$('staff-shop').selectedOptions[0].textContent})))return;
+ try{keepStaff(await cupsPost('/staff',{action,shop_code:shop,emp_no:row.emp_no}));renderStaff(copy(action==='clear'?'staffCleared':'staffRemoved',{who}));}
+ catch(error){status(error.message,true);}
 }
 function renderCupShops(){
  $('cups-shop-table').replaceChildren(dataTable([
@@ -1781,9 +1799,8 @@ $('cups-bulk-no').addEventListener('click',()=>setCupItems([...cup.picked],false
 $('cups-bulk-reset').addEventListener('click',()=>setCupItems([...cup.picked],null));
 $('cups-count-free').addEventListener('change',async event=>{try{await cupsPost('/settings',{count_free:event.target.checked});status(copy('cupsRuleSaved'));if(cup.bills)await loadCupBills();}catch(error){event.target.checked=!event.target.checked;status(error.message,true);}});
 $('cups-pull').addEventListener('click',pullCupsNow);
-$('staff-shop').addEventListener('change',()=>{$('staff-code').textContent='';renderStaffCode();});
-$('staff-issue').addEventListener('click',()=>setStaffCode('issue'));
-$('staff-revoke').addEventListener('click',()=>setStaffCode('revoke'));
+$('staff-shop').addEventListener('change',()=>renderStaff());
+$('staff-add').addEventListener('click',addStaff);
 $('cups-retry').addEventListener('click',cupsStart);
 renderPicked();
 </script>
