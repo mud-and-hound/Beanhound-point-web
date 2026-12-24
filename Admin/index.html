@@ -368,6 +368,91 @@ label{margin-bottom:3px}
 .cups-tabs .chip:hover:not(:disabled){background:transparent;border-bottom-color:var(--line)}
 .panel-note{color:var(--muted)}
 .cups-boxes{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:4px 14px}
+/* ── Phone (700px and narrower): bottom menu, folded filters, cards instead of wide tables. Desktop is untouched. ── */
+.filter-more{display:none}
+@media(max-width:700px){
+:root{--control:44px;--text:15px;--small:13.5px;--heading:20px;--subheading:16px;--nav:62px}
+html{scrollbar-gutter:auto;scroll-padding-bottom:calc(var(--nav) + 12px + var(--safe-bottom))}
+main{padding-bottom:calc(var(--nav) + 20px + var(--safe-bottom))}
+input,select,textarea{font-size:16px!important}
+header{flex-wrap:nowrap;gap:8px}header .byline{display:none}header .brand{letter-spacing:.08em}
+header .header-actions{width:auto;flex:none;display:flex;gap:8px}
+header .header-actions button,#logout{flex:none;min-height:44px;padding:4px 12px;font-size:14px}
+#logout>.icon{display:none}
+#feedback-open{width:44px;padding:0!important;font-size:0!important;gap:0}#feedback-open>.icon{width:22px;height:22px}
+#timezone{display:none}
+#status{margin:6px 0 4px}
+.views{position:fixed;z-index:9;inset:auto 0 0;margin:0;padding:0 var(--safe-right) var(--safe-bottom) var(--safe-left);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--paper);border:0;border-top:1px solid var(--line)}
+.view-tab,.view-tab[aria-current=page],.view-tab[aria-current=page]:hover:not(:disabled){min-height:var(--nav);padding:6px 2px;flex-direction:column;gap:3px;font-size:12px;line-height:1.3;border:0;border-top:3px solid transparent}
+.view-tab>.icon{width:24px;height:24px}
+.view-tab[aria-current=page],.view-tab[aria-current=page]:hover:not(:disabled){background:var(--accent-soft);border-top-color:var(--accent)}
+.topline{display:flex;align-items:center;flex-wrap:wrap}.topline>div{flex:1 1 auto}
+.metrics{gap:8px}.metric{padding:8px 12px;grid-template-columns:minmax(0,1fr) auto}.metric>.icon{display:none}
+.metric strong{grid-column:2;grid-row:1}.metric .crm-kpi-sub{grid-column:1/-1}
+.filters,.crm-filters{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.crm-filters>*{min-width:0!important;width:100%}
+.filter-more{display:flex;justify-content:space-between;text-align:left;width:100%}
+.filter-more>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.filter-more::after{content:"";flex:none;width:9px;height:9px;margin:0 4px 4px 0;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.filter-more[aria-expanded=true]::after{transform:rotate(225deg);margin:4px 4px 0 0}
+form:not(.open)>.more{display:none!important}
+.cups-submit button{width:100%}
+.cups-shops{min-width:0}.cups-boxes{grid-template-columns:minmax(0,1fr);gap:0}
+.cups-check{min-height:44px;font-size:15px;margin:0}#cups input[type=checkbox]{width:24px;height:24px}
+.cups-row button,.cups-actions button,.table-scroll td button,.report-head button{min-height:44px;padding:6px 14px;font-size:14px}
+.cups-fields>div,.cups-fields input[type=number],.cups-fields select{width:100%}
+.cups-tabs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);overflow:hidden}
+.cups-tabs .chip,.cups-tabs .chip[aria-pressed=true],.cups-tabs .chip[aria-pressed=true]:hover:not(:disabled){min-height:46px;justify-content:center;padding:6px;font-size:14px;border:0;box-shadow:0 0 0 .5px var(--line)}
+.cups-tabs .chip[aria-pressed=true],.cups-tabs .chip[aria-pressed=true]:hover:not(:disabled){background:var(--accent-soft);box-shadow:inset 0 -3px 0 var(--accent)}
+#inbox-filter .chip{min-height:44px;padding:6px 14px}
+.report-heading>div{align-items:baseline}
+.report .export-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.page-size select{min-width:0;width:100%}.page-size span,#applied-range{display:none}#export-open{padding:4px 8px}
+.pagination>div{width:100%}.pagination>div button{flex:1}
+/* cards */
+.table-scroll{max-height:none;min-height:0;overflow:visible}
+.table-scroll>table,.table-scroll tbody{display:block;text-align:left}
+.table-scroll caption{display:none}
+.table-scroll thead{display:none}
+.table-scroll tbody tr{position:relative;display:grid;grid-auto-flow:dense;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px;padding:12px;border-bottom:1px solid var(--table-line)}
+.table-scroll tbody tr:last-child{border-bottom:0}
+.table-scroll td,.table-scroll td:not(:last-child){display:block;min-width:0;max-width:none!important;padding:0;border:0;text-align:left;overflow-wrap:anywhere}
+.table-scroll td[data-label]::before{content:attr(data-label);display:block;color:var(--muted);font-size:12px;line-height:1.4;font-weight:400}
+.table-scroll td:empty,.table-scroll td:has(>:is(.flags,.cups-row):empty),.table-scroll td.row-index{display:none!important}
+.table-scroll td.lead{color:var(--accent);font-weight:600;font-size:17px;order:-1}.table-scroll td.lead::before{color:var(--muted)}
+.table-scroll td.wide{grid-column:1/-1}.table-scroll td.wide::before{display:none}.table-scroll td.wide>.cups-name{font-weight:600;font-size:16px}
+.table-scroll td.wide .cups-actions{justify-content:flex-start}.table-scroll td.wide .cups-actions button{flex:1}
+.table-scroll td .flags,.profile-person{justify-content:flex-start}
+.cell-detail,.profile-detail{margin:0}.cell-detail summary{justify-content:flex-start}
+.table-scroll td.opens{grid-column:3;align-self:end;justify-self:end}
+.table-scroll td.opens::before{display:none}
+/* the whole card opens the bill; a transform on press would shrink the tap area to the button and lose the click */
+.table-scroll td.opens>button:active:not(:disabled){transform:none}
+.table-scroll td.opens>button::after{content:"";position:absolute;inset:0}
+.table-scroll td.opens>button:focus-visible{outline:0}.table-scroll tr:has(td.opens>button:focus-visible){outline:3px solid var(--accent);outline-offset:-3px}
+.table-scroll td.pick::before{display:none}.table-scroll td.pick input{margin:6px 0}
+.table-scroll thead:has(.pick-all){display:block;border-bottom:1px solid var(--table-line)}
+.table-scroll thead:has(.pick-all) th:not(.pick-all){display:none}
+.table-scroll thead:has(.pick-all) tr,.table-scroll th.pick-all{display:flex;align-items:center;gap:10px;min-height:48px;border:0;position:static}.table-scroll th.pick-all{padding:0 12px}
+.table-scroll th.pick-all::after{content:attr(data-label);font-weight:500}
+.table-scroll td:has(>.flags){grid-column:1/-1}.table-scroll .chip{white-space:normal}
+#crm .metric strong{grid-column:1/-1;grid-row:auto}
+#crm .table-scroll{max-height:75dvh;overflow-y:auto}
+#crm svg text{font-size:11px}
+.table-view summary{min-height:44px;display:list-item;line-height:44px}
+.upload-list li{display:flex!important;flex-wrap:wrap;gap:4px 10px}.upload-list li>*{min-width:0}.upload-list li>div{flex:1 1 100%;order:1}
+/* the report keeps sorting: headings become one row that slides sideways */
+#thead{display:block;border-bottom:1px solid var(--table-line);background:var(--table-head)}
+#thead tr{display:flex;gap:6px;overflow-x:auto;padding:6px 12px}
+#thead th{flex:none;position:static;display:block;border:1px solid var(--table-line)!important;border-radius:var(--radius);background:var(--paper);padding:0}
+#thead th.row-number{display:none}#thead .sort-button{min-height:44px;padding:4px 10px;gap:6px;font-size:14px}#thead .sort-arrow{position:static}
+#thead th[aria-sort=ascending],#thead th[aria-sort=descending]{background:var(--accent-soft);border-color:var(--accent)!important}
+/* bill and request details cover the screen, so closing returns to the same place in the list */
+#cups-detail,#cups-req-detail{position:fixed;z-index:10;inset:0;margin:0;border:0;border-radius:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(20px + var(--safe-bottom))}
+#cups-detail>.report-head,#cups-req-detail>.report-head{position:sticky;top:0;z-index:2;flex-direction:row;padding-top:calc(10px + var(--safe-top))}
+.cups-req-grid{padding:12px}
+body:has(#cups:not([hidden]) :is(#cups-detail,#cups-req-detail):not([hidden])){overflow:hidden}
+}
+@media(max-width:350px){header .brand-stamp{display:none}}
 </style>
 </head>
 <body>
@@ -395,12 +480,13 @@ label{margin-bottom:3px}
  <p class="summary-note" data-copy="summaryNote"></p>
  <form id="filter-form" class="filters" novalidate>
   <div><label for="kind" data-copy="dataset"></label><select id="kind"></select></div>
-  <div><label for="start-picker" data-copy="start"></label><input type="hidden" id="start"><button type="button" id="start-picker" class="secondary date-trigger" aria-haspopup="dialog" aria-controls="date-dialog" aria-describedby="status"><span id="start-label"></span><span class="icon" data-icon="calendar" aria-hidden="true"></span></button></div>
-  <div><label for="end-picker" data-copy="end"></label><input type="hidden" id="end"><button type="button" id="end-picker" class="secondary date-trigger" aria-haspopup="dialog" aria-controls="date-dialog" aria-describedby="status"><span id="end-label"></span><span class="icon" data-icon="calendar" aria-hidden="true"></span></button></div>
-  <div><label for="shop" data-copy="shop"></label><select id="shop"></select></div>
+  <button type="button" class="secondary filter-more" aria-expanded="false"><span data-fallback="moreReport"></span></button>
+  <div class="more"><label for="start-picker" data-copy="start"></label><input type="hidden" id="start"><button type="button" id="start-picker" class="secondary date-trigger" aria-haspopup="dialog" aria-controls="date-dialog" aria-describedby="status"><span id="start-label"></span><span class="icon" data-icon="calendar" aria-hidden="true"></span></button></div>
+  <div class="more"><label for="end-picker" data-copy="end"></label><input type="hidden" id="end"><button type="button" id="end-picker" class="secondary date-trigger" aria-haspopup="dialog" aria-controls="date-dialog" aria-describedby="status"><span id="end-label"></span><span class="icon" data-icon="calendar" aria-hidden="true"></span></button></div>
+  <div class="more"><label for="shop" data-copy="shop"></label><select id="shop"></select></div>
   <div><label for="bill" data-copy="bill"></label><div class="search-row"><input id="bill" type="search" autocomplete="off"><button type="submit" id="search-bill" data-copy="search"></button><button type="button" id="clear-search" class="secondary" data-copy="clear" hidden></button></div></div>
-  <div><label for="result" data-copy="result"></label><select id="result"></select></div>
-  <div class="filter-actions"><button type="button" id="clear-filters" class="secondary" data-copy="clearFilters" data-button-icon="repeat"></button></div>
+  <div class="more"><label for="result" data-copy="result"></label><select id="result"></select></div>
+  <div class="filter-actions more"><button type="button" id="clear-filters" class="secondary" data-copy="clearFilters" data-button-icon="repeat"></button></div>
   <p class="filter-note" id="filter-note"></p>
  </form>
  <section class="report" aria-labelledby="table-title">
@@ -445,8 +531,9 @@ label{margin-bottom:3px}
  <div id="cups-pane-bills" data-cups-pane>
   <form id="cups-bill-filters" class="crm-filters cups-filters" novalidate>
    <div><label for="cups-date" data-copy="cupsDate"></label><input id="cups-date" type="date"></div>
-   <fieldset class="cups-shops"><legend data-copy="cupsShops"></legend><div id="cups-shop-boxes" class="cups-boxes"></div><div class="cups-row"><button type="button" class="secondary" id="cups-shops-all" data-copy="cupsAll"></button><button type="button" class="secondary" id="cups-shops-none" data-copy="cupsNone"></button></div></fieldset>
-   <div class="cups-submit"><button type="submit" data-copy="cupsShow" data-button-icon="search"></button></div>
+   <button type="button" class="secondary filter-more" aria-expanded="false"><span data-fallback="moreBills"></span></button>
+   <fieldset class="cups-shops more"><legend data-copy="cupsShops"></legend><div id="cups-shop-boxes" class="cups-boxes"></div><div class="cups-row"><button type="button" class="secondary" id="cups-shops-all" data-copy="cupsAll"></button><button type="button" class="secondary" id="cups-shops-none" data-copy="cupsNone"></button></div></fieldset>
+   <div class="cups-submit more"><button type="submit" data-copy="cupsShow" data-button-icon="search"></button></div>
   </form>
   <div class="metrics" id="cups-kpis"></div>
   <p id="cups-bills-note" class="panel-note"></p>
@@ -462,10 +549,11 @@ label{margin-bottom:3px}
  <div id="cups-pane-items" data-cups-pane hidden>
   <form id="cups-item-filters" class="crm-filters" novalidate>
    <div><label for="cups-q" data-copy="cupsSearch"></label><input id="cups-q" type="search" autocomplete="off" data-copy-placeholder="cupsSearchHint"></div>
-   <div><label for="cups-scope" data-copy="cupsScope"></label><select id="cups-scope"></select></div>
-   <div><label for="cups-state" data-copy="cupsState"></label><select id="cups-state"></select></div>
-   <div><label for="cups-dept" data-copy="cupsDept"></label><select id="cups-dept"></select></div>
-   <div><label for="cups-item-shop" data-copy="cupsItemShop"></label><select id="cups-item-shop"></select></div>
+   <button type="button" class="secondary filter-more" aria-expanded="false"><span data-fallback="moreItems"></span></button>
+   <div class="more"><label for="cups-scope" data-copy="cupsScope"></label><select id="cups-scope"></select></div>
+   <div class="more"><label for="cups-state" data-copy="cupsState"></label><select id="cups-state"></select></div>
+   <div class="more"><label for="cups-dept" data-copy="cupsDept"></label><select id="cups-dept"></select></div>
+   <div class="more"><label for="cups-item-shop" data-copy="cupsItemShop"></label><select id="cups-item-shop"></select></div>
   </form>
   <div class="panel cups-bulk"><span id="cups-picked"></span><div class="cups-row"><button type="button" id="cups-bulk-yes" data-copy="cupsSetYes"></button><button type="button" class="secondary" id="cups-bulk-no" data-copy="cupsSetNo"></button><button type="button" class="secondary" id="cups-bulk-reset" data-copy="cupsSetReset"></button></div></div>
   <section class="report crm-section" aria-labelledby="cups-items-title">
@@ -636,6 +724,7 @@ CONFIG.feedback={
  imageType:'image/png',
 };
 Object.assign(CONFIG.messages,{
+ moreReport:'วันที่ สาขา สถานะ',moreBills:'เลือกสาขา',moreItems:'ตัวกรองเพิ่มเติม',moreShops:'สาขา {picked} จาก {all}',pickAllShown:'เลือกทั้งหมดที่แสดง',
  viewsLabel:'เลือกพื้นที่ทำงาน',viewReports:'รายงานรับแต้ม',viewCrm:'CRM วิเคราะห์',viewInbox:'กล่องข้อเสนอแนะ',close:'ปิด',
  crmEyebrow:'CRM · วิเคราะห์ลูกค้าและยอดขาย',crmTitle:'วิเคราะห์ยอดขาย ลูกค้า และเทียบข้อมูล',crmIntro:'อัปโหลด Journal จาก CM POS และประวัติแต้มจาก LINE แล้วระบบจะสรุปเมนูขายดี ช่วงเวลา ลูกค้าที่กลับมาซ้ำ และตรวจว่าใบเสร็จในระบบตรงกับ POS และ LINE หรือไม่',
  dropTitle:'ลากไฟล์มาวางที่นี่ หรือกดเพื่อเลือกไฟล์',dropHint:'Journal (.xlsx) จาก CM POS หรือประวัติแต้มบัตร LINE (.csv) · เลือกหลายไฟล์พร้อมกันได้',dropButton:'เลือกไฟล์',
@@ -805,10 +894,25 @@ function render(data){
  // The row number counts rows as shown, continuing across pages; it has no database column to sort.
  const first=(data.page-1)*(data.page_size||0);
  for(const key of columns){const th=document.createElement('th');th.scope='col';if(key===CONFIG.rowNumber){th.className='row-number';th.textContent=CONFIG.columns[key];head.append(th);continue;}const button=document.createElement('button');button.type='button';button.className='sort-button';button.dataset.sort=key;const label=CONFIG.columns[key]||copy('unknownColumn');button.textContent=label;const active=state.sort===key;const next=active&&state.direction==='asc'?'desc':'asc';button.setAttribute('aria-label',copy('sortHint',{column:label,direction:copy(next)}));th.setAttribute('aria-sort',active?CONFIG.sortDirections[state.direction]:'none');const arrow=localIcon(CONFIG.sortIcons[active?state.direction:'none'],'icon sort-arrow');button.append(arrow);button.addEventListener('click',()=>{if(state.busy)return;state.sort=key;state.direction=next;state.page=1;load().then(()=>{Array.from(document.querySelectorAll('.sort-button')).find(el=>el.dataset.sort===key)?.focus({preventScroll:true});});});th.append(button);head.append(th);}$('thead').append(head);
- for(const [index,row] of data.rows.entries()){const tr=document.createElement('tr');for(const key of columns){const td=document.createElement('td');if(key===CONFIG.rowNumber){const content=document.createElement('div');content.className='cell-value cell-short';content.textContent=number.format(first+index+1);td.className='number';td.append(content);tr.append(td);continue;}if(key==='line_user_id'){renderProfile(td,row);tr.append(td);continue;}if(key==='user_agent'){renderDevice(td,row[key]);tr.append(td);continue;}const value=fieldValue(key,row[key],row);const content=document.createElement('div');content.className='cell-value';content.textContent=value;
-if(value.length>CONFIG.cellPreviewChars||value.includes('\n')){const detail=document.createElement('details'),summary=document.createElement('summary');detail.className='cell-detail';summary.textContent=copy('detail');const preview=document.createElement('div');preview.className='cell-value';preview.textContent=value.slice(0,CONFIG.cellPreviewChars)+copy('ellipsis');td.append(preview);detail.append(summary,content);detail.addEventListener('toggle',()=>{preview.hidden=detail.open;summary.textContent=copy(detail.open?'collapse':'detail');});td.append(detail);}else{content.classList.add('cell-short');td.append(content);}if(CONFIG.numeric.includes(key))td.className='number';tr.append(td);}$('tbody').append(tr);}
+ for(const [index,row] of data.rows.entries()){const tr=document.createElement('tr');for(const key of columns){const td=document.createElement('td');td.dataset.label=CONFIG.columns[key]||copy('unknownColumn');if(key===CONFIG.rowNumber){const content=document.createElement('div');content.className='cell-value cell-short';content.textContent=number.format(first+index+1);td.className='number row-index';td.append(content);tr.append(td);continue;}if(key==='line_user_id'){renderProfile(td,row);tr.append(td);continue;}if(key==='user_agent'){renderDevice(td,row[key]);tr.append(td);continue;}const value=fieldValue(key,row[key],row);const content=document.createElement('div');content.className='cell-value';content.textContent=value;
+if(value.length>CONFIG.cellPreviewChars||value.includes('\n')){const detail=document.createElement('details'),summary=document.createElement('summary');detail.className='cell-detail';summary.textContent=copy('detail');const preview=document.createElement('div');preview.className='cell-value';preview.textContent=value.slice(0,CONFIG.cellPreviewChars)+copy('ellipsis');td.append(preview);detail.append(summary,content);detail.addEventListener('toggle',()=>{preview.hidden=detail.open;summary.textContent=copy(detail.open?'collapse':'detail');});td.append(detail);}else{content.classList.add('cell-short');td.append(content);}if(CONFIG.numeric.includes(key))td.className='number';if(key==='bill_no')td.classList.add('lead');tr.append(td);}$('tbody').append(tr);}
+ refreshMore();
 
 }
+// Phones fold the filters; the button says what is chosen, so a folded filter is never a surprise.
+function refreshMore(){
+ document.querySelectorAll('.filter-more').forEach(button=>{
+  const form=button.form,span=button.firstElementChild,parts=[];
+  if(form.id==='filter-form'&&$('start').value){const days=['start','end'].map(id=>$(id+'-label').textContent.replace(/\s\S+$/,''));parts.push(days[0]===days[1]?days[0]:days.join(' – '));}
+  form.querySelectorAll('.more select').forEach(select=>{if(select.selectedIndex>0)parts.push(select.selectedOptions[0].textContent);});
+  const boxes=[...form.querySelectorAll('.more input[type=checkbox]')];if(boxes.length)parts.push(copy('moreShops',{picked:boxes.filter(box=>box.checked).length,all:boxes.length}));
+  span.textContent=parts.join(' · ')||copy(span.dataset.fallback);
+ });
+}
+document.querySelectorAll('.filter-more').forEach(button=>{
+ button.addEventListener('click',()=>button.setAttribute('aria-expanded',String(button.form.classList.toggle('open'))));
+ button.form.addEventListener('change',refreshMore);
+});
 function datasetControls(){const dated=CONFIG.dated.includes($('kind').value);for(const id of ['start','end','start-picker','end-picker','shop','bill','search-bill','clear-search','clear-filters'])$(id).disabled=!dated;$('result').disabled=$('kind').value!=='attempts';$('filter-note').textContent=copy(dated?'rangeNote':'configNote');}
 function validate(){const valid=Boolean($('start').value&&$('end').value&&$('start').value<=$('end').value);for(const id of ['start-picker','end-picker'])$(id).setAttribute('aria-invalid',String(!valid));if(!valid){status(copy('invalidRange'),true);$('start-picker').focus();}return valid;}
 async function load(){
@@ -1112,7 +1216,7 @@ function renderSales(data){
 }
 function dataTable(columns,rows,label){
  const head=node('tr',{},...columns.map(([label])=>node('th',{scope:'col',text:label})));
- const body=rows.map((row,index)=>node('tr',{},...columns.map(([,cell,numeric])=>{const value=cell(row,index);return node('td',{class:numeric?'number':null},value instanceof Node?value:document.createTextNode(value??copy('dash')));})));
+ const body=rows.map((row,index)=>node('tr',{},...columns.map(([label,cell,numeric,kind])=>{const value=cell(row,index);return node('td',{class:[numeric?'number':'',kind||''].join(' ').trim()||null,'data-label':label},value instanceof Node?value:value===''?null:document.createTextNode(value??copy('dash')));})));
  return node('div',{class:'table-scroll',tabindex:'0',role:'region','aria-label':label},node('table',{},node('thead',{},head),node('tbody',{},...body)));
 }
 function renderCustomers(data){
@@ -1125,7 +1229,7 @@ function renderCustomers(data){
   metric('calendar',copy('kpiVisits'),copy('times',{value:average.format(k.avg_visits)})),
   metric('profile',copy('kpiNew'),copy('people',{value:number.format(k.new)})));
  const buckets=barList(data.buckets,{label:row=>row.to===null?copy('bucketOpen',{from:row.from}):row.to===row.from?copy('bucketOne',{from:row.from}):copy('bucketLabel',{from:row.from,to:row.to}),value:row=>row.customers,format:value=>copy('people',{value:number.format(value)}),sub:row=>percent.format(row.customers/(k.customers||1))});
- const columns=[[copy('colRow'),(row,index)=>number.format(index+1),true],
+ const columns=[[copy('colRow'),(row,index)=>number.format(index+1),true,'row-index'],
   [copy('colCustomer'),row=>node('span',{title:row.customer_id,text:shortId(row.customer_id)})],
   [copy('colVisits'),row=>copy('daysUnit',{value:number.format(row.visits)}),true],
   [copy('colPoints'),row=>number.format(row.points),true],
@@ -1146,7 +1250,7 @@ function renderMatch(data){
  if(!data.rows.length){host.replaceChildren(node('p',{class:'empty-state',text:copy('matchEmpty'),style:'margin:var(--panel-pad)'}));return;}
  const chips=node('div',{class:'chips'},...Object.keys(C.statuses).filter(key=>data.counts[key]).map(key=>statusChip(key,data.counts[key])));
  const rows=[...data.rows].reverse();
- const columns=[[copy('colRow'),(row,index)=>number.format(index+1),true],
+ const columns=[[copy('colRow'),(row,index)=>number.format(index+1),true,'row-index'],
   [copy('colShop'),row=>row.shop_code],[copy('colBill'),row=>row.bill_no+' · '+day(row.bill_date)],
   [copy('colAmount'),row=>baht(row.amount),true],[copy('colPos'),row=>row.pos_total===null?null:baht(row.pos_total),true],
   [copy('colOurPoints'),row=>number.format(row.points),true],[copy('colLinePoints'),row=>row.line_points===null?null:number.format(row.line_points),true],
@@ -1383,22 +1487,23 @@ async function loadCupBills(){
 }
 function cupNotes(row){return node('span',{class:'cups-row'},row.new_items.length?statusChip('cupNew'):null,row.free?statusChip('cupFree'):null,row.cups===0?statusChip('cupZero'):null);}
 function renderCupBills(){
+ refreshMore();
  const data=cup.bills,avg=data.total_bills?data.total_cups/data.total_bills:0;
  $('cups-kpis').replaceChildren(metric('receipt',copy('kpiCupBills'),number.format(data.total_bills)),metric('coffee',copy('kpiCups'),number.format(data.total_cups)),metric('repeat',copy('kpiCupAvg'),average.format(avg)),metric('warning',copy('kpiCupNew'),number.format(data.with_new)));
  const dist=Object.entries(data.cups_per_bill).map(([cups,bills])=>copy('cupsDistItem',{cups,bills:number.format(bills)})).join(' · ');
  $('cups-bills-note').textContent=[dist?copy('cupsDist',{dist}):'',data.provisional?copy('cupsProvisional'):'',data.fetched_at?copy('cupsFetched',{when:when(data.fetched_at)}):''].filter(Boolean).join(' · ');
  if(!data.bills.length){$('cups-bill-table').replaceChildren(node('p',{class:'panel-note',text:copy('cupsNoBills')}));return;}
  $('cups-bill-table').replaceChildren(dataTable([
-  [copy('colRow'),(row,index)=>number.format(index+1),true],
+  [copy('colRow'),(row,index)=>number.format(index+1),true,'row-index'],
   [copy('colTime'),row=>row.bill_time],
   [copy('colShop'),row=>row.shop_code],
-  [copy('colBill'),row=>row.bill_no],
+  [copy('colBill'),row=>row.bill_no,false,'lead'],
   [copy('colMode'),row=>row.sale_mode],
   [copy('colTotal'),row=>row.grand_total===null?copy('dash'):number.format(row.grand_total),true],
   [copy('colItems'),row=>number.format(row.items),true],
   [copy('colCups'),row=>node('span',{class:row.cups?'cups-cups':'cups-zero',text:number.format(row.cups)}),true],
   [copy('colNotes'),cupNotes],
-  [copy('colOpen'),row=>node('button',{type:'button',class:'secondary',text:copy('cupsOpen'),onclick:()=>openCupBill(row)})],
+  [copy('colOpen'),row=>node('button',{type:'button',class:'secondary',text:copy('cupsOpen'),onclick:()=>openCupBill(row)}),false,'opens'],
  ],data.bills,tableName(copy('cupsBillsTitle'))));
 }
 async function openCupBill(row){
@@ -1411,16 +1516,16 @@ function renderCupBill(bill){
  $('cups-detail-title').textContent=copy('cupsDetailTitle',{bill:bill.bill_no,shop:bill.shop_code+' '+bill.shop_name});
  $('cups-detail-note').textContent=copy('cupsDetailNote',{date:day(bill.bill_date),time:bill.bill_time,mode:bill.sale_mode,total:bill.grand_total===null?copy('dash'):baht(bill.grand_total),cups:number.format(bill.cups),member:bill.has_member?copy('cupsMember'):''});
  const table=dataTable([
-  [copy('colSeq'),row=>number.format(row.seq),true],
+  [copy('colSeq'),row=>number.format(row.seq),true,'row-index'],
   [copy('colCode'),row=>row.item_code],
-  [copy('colName'),row=>node('span',{class:'cups-name',text:row.description})],
+  [copy('colName'),row=>node('span',{class:'cups-name',text:row.description}),false,'wide'],
   [copy('colKind'),row=>CU.kinds[row.line_kind]||row.line_kind],
   [copy('colQty'),row=>number.format(row.qty),true],
   [copy('colVat'),row=>row.vat_type||copy('dash')],
   [copy('colNet'),row=>number.format(row.net_amt),true],
   [copy('colCups'),row=>node('span',{class:row.cups?'cups-cups':'cups-zero',text:number.format(row.cups)}),true],
   [copy('colWhy'),row=>row.reason||copy('dash')],
-  [copy('colSet'),row=>row.line_kind==='option'?'':node('span',{class:'cups-actions'},node('button',{type:'button',class:'secondary',text:copy('cupsSetYes'),onclick:()=>setCupItems([row.item_code],true)}),node('button',{type:'button',class:'secondary',text:copy('cupsSetNo'),onclick:()=>setCupItems([row.item_code],false)}))],
+  [copy('colSet'),row=>row.line_kind==='option'?'':node('span',{class:'cups-actions'},node('button',{type:'button',class:'secondary',text:copy('cupsSetYes'),onclick:()=>setCupItems([row.item_code],true)}),node('button',{type:'button',class:'secondary',text:copy('cupsSetNo'),onclick:()=>setCupItems([row.item_code],false)})),false,'wide'],
  ],bill.lines,tableName($('cups-detail-title').textContent));
  table.querySelectorAll('tbody tr').forEach((tr,index)=>{if(bill.lines[index].line_kind==='option')tr.classList.add('cups-option');tr.lastElementChild.previousElementSibling.classList.add('cups-why');});
  $('cups-detail-body').replaceChildren(table);$('cups-detail').hidden=false;$('cups-detail-title').focus();
@@ -1439,14 +1544,14 @@ function renderCupItems(){
  $('cups-dept').replaceChildren(option('',copy('cupsAllDepts')),...data.departments.map(name=>option(name,name)));$('cups-dept').value=dept;
  $('cups-state').replaceChildren(...cupStateKeys.map(key=>option(key,copy('cupsStateCount',{label:CU.states[key],count:number.format(data.counts[key]||0)}))));$('cups-state').value=st;
  $('cups-items-note').textContent=copy('cupsItemsNote',{shown:number.format(data.items.length),total:number.format(data.total),more:data.total>data.limit?copy('cupsMore',{limit:data.limit}):''});
- renderPicked();
+ renderPicked();refreshMore();
  if(!data.items.length){$('cups-item-table').replaceChildren(node('p',{class:'panel-note',text:copy('cupsNoItems')}));return;}
  const all=node('input',{type:'checkbox','aria-label':copy('cupsPickAll'),onchange:event=>{data.items.forEach(item=>event.target.checked?cup.picked.add(item.item_code):cup.picked.delete(item.item_code));renderCupItems();}});
  all.checked=data.items.every(item=>cup.picked.has(item.item_code));
  const table=dataTable([
-  [copy('colPick'),item=>{const box=node('input',{type:'checkbox','aria-label':item.item_code,onchange:event=>{event.target.checked?cup.picked.add(item.item_code):cup.picked.delete(item.item_code);event.target.closest('tr').classList.toggle('cups-picked',event.target.checked);renderPicked();}});box.checked=cup.picked.has(item.item_code);return box;}],
+  [copy('colPick'),item=>{const box=node('input',{type:'checkbox','aria-label':item.item_code,onchange:event=>{event.target.checked?cup.picked.add(item.item_code):cup.picked.delete(item.item_code);event.target.closest('tr').classList.toggle('cups-picked',event.target.checked);renderPicked();}});box.checked=cup.picked.has(item.item_code);return box;},false,'pick'],
   [copy('colCode'),item=>item.item_code],
-  [copy('colName'),item=>node('span',{class:'cups-name',text:item.item_name||copy('dash')})],
+  [copy('colName'),item=>node('span',{class:'cups-name',text:item.item_name||copy('dash')}),false,'wide'],
   [copy('colDept'),item=>node('span',{class:'cups-name'},document.createTextNode(item.category||copy('dash')),item.sub_category?node('small',{text:item.sub_category}):null)],
   [copy('colSold'),item=>item.sold_qty?copy('cupsSold',{qty:number.format(item.sold_qty),bills:number.format(item.bills),shops:number.format(item.shops)}):copy('dash')],
   [copy('colNow'),item=>statusChip(item.counts?'cupYes':'cupNo')],
@@ -1455,9 +1560,9 @@ function renderCupItems(){
   [copy('colSet'),item=>node('span',{class:'cups-actions'},
     node('button',{type:'button',class:item.source==='admin'&&item.counts?null:'secondary',text:copy('cupsSetYes'),onclick:()=>setCupItems([item.item_code],true)}),
     node('button',{type:'button',class:item.source==='admin'&&!item.counts?null:'secondary',text:copy('cupsSetNo'),onclick:()=>setCupItems([item.item_code],false)}),
-    item.source==='admin'?node('button',{type:'button',class:'secondary',text:copy('cupsSetReset'),onclick:()=>setCupItems([item.item_code],null)}):null)],
+    item.source==='admin'?node('button',{type:'button',class:'secondary',text:copy('cupsSetReset'),onclick:()=>setCupItems([item.item_code],null)}):null),false,'wide'],
  ],data.items,tableName(copy('cupsItemsTitle')));
- table.querySelector('thead th').replaceChildren(all);
+ const pickHead=table.querySelector('thead th');pickHead.replaceChildren(all);pickHead.className='pick-all';pickHead.dataset.label=copy('pickAllShown');
  table.querySelectorAll('tbody tr').forEach((tr,index)=>{tr.classList.toggle('cups-picked',cup.picked.has(data.items[index].item_code));tr.children[7].classList.add('cups-why');});
  $('cups-item-table').replaceChildren(table);
 }
@@ -1508,9 +1613,9 @@ async function setStaffCode(action){
 }
 function renderCupShops(){
  $('cups-shop-table').replaceChildren(dataTable([
-  [copy('colPull'),shop=>{const box=node('input',{type:'checkbox','aria-label':shop.shop_code,disabled:!shop.active,onchange:event=>setCupShop(shop,event.target)});box.checked=!!shop.enabled;return box;}],
+  [copy('colPull'),shop=>{const box=node('input',{type:'checkbox','aria-label':shop.shop_code,disabled:!shop.active,onchange:event=>setCupShop(shop,event.target)});box.checked=!!shop.enabled;return box;},false,'pick'],
   [copy('colShopCode'),shop=>shop.shop_code],
-  [copy('colShopName'),shop=>node('span',{class:'cups-name',text:shop.shop_name})],
+  [copy('colShopName'),shop=>node('span',{class:'cups-name',text:shop.shop_name}),false,'wide'],
   [copy('colActive'),shop=>statusChip(shop.active?'shopOpen':'shopClosed')],
  ],cup.meta.shops,tableName(copy('cupsShopListTitle'))));
 }
@@ -1586,14 +1691,14 @@ function renderCupRequests(){
  $('cups-req-table').replaceChildren(dataTable([
   [copy('colReqAt'),row=>when(row.reported_at||row.created_at)],
   [copy('colShop'),row=>row.shop_code],
-  [copy('colBill'),row=>row.bill_no],
+  [copy('colBill'),row=>row.bill_no,false,'lead'],
   [copy('colBillDate'),row=>day(row.bill_date)],
   [copy('colReqKind'),row=>CU.reqKinds[row.kind]||row.kind],
   [copy('colReqStatus'),row=>CU.reqStatuses[row.status]||row.status],
   [copy('colReqWait'),row=>['claimed','rejected'].includes(row.status)?copy('dash'):CU.reqWaits[row.blocked_by]??row.blocked_by],
   [copy('colCups'),row=>row.cups===null?copy('dash'):number.format(row.cups),true],
   [copy('colReqBy'),row=>row.resolved_by||copy('dash')],
-  [copy('colOpen'),row=>node('button',{type:'button',class:'secondary',text:copy('cupsOpen'),onclick:()=>openCupRequest(row)})],
+  [copy('colOpen'),row=>node('button',{type:'button',class:'secondary',text:copy('cupsOpen'),onclick:()=>openCupRequest(row)}),false,'opens'],
  ],rows,tableName(copy('cupsReqTitle'))));
 }
 async function openCupRequest(row){
@@ -1605,7 +1710,7 @@ async function openCupRequest(row){
  if(row.asked_items.length)parts.push(node('h3',{text:copy('cupsReqAsked')}),...row.asked_items.map(item=>node('p',{class:'panel-note',
   text:item.name+' ('+item.item_code+') · '+(item.set?copy('cupsReqSetBy',{editor:item.set.editor||copy('dash'),when:when(item.set.at)})+' · '+(item.set.counts?copy('cupsCount'):copy('cupsNoCount')):copy('cupsReqNotSet'))})));
  if(row.lines.length)parts.push(dataTable([
-  [copy('colName'),line=>node('span',{class:'cups-name',text:line.description})],
+  [copy('colName'),line=>node('span',{class:'cups-name',text:line.description}),false,'wide'],
   [copy('colQty'),line=>number.format(line.qty),true],
   [copy('colCups'),line=>number.format(line.cups),true],
   [copy('colWhy'),line=>line.reason||copy('dash')],
@@ -1652,10 +1757,12 @@ Object.assign(C.statuses,{cupNew:{label:copy('chipNew'),tone:'warning'},cupFree:
  cupYes:{label:copy('cupsCount'),tone:'good'},cupNo:{label:copy('cupsNoCount'),tone:'info'},shopOpen:{label:copy('cupsOpenShop'),tone:'good'},shopClosed:{label:copy('cupsClosedShop'),tone:'info'},
  pullOk:{label:copy('cupsOk'),tone:'good'},pullFail:{label:copy('cupsFail'),tone:'critical'}});
 document.querySelectorAll('[data-cups-tab]').forEach(tab=>tab.addEventListener('click',()=>showCupTab(tab.dataset.cupsTab)));
-$('cups-bill-filters').addEventListener('submit',event=>{event.preventDefault();$('cups-detail').hidden=true;loadCupBills().catch(error=>status(error.message,true));});
+$('cups-bill-filters').addEventListener('submit',event=>{event.preventDefault();event.target.classList.remove('open');event.target.querySelector('.filter-more').setAttribute('aria-expanded','false');$('cups-detail').hidden=true;loadCupBills().catch(error=>status(error.message,true));});
 $('cups-date').addEventListener('change',()=>{$('cups-detail').hidden=true;loadCupBills().catch(error=>status(error.message,true));});
 $('cups-shops-all').addEventListener('click',()=>$('cups-shop-boxes').querySelectorAll('input').forEach(box=>box.checked=true));
+$('cups-shops-all').addEventListener('click',refreshMore);
 $('cups-shops-none').addEventListener('click',()=>$('cups-shop-boxes').querySelectorAll('input').forEach(box=>box.checked=false));
+$('cups-shops-none').addEventListener('click',refreshMore);
 $('cups-detail-close').addEventListener('click',()=>{$('cups-detail').hidden=true;cup.detail=null;});
 $('cups-item-filters').addEventListener('submit',event=>event.preventDefault());
 $('cups-q').addEventListener('input',()=>{clearTimeout(cup.timer);cup.timer=setTimeout(()=>loadCupItems().catch(error=>status(error.message,true)),CU.searchDelayMs);});
