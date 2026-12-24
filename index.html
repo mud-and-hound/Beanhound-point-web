@@ -3,274 +3,225 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#6a452b">
+<meta name="theme-color" content="#0e0e0f">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23111113'/%3E%3Cpath d='M6 6h5v5H6zM13 6h5v5h-5zM6 13h5v5H6zM13 13h2v2h3v3h-5z' fill='%23fff'/%3E%3C/svg%3E">
 <title>BEANHOUND</title>
+<link rel="stylesheet" href="Admin/fonts/prompt.css">
+<link rel="stylesheet" href="brand/brand.css">
 <style>
-:root{
-  --bg:#f4f4f5;--surface:#fff;--surface-2:#fafafa;
-  --text:#111113;--text-2:#6b6b70;--text-3:#6b6b70;
-  --line:#e4e4e7;--line-2:#d4d4d8;
-  --ok:#0f7a4d;--ok-bg:#e8f5ee;--bad:#b4231f;--bad-bg:#fdeceb;
-  --line-green:#06C755;--line-ink:#04361a;
-  --brown:#6a452b;--ink:#241710;--sun:#ffd469;--sun-soft:#ffedc0;--link:#6a452b;
-  --done:#1f5c3a;--todo:#8a4300;--alert:#a8281f;--bar:#ddd5ce;--band:#f0ece8;
-  --safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);
-  --safe-left:env(safe-area-inset-left,0px);--safe-right:env(safe-area-inset-right,0px);
-}
-@media(prefers-color-scheme:dark){:root{
-  --bg:#0c0c0e;--surface:#151518;--surface-2:#1c1c20;
-  --text:#f4f4f5;--text-2:#a1a1aa;--text-3:#a1a1aa;
-  --line:#27272b;--line-2:#3a3a40;
-  --ok:#4ade80;--ok-bg:#0e2a1c;--bad:#f87171;--bad-bg:#2c1413;
-  --line-green:#3ee27f;--line-ink:#04240f;
-  --sun-soft:#3a2c12;--link:#f0c9a8;--done:#4ade80;--todo:#ffc46b;--alert:#f87171;--bar:#3a3a40;--band:#0c0c0e;
-}}
+:root{--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px);--green:#06c755;--green-ink:#04240f}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{font-family:'Prompt',-apple-system,sans-serif;background:var(--bg);color:var(--text);
-  min-height:100vh;min-height:100dvh;display:flex;justify-content:center}
-.svgic{width:1em;height:1em;fill:currentColor;display:inline-block;vertical-align:-.14em;flex-shrink:0}
-.app{width:100%;max-width:430px;min-height:100vh;min-height:100dvh;background:var(--surface);
-  display:flex;flex-direction:column;box-shadow:0 0 40px rgba(0,0,0,.07)}
-.top{background:var(--brown);color:#fff;display:flex;align-items:center;gap:9px;
-  padding:calc(10px + var(--safe-top)) calc(16px + var(--safe-right)) 10px calc(16px + var(--safe-left))}
-.top svg{width:30px;height:30px;flex:none}
-.top b{font-size:18px;font-weight:600;line-height:1.25;display:block}
-.top span{font-size:12px;color:#f0e2d6;display:block}
-main{flex:1;padding:24px calc(20px + var(--safe-right)) calc(40px + var(--safe-bottom)) calc(20px + var(--safe-left))}
-.scr{display:none}.scr.on{display:block;animation:in .28s cubic-bezier(.2,.8,.2,1)}
-@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-h1{font-size:23px;font-weight:600;letter-spacing:-.02em;line-height:1.35;text-align:center}
-h2{font-size:17px;font-weight:600;letter-spacing:-.01em}
-.sub{font-size:13px;color:var(--text-2);line-height:1.7;margin-top:9px;text-align:center}
-.lbl{font-size:11px;font-weight:500;color:var(--text-3);text-transform:uppercase;
-  letter-spacing:.07em;display:block}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
-.card.flat{background:var(--surface-2);border-color:transparent}
-.card.mark{border:1.5px solid var(--text)}
-.row{display:flex;justify-content:space-between;align-items:baseline;padding:11px 0;font-size:14px;gap:14px}
-.row+.row{border-top:1px solid var(--line)}
-.row .k{color:var(--text-2);font-size:13px;flex-shrink:0}
-.row .v{font-weight:500;text-align:right}
-.btn{width:100%;border:none;border-radius:10px;padding:17px 20px;font-family:inherit;font-size:15px;
-  font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;
-  text-decoration:none;transition:transform .12s cubic-bezier(.2,.8,.2,1)}
-.btn:active{transform:scale(.96)}
-.btn.p{background:var(--sun);color:var(--ink);font-weight:600}
-#start{min-height:68px;font-size:20px}
-#start svg{width:28px;height:28px;flex:none}
-.btn.s{background:transparent;color:var(--text-2);border:1.5px solid var(--line-2)}
-.btn.g{background:var(--line-green);color:var(--line-ink);font-size:16px;font-weight:600;padding:18px 20px}
-#error-line{margin-bottom:12px}
-.pending{margin-top:14px;display:flex;flex-direction:column;gap:8px}
-.pending:empty{display:none}
-.pending .ph{font-size:13px;font-weight:600;color:var(--text);text-align:center}
-.pending .pw{font-size:12.5px;color:var(--text-2);text-align:center}
-#request-items{margin:12px 0 0;padding:0;list-style:none;text-align:center;font-weight:600;line-height:1.8}
-#request-items:empty,#cards:empty{display:none}
-#cards{display:flex;flex-direction:column;gap:8px;margin-top:14px}
-#request .btn+.btn{margin-top:12px}
-.btn.l{background:transparent;color:var(--text);border:1.5px solid var(--line-green);font-weight:500}
-.receipt{position:relative;background:var(--surface);border:1px solid var(--line-2);border-radius:14px}
-.receipt-rows{padding:3px 18px}
-.receipt-total{padding:16px 18px 18px}
-.perf{position:relative;border-top:2px dashed var(--line);margin:0 22px}
-.perf::before,.perf::after{content:'';position:absolute;top:-11px;width:20px;height:20px;
-  border-radius:50%;background:var(--surface);border:1px solid var(--line-2)}
-.perf::before{left:-32px}.perf::after{right:-32px}
-.linked{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;
-  font-size:12.5px;color:var(--text-2)}
-.linked img{width:26px;height:26px;border-radius:50%;object-fit:cover;background:var(--surface-2)}
-noscript .nojs{display:block;margin:24px 0;padding:16px 18px;border:1px solid var(--line-2);
-  border-radius:14px;background:var(--surface-2);font-size:13.5px;line-height:1.8;text-align:center}
-.link{display:block;width:100%;background:none;border:none;font-family:inherit;font-size:12.5px;
-  color:var(--text-3);text-align:center;padding:14px 0;cursor:pointer;text-decoration:underline;
-  text-underline-offset:3px}
-.mt{margin-top:22px}.mt-s{margin-top:12px}
-.cam{position:relative;width:100%;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#0a0a0a}
-.cam video{width:100%;height:100%;object-fit:cover;display:block}
-.cam canvas{display:none}
-.frame{position:absolute;inset:13%;border-radius:16px;box-shadow:0 0 0 100vmax rgba(0,0,0,.5);pointer-events:none}
-.frame::before,.frame::after{content:'';position:absolute;width:40px;height:40px;border:5px solid var(--sun)}
-.frame::before{top:-2px;left:-2px;border-right:0;border-bottom:0;border-radius:14px 0 0 0}
-.frame::after{bottom:-2px;right:-2px;border-left:0;border-top:0;border-radius:0 0 14px 0}
-.sl{position:absolute;left:13%;right:13%;height:2px;background:#fff;opacity:.9;
-  animation:sl 2.2s cubic-bezier(.4,0,.6,1) infinite;pointer-events:none}
-@keyframes sl{0%,100%{top:15%}50%{top:83%}}
-.camoff{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:32px;
-  color:#e4e4e7;font-size:12.5px;line-height:1.8}
-.ptn{font-size:80px;font-weight:600;letter-spacing:-.05em;line-height:1;text-align:center}
-.ptl{font-size:13px;color:var(--text-2);text-align:center;margin-top:2px}
-.tag{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:50px;
-  font-size:11.5px;font-weight:500;line-height:1}
-.tag.ok{background:var(--ok-bg);color:var(--ok)}
-.note{display:flex;gap:11px;padding:13px 15px;border-radius:10px;font-size:12.5px;line-height:1.6}
-.note.ok{background:var(--ok-bg);color:var(--ok)}
-.note .svgic{font-size:16px;margin-top:1px}
-.ring{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;margin:0 auto 20px;
-  font-size:32px;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
-.ring.bad{background:var(--bad-bg);color:var(--bad)}
-@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
-#pick{display:none}
-
+body{font-family:Prompt,'Noto Sans Thai',sans-serif;font-size:16px;line-height:1.55;color:var(--ink);background-color:var(--stone)}
 [hidden]{display:none!important}
-h1,.sub{white-space:pre-line}
-button:disabled{opacity:.55;cursor:wait}
-:focus-visible{outline:3px solid var(--ok);outline-offset:4px}
-h1:focus{outline:none}
-.row .v{overflow-wrap:anywhere;min-width:0}
-.result-tag{text-align:center;padding:2px 0 0}
-#result .receipt{margin-top:18px}
-.result-tag h1{font-size:17px;margin-top:12px}
-.points-label{text-align:center;margin-bottom:12px}
-.result-note{margin-top:16px}
-.error-body{text-align:center;padding:40px 0 28px}
-.error-body .copy{max-width:290px;margin:9px auto 0}
-.ring svg{width:32px;height:32px}
-#status{font-size:13px;color:var(--text-2);text-align:center;margin-top:16px;line-height:1.7}
-.howto{margin:-24px calc(-20px - var(--safe-right)) 0 calc(-20px - var(--safe-left));background:var(--ink)}
-.howto .pic{position:relative;aspect-ratio:16/9;background:var(--brown)}
-.howto video{width:100%;height:100%;object-fit:cover;display:block}
-.howto .play{position:absolute;inset:0;width:100%;border:0;background:transparent;cursor:pointer;display:grid;place-items:center}
-.howto .play:focus-visible{outline-color:var(--sun);outline-offset:-5px}
-.howto .play i{width:66px;height:66px;border-radius:50%;background:var(--sun);color:var(--ink);display:grid;place-items:center}
-.howto .play.on i{visibility:hidden}
-.howto .play svg{width:30px;height:30px}
-.howto .off{width:100%;min-height:48px;border:0;background:var(--ink);color:#fff;font:inherit;font-size:14.5px;cursor:pointer}
-.howto .off:focus-visible{outline-color:var(--sun);outline-offset:-4px}
-.textbtn{display:block;width:100%;min-height:44px;border:0;background:none;color:var(--link);font:inherit;font-size:14.5px;font-weight:500;
-  text-align:center;text-decoration:underline;text-underline-offset:4px;cursor:pointer;line-height:44px}
-#home h1{margin-top:20px}
-.band{margin:20px calc(-20px - var(--safe-right)) 0 calc(-20px - var(--safe-left));border-top:8px solid var(--band);padding-top:12px}
-.band h2{padding:0 calc(20px + var(--safe-left)) 4px}
-.bill{width:100%;min-height:68px;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;
-  display:grid;grid-template-columns:minmax(0,1fr) 128px 16px;gap:10px;align-items:center;padding:9px calc(20px + var(--safe-right)) 9px calc(20px + var(--safe-left))}
-.bill:focus-visible{outline-offset:-3px}
-.bill>span>*{display:block}
-.bill .no{font-size:18px;font-weight:600;color:var(--link);text-decoration:underline;text-underline-offset:3px;font-variant-numeric:tabular-nums}
-.bill .meta{font-size:13.5px;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bill .say{font-size:13.5px;font-weight:600;white-space:nowrap}
-.bill svg{width:16px;height:16px;color:var(--text-2)}
-.bar{display:grid!important;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:5px}
-.bar i{height:7px;border-radius:2px;background:var(--bar)}.bar .ok{background:#2f8a57}.bar .now{background:#f2a900}
-.t-done{color:var(--done)}.t-todo{color:var(--todo)}.t-alert{color:var(--alert)}
-#bills h1{text-align:left}#bills .sub{text-align:left;margin-top:2px}
-.find{width:100%;height:48px;margin-top:12px;padding:0 14px;border:1px solid #8d7a6c;border-radius:8px;background:var(--surface);color:var(--text);font:inherit;font-size:16px}
-.tabs{display:flex;margin:6px calc(-20px - var(--safe-right)) 0 calc(-20px - var(--safe-left));padding:0 12px;border-bottom:1px solid var(--line-2)}
-.tabs button{flex:1 1 auto;min-height:46px;border:0;background:none;color:var(--text-2);font:inherit;font-size:14.5px;white-space:nowrap;cursor:pointer}
-.tabs button[aria-pressed=true]{color:var(--link);font-weight:600;box-shadow:inset 0 -3px 0 var(--link)}
-.rows{margin:0 calc(-20px - var(--safe-right)) 0 calc(-20px - var(--safe-left))}
-.empty{padding:26px 20px 12px;font-size:14.5px;line-height:1.7;color:var(--text-2)}
-.next{margin:14px 0 0;padding:12px 14px;border-radius:8px;background:var(--sun-soft);font-size:13.5px;line-height:1.6}
-.next b{display:block;font-size:17px;font-weight:600}.next.over{background:var(--ok-bg)}
-.steps{list-style:none;padding:18px 0 0}
-.steps li{display:grid;grid-template-columns:28px 1fr;column-gap:12px;min-height:44px;position:relative;font-size:15px;line-height:28px}
-.steps li:last-child{min-height:28px}
-.steps i{width:28px;height:28px;border-radius:50%;border:3px solid #8d7a6c;display:grid;place-items:center;font-style:normal;font-size:13px;line-height:1;font-weight:600;background:var(--surface);z-index:1}
-.steps li:not(:last-child)::after{content:'';position:absolute;left:12.5px;top:28px;bottom:0;width:3px;background:var(--bar)}
-.steps .ok i{background:#1f5c3a;border-color:#1f5c3a;color:#fff}.steps li.ok:not(:last-child)::after{background:#1f5c3a}
-.steps .now{font-weight:600}.steps .now i{background:#f2a900;border-color:#f2a900;color:var(--ink)}
-.nav{position:sticky;bottom:0;z-index:2;display:grid;grid-template-columns:1fr 1fr;background:var(--surface);border-top:1px solid var(--line-2);padding-bottom:var(--safe-bottom)}
-.nav button{min-height:58px;border:0;background:none;color:var(--text);font:inherit;font-size:16px;font-weight:600;cursor:pointer}
-.nav button[aria-current]{background:var(--brown);color:#fff}
-.nav button:focus-visible{outline-offset:-5px}.nav button[aria-current]:focus-visible{outline-color:var(--sun)}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}button:disabled{cursor:wait}
+:focus-visible{outline:3px solid #c27a1c;outline-offset:2px}h1:focus,h2:focus{outline:none}
+.app{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+main{width:100%;max-width:480px;margin:0 auto;padding:4px calc(16px + var(--r)) 24px calc(16px + var(--l));flex:1;display:flex;flex-direction:column}
+main>section{flex:1;display:flex;flex-direction:column;gap:14px;animation:in-page .28s ease-out}@keyframes in-page{from{opacity:0;transform:translateY(8px)}}
+h1{font-size:clamp(24px,7.2vw,28px);font-weight:600;line-height:1.3;white-space:pre-line}h2{font-size:17px;font-weight:600}
+.paper{border-radius:24px;background:var(--paper)}.nojs{padding:20px;text-align:center}
+.stack{display:flex;flex-direction:column;gap:10px}.stack:empty{display:none}
+.sub{font-size:14px;color:var(--soft);text-align:center;white-space:pre-line}
+.hint{padding:14px 18px;border-radius:18px;background:var(--light-soft);color:#5e3f00;font-size:15px;text-align:left}
+.btn{width:100%;min-height:52px;padding:8px 20px;display:flex;align-items:center;justify-content:center;gap:12px;border-radius:18px;font-size:16px;font-weight:500;text-align:center;text-decoration:none;transition:transform .15s}
+.btn:active,.reward:active,.card:active{transform:scale(.97)}.btn:disabled{opacity:.55}.btn svg{width:16px;height:16px;flex:none}
+.btn.p{min-height:60px;background:var(--ink);color:#fff;font-size:18px;font-weight:600}.btn.g{min-height:60px;background:var(--green);color:var(--green-ink);font-size:18px;font-weight:600}
+.btn.s{border:1px solid #aeb2b4;color:var(--ink)}.line-dot::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--green)}
+.text{display:flex;align-items:center;justify-content:center;width:max-content;max-width:100%;min-height:44px;margin:0 auto;padding:0 12px;color:var(--soft);font-size:15px;text-decoration:underline;text-underline-offset:4px}
+.cup{display:block;flex:none;width:48px;overflow:visible}
+/* top: black bar with the light behind the stone, or the concrete wall on the home screen */
+.top{position:relative;z-index:1;min-height:64px;display:flex;align-items:center;padding:var(--t) calc(16px + var(--r)) 0 calc(20px + var(--l));background:var(--black);color:#fff}.top .logo{width:168px}
+.wall,[data-screen=camera] .bar-top,.waiting .bar-top{display:none}
+[data-screen=home]:not(.howto-open) .bar-top{display:none}[data-screen=home]:not(.howto-open) .wall{display:flex;height:270px;margin-bottom:-18px}
+.wall svg{width:180px;margin-top:80px}.wall::before{background-position:40% 0,50% 0}@media(min-width:700px){[data-screen=home] .wall::before{background-position:40% 0,50% calc(80px - 16vw)}}
+/* home */
+.scan{padding:24px 20px 14px;display:flex;flex-direction:column;gap:18px;position:relative}.scan h1{text-align:center}
+#start{min-height:68px;font-size:20px}.scan .sub{font-size:15px;padding-bottom:10px}.scan .text{margin:-8px auto 0}
+body:not(.howto-open) .only-howto,.howto-open .no-howto{display:none}
+.track{position:relative;display:flex;list-style:none}.track::before{content:"";position:absolute;top:11px;left:18%;right:18%;height:2px;background:#d5d3ce}
+.track li{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:14px}
+.track i{width:24px;height:24px;display:grid;place-items:center;border:2px solid #aeb2b4;border-radius:50%;background:#fff;color:var(--soft);font:700 12px/1 var(--num)}.track svg{width:12px;height:12px}
+.track .ok i{border-color:var(--ink);background:var(--ink);color:#fff}.track .now{font-weight:600}.track .now i{border-color:var(--light);background:var(--light);color:var(--ink)}
+.reward{width:100%;padding:14px 18px;display:flex;align-items:center;gap:14px;border-radius:24px;background:var(--ink);color:#fff;text-align:left;transition:transform .15s}
+.reward .cup{width:28px;animation:hop 2.6s ease-in-out infinite;transform-origin:50% 100%}.reward>span{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.4}
+.reward strong{font-size:17px;font-weight:600}.reward span span{font-size:14px;color:var(--pale)}.reward b{color:#f0b45a;font-weight:600;white-space:nowrap}
+@keyframes hop{0%,70%,100%{transform:none}76%{transform:scale(1.08,.9)}84%{transform:translateY(-7px) scale(.96,1.05)}92%{transform:scale(1.05,.94)}}
+.ph{margin-top:4px;font-size:15px;font-weight:600}.pw{font-size:14px;color:var(--soft);text-align:center}
+/* how-to slides */
+.howto{margin-bottom:-14px}.slides{position:relative;height:202px;overflow:hidden;border-radius:24px;background:linear-gradient(90deg,rgba(14,14,15,.82),rgba(14,14,15,.62)),url(brand/hero.jpg) 30% 58%/1100px auto,var(--black);color:#fff;font-size:14px;line-height:1.4}
+.slides i{font-style:normal}.words{position:absolute;inset:0 auto 6px 20px;width:170px;display:flex;flex-direction:column;justify-content:center;gap:6px;white-space:pre-line}
+.words i,.three i{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--light);color:var(--ink);font:700 14px/1 var(--num)}.words strong{font-size:21px;font-weight:600;line-height:1.35}.words span{color:#ffdda6}
+.three{position:absolute;inset:0 22px 6px auto;display:flex;flex-direction:column;justify-content:center;gap:10px}.three span{width:132px;padding:8px 12px;display:flex;align-items:center;gap:10px;border-radius:14px;background:var(--ivory);color:var(--ink);font-size:15px;font-weight:600;animation:pop .45s ease-out both}
+.three i{width:26px;height:26px;font-size:13px}.three span:nth-child(2){animation-delay:.35s}.three span:nth-child(3){animation-delay:.7s}
+.phone{position:absolute;top:26px;right:22px;width:138px;height:220px;padding:16px 10px;display:flex;flex-direction:column;gap:10px;border:5px solid #45494d;border-radius:24px;background:var(--ivory);color:var(--ink);font-size:13px;text-align:center}
+.phone strong{font-weight:600}.phone .cup{width:28px;margin:0 auto}.go{padding:11px 0;border-radius:12px;background:var(--ink);color:#fff;font-weight:600}.go.line{background:var(--green);color:var(--green-ink)}
+.phone em{position:absolute;right:16px;top:82px;width:26px;height:26px;border:2px solid #fff;border-radius:50%;background:rgba(221,148,52,.85);animation:tap 1.6s ease-in-out infinite}
+.dot{display:flex;align-items:center;gap:7px}.dot::before{content:"";width:16px;height:16px;border:2px solid #aeb2b4;border-radius:50%;background:#fff}.dot.ok::before{border-color:var(--ink);background:var(--ink)}.dot.now{font-weight:600}.dot.now::before{border-color:var(--light);background:var(--light)}
+.mini{padding:8px;border-radius:12px;background:#fff;text-align:left}.mini.todo{background:var(--light-soft)}.mini.todo strong{color:var(--todo)}.mini .bar i{height:5px}
+.aim{position:absolute;top:22px;right:26px;width:130px;height:170px;display:grid;place-items:center}.slip{width:84px;padding:12px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;background:#f7f6f2;color:var(--ink);animation:pop .45s ease-out both}
+.slip strong{font:700 9px/1.4 var(--num);letter-spacing:1px}.slip u{width:100%;height:4px;border-radius:4px;background:#c9c6bf}.slip u:nth-of-type(2){width:70%}.slip u:nth-of-type(3){width:86%}.slip svg{width:50px;height:50px;margin-top:4px}
+.aim s{position:absolute;left:10px;right:10px;top:50%;height:2px;background:#ffe2b0;box-shadow:0 0 12px 4px rgba(255,190,100,.55);animation:beam2 1.8s ease-in-out infinite}
+.c1,.c2,.c3,.c4{position:absolute;width:24px;height:24px;border:0 solid #ffcf87;pointer-events:none}.c1{top:0;left:0;border-width:3px 0 0 3px;border-radius:14px 0 0}.c2{top:0;right:0;border-width:3px 3px 0 0;border-radius:0 14px 0 0}.c3{bottom:0;left:0;border-width:0 0 3px 3px;border-radius:0 0 0 14px}.c4{bottom:0;right:0;border-width:0 3px 3px 0;border-radius:0 0 14px}
+.progress{position:absolute;left:0;bottom:0;height:5px;background:#f0b45a;transition:width .5s ease-out}
+.play{position:absolute;inset:0;width:100%;display:grid;place-items:center;border-radius:24px}.play:focus-visible{outline-color:#f0b45a;outline-offset:-4px}.play i{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--ivory);color:var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.5)}.play svg{width:18px;height:18px}.playing .play i{display:none}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}}@keyframes tap{0%,100%{transform:translate(10px,14px)}45%,65%{transform:none}55%{transform:scale(.8)}}@keyframes beam2{0%,100%{transform:translateY(-70px)}50%{transform:translateY(70px)}}
+/* bills */
+.head{padding:0 4px}.head h1{font-size:30px}.head div{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--soft)}
+#bills-list{gap:14px}.white{width:100%;height:50px;border:1px solid var(--edge);border-radius:18px;background:var(--paper);font-size:16px}
+select.white{padding:0 34px 0 14px;appearance:none;-webkit-appearance:none;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23141415' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 12px center/16px no-repeat}
+.seek{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:8px}.seek div{position:relative}.seek svg{position:absolute;left:18px;top:17px;width:16px;height:16px;color:var(--soft)}.seek input{padding:0 14px 0 46px}
+.tabs{padding:5px;display:flex;gap:4px;border-radius:18px;background:var(--paper)}.tabs button{flex:1 1 auto;min-height:44px;padding:0 6px;border-radius:14px;color:var(--soft);font-size:15px;font-weight:500;white-space:nowrap}.tabs button[aria-pressed=true]{background:var(--ink);color:#fff;font-weight:600}
+.list{overflow:hidden}.list h2{padding:16px 18px 4px}
+.bill{width:100%;min-height:74px;padding:10px 14px 10px 18px;display:grid;grid-template-columns:minmax(0,1fr) 116px 16px;gap:12px;align-items:center;text-align:left;border-bottom:1px solid var(--line)}.bill:last-child{border-bottom:0}.bill:focus-visible{outline-offset:-4px;border-radius:24px}
+.bill>span>*{display:block}.no{font-family:var(--num);font-size:18px;font-weight:700;line-height:1.45;font-variant-numeric:tabular-nums}
+.meta{overflow:hidden;font-size:14px;line-height:1.45;color:var(--soft);white-space:nowrap;text-overflow:ellipsis}.say{font-size:14px;font-weight:600;white-space:nowrap}.bill>svg{width:16px;height:16px;color:var(--soft)}
+.bar{display:grid!important;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:4px}.bar i{height:6px;border-radius:6px;background:var(--none)}.bar .ok{background:var(--ink)}.bar .now{background:var(--light)}
+.t-done{color:var(--ink)}.t-todo{color:var(--todo)}.t-alert{color:var(--bad)}
+.empty{padding:32px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--soft)}.empty .cup{margin-bottom:12px}.empty b{font-weight:400}
+.none{padding:52px 24px 28px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}.none h2{margin-top:20px;font-size:20px}.none p{margin-bottom:22px;color:var(--soft)}
+/* camera and the waiting screen are black */
+[data-screen=camera],.waiting{background:var(--black);color:#fff}[data-screen=camera]{background:linear-gradient(rgba(14,14,15,.7),rgba(14,14,15,.7)),url(brand/hero.jpg) 50% 60%/1500px auto fixed,var(--black)}
+[data-screen=camera] :focus-visible,.waiting :focus-visible{outline-color:#f0b45a}
+[data-screen=camera] main{padding:calc(10px + var(--t)) calc(16px + var(--r)) calc(20px + var(--b)) calc(16px + var(--l))}
+.cam-head{display:flex;align-items:center}.cam-head button{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:rgba(14,14,15,.6)}.cam-head svg{width:16px;height:16px}.cam-head h1{flex:1;margin-right:48px;font-size:20px;text-align:center}
+.cam{position:relative;flex:1;min-height:300px;max-height:640px}.cam video{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);object-fit:cover;border-radius:18px;background:rgba(14,14,15,.6)}
+.cam>b{width:32px;height:32px}.cam .c1{border-top-left-radius:24px}.cam .c2{border-top-right-radius:24px}.cam .c3{border-bottom-left-radius:24px}.cam .c4{border-bottom-right-radius:24px}
+.beam{position:absolute;left:22px;right:22px;top:12%;height:3px;border-radius:3px;background:#ffe2b0;box-shadow:0 0 22px 7px rgba(255,190,100,.55);animation:beam 2.4s ease-in-out infinite}.cam:not(.live) .beam{display:none}@keyframes beam{50%{top:88%}}
+#camera>p{text-align:center}[data-screen=camera] .btn.s,.waiting .btn.s{border-color:rgba(255,255,255,.4);color:#fff}
+.waiting main{padding-top:calc(24px + var(--t))}.waiting .paper{background:none}.waiting .face p{color:var(--pale)}.waiting #request-cup{width:min(270px,70vw);margin-top:-40px}.waiting .text{color:var(--pale)}.waiting .btn.p{background:var(--ivory);color:var(--black)}
+.count{padding:6px 16px;border-radius:99px;background:#26231f;color:#ffcf87!important;font-weight:500}.count:empty{display:none}
+/* one message with a cup: waiting, asking, not working */
+.face{flex:1;padding:32px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}.face h1{margin-top:14px}.face>p{max-width:300px;color:var(--soft);white-space:pre-line}.face .hint{max-width:none;color:#5e3f00}.face>p:empty{display:none}
+#request-items{display:flex;flex-direction:column;gap:6px;list-style:none}#request-items:empty{display:none}#request-items li{padding:10px 20px;border-radius:14px;background:var(--light-soft);color:#5e3f00;font-weight:600}
+#request .first{order:1}#request .first~.text{order:3}#request .btn.s{order:2}#request .btn.p{order:1}#request .text{order:3}
+.sums{width:100%;padding:14px 0;display:flex;border-radius:18px;background:#eceeee}.sums div{flex:1;display:flex;flex-direction:column}.sums span{font-size:14px;color:var(--soft)}.sums strong{font-size:18px;font-weight:600}.sums div+div strong{color:var(--todo)}
+.shake{animation:shake .5s ease-in-out .3s}@keyframes shake{25%{transform:rotate(-8deg)}60%{transform:rotate(7deg)}}
+/* points */
+.receipt .paper{padding:26px 22px 14px;border-radius:24px 24px 0 0}.tear{display:block;width:100%;height:16px;margin-top:-1px}.receipt h1{font-size:18px;text-align:center}
+.score{padding:8px 0 18px;display:flex;align-items:center;justify-content:center;gap:20px}.score p{display:flex;align-items:baseline;gap:8px;font-size:20px;font-weight:500}.score strong{font:700 72px/1.1 var(--num)}
+.receipt-rows{margin-top:20px;padding-top:10px;border-top:2px dashed #d5d3ce;font-size:15px}.receipt-rows div{padding:9px 0;display:flex;justify-content:space-between;gap:16px}.receipt-rows dt{color:var(--soft);white-space:nowrap}.receipt-rows dd{min-width:0;font-weight:500;text-align:right;overflow-wrap:anywhere}
+.receipt .sub{padding:6px 0}#line-note{margin-top:-6px}#result .text{margin-top:-6px}.cards .track,.cards .receipt-rows{display:none}
+.in{animation:in .6s ease-out;transform-origin:50% 100%}.joy{animation:joy .9s ease-in-out 2;transform-origin:50% 100%}.joy .lid{animation:lid .9s ease-in-out 2;transform-box:fill-box;transform-origin:center}
+@keyframes in{0%{transform:translateY(-26px)}55%{transform:scale(1.12,.86)}80%{transform:scale(.96,1.05)}}@keyframes joy{0%,100%{transform:none}18%{transform:scale(1.12,.84)}48%{transform:translateY(-18px) rotate(5deg)}76%{transform:scale(1.08,.9)}}@keyframes lid{0%,25%,100%{transform:none}55%{transform:translateY(-20px) rotate(-16deg)}85%{transform:translateY(2px)}}
+.card{min-height:62px;padding:8px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:18px;background:var(--green);color:var(--green-ink);font-size:17px;font-weight:600;text-decoration:none;transition:transform .15s}.card span+span{font-size:15px}.card.opened{background:var(--paper);color:var(--soft)}
+.linked{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;color:var(--soft)}.linked img{width:26px;height:26px;border-radius:50%;object-fit:cover}
+/* messages and menu */
+#status{position:sticky;bottom:calc(96px + var(--b));z-index:3;width:max-content;max-width:calc(100% - 32px);margin:0 auto 12px;padding:10px 18px;border-radius:18px;background:var(--ink);color:#fff;font-size:15px;text-align:center}#status:empty{display:none}
+[data-screen=camera] #status{position:fixed;left:16px;right:16px;bottom:auto;top:44%;margin:0 auto;background:var(--ivory);color:var(--ink)}
+.nav{position:sticky;bottom:calc(16px + var(--b));z-index:2;width:calc(100% - 32px);max-width:448px;margin:0 auto calc(16px + var(--b));padding:6px;display:flex;gap:4px;border-radius:24px;background:var(--black)}
+.nav button{flex:1;min-height:52px;border-radius:18px;color:#d3d6d7;font-weight:500}.nav button[aria-current]{background:var(--stone);color:var(--black);font-weight:600}.nav :focus-visible{outline-color:#f0b45a}
+@media(max-width:359px){.words{left:16px}.words strong{font-size:18px}.words span{font-size:13px}.phone{right:12px;width:122px;padding:16px 8px}.phone .mini{padding:8px 6px}.phone .mini strong{font-size:12px}.aim{right:8px}.three{right:12px}.three span{width:116px;padding:8px 10px}.play i{width:36px;height:36px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body class="stone" data-screen="home">
 <div class="app">
-  <header class="top"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m22.118,5c-.51,0-.978-.3-1.19-.764-.345-.751-1.157-1.236-2.07-1.236h-.858V.941c0-.3-.144-.588-.386-.77-.236-.177-.531-.232-.81-.153-1.046.302-1.805,1.346-1.805,2.481v1.756l-.994,2.754c-.214.593-.781.991-1.411.991l-5.101.003c-1.707,0-3.234.784-4.243,2.008-.393-.233-2.255-1.498-2.255-4.512,0-.276-.224-.5-.5-.5S-.003,5.224-.003,5.5C-.003,8.91,2.041,10.44,2.688,10.839c-.439.79-.69,1.699-.69,2.665l.002,8.002c0,1.377,1.122,2.498,2.499,2.498s2.499-1.121,2.499-2.499v-3.506l7.003-.003v3.505c0,1.378,1.121,2.499,2.505,2.499s2.499-1.121,2.499-2.499l-.008-3.411,1.23-6.681c.044-.237.25-.409.492-.409,1.81,0,3.283-1.473,3.283-3.283v-.717c0-1.467-1.125-2-1.882-2Zm.882,2.717c0,1.259-1.024,2.283-2.283,2.283-.724,0-1.344.517-1.475,1.229l-1.239,6.771v3.501c0,.826-.672,1.499-1.505,1.499-.826,0-1.499-.672-1.499-1.499v-4.006c0-.133-.053-.26-.146-.354s-.221-.146-.354-.146h0l-8.003.004c-.276,0-.5.224-.5.5v4.006c0,.826-.672,1.499-1.499,1.499s-1.498-.672-1.499-1.498l-.002-8.002c0-2.48,2.017-4.5,4.498-4.501l5.101-.003c1.049,0,1.994-.664,2.351-1.651l1.023-2.836c.02-.055.03-.112.03-.17v-1.843c0-.689.465-1.342,1-1.559v2.559c0,.276.224.5.5.5h1.358c.515,0,.981.262,1.161.652.375.819,1.199,1.348,2.099,1.348.147,0,.882.048.882,1v.717Z"/></svg><div><b data-copy="brand"></b><span data-copy="byline"></span></div></header>
+  <div class="bar-top"><header class="top"><svg class="logo" role="img" aria-label="Beanhound by Greyhound Café"><use href="brand/logo.svg#logo"/></svg></header><div class="stone-edge" aria-hidden="true"></div></div>
+  <div class="wall"><svg class="logo" role="img" aria-label="Beanhound by Greyhound Café"><use href="brand/logo.svg#logo"/></svg></div>
   <main>
-    <noscript><p class="nojs">กรุณาเปิด JavaScript เพื่อสแกนใบเสร็จ</p></noscript>
+    <noscript><p class="paper nojs">กรุณาเปิด JavaScript เพื่อสแกนใบเสร็จ</p></noscript>
     <section id="home" aria-labelledby="home-title">
       <div id="howto" class="howto" hidden>
-        <div class="pic"><video id="howto-video" muted playsinline preload="metadata"></video><button id="howto-play" class="play" type="button"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l14 8-14 8z"/></svg></i></button></div>
-        <button id="howto-off" class="off" type="button" data-copy="videoOff"></button>
+        <div class="slides">
+          <div class="words"><i id="howto-number"></i><strong id="howto-title"></strong><span id="howto-note"></span></div>
+          <div data-slide="0" class="three"><span><i>1</i>สแกน</span><span><i>2</i>ตรวจ</span><span><i>3</i>รับแต้ม</span></div>
+          <div data-slide="1" class="phone" hidden><strong>สแกนใบเสร็จ</strong><span class="go">สแกน QR</span><em></em></div>
+          <div data-slide="2" class="aim" hidden><span class="slip"><strong>BEANHOUND</strong><u></u><u></u><u></u><svg viewBox="0 0 21 21" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM10 0h1v1h-1zM11 0h1v1h-1zM12 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM12 1h1v1h-1zM14 1h1v1h-1zM20 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM17 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM20 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM8 7h1v1h-1zM1 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM1 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM2 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM0 11h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM6 11h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM11 11h1v1h-1zM14 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM0 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM15 12h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM13 13h1v1h-1zM0 14h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM11 14h1v1h-1zM15 14h1v1h-1zM17 14h1v1h-1zM20 14h1v1h-1zM0 15h1v1h-1zM6 15h1v1h-1zM8 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM18 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM11 16h1v1h-1zM13 16h1v1h-1zM16 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM0 17h1v1h-1zM2 17h1v1h-1zM3 17h1v1h-1zM4 17h1v1h-1zM6 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM15 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM18 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM10 19h1v1h-1zM11 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM20 19h1v1h-1zM0 20h1v1h-1zM1 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM20 20h1v1h-1z" fill="#141415"></path></svg></span><s></s><b class="c1"></b><b class="c2"></b><b class="c3"></b><b class="c4"></b></div>
+          <div data-slide="3" class="phone" hidden><strong>กำลังตรวจ</strong><svg class="cup" viewBox="0 0 84 96" fill="none" aria-hidden="true"><path d="M14 26h56l-6 58a8 8 0 0 1-8 7H28a8 8 0 0 1-8-7z" fill="#141415"/><circle cx="33" cy="54" r="3" fill="#fff"/><circle cx="51" cy="54" r="3" fill="#fff"/><path d="M34 63q8 7 16 0" stroke="#fff" stroke-width="3" stroke-linecap="round"/><g class="lid"><rect x="18" y="6" width="48" height="14" rx="6" fill="#45494d"/><rect x="8" y="15" width="68" height="14" rx="7" fill="#54585c"/></g></svg><span class="dot ok">สแกน</span><span class="dot now">ตรวจ</span><span class="dot">รับแต้ม</span></div>
+          <div data-slide="4" class="phone" hidden><strong>รับแต้มได้แล้ว</strong><span class="go line">รับบน LINE</span><em></em></div>
+          <div data-slide="5" class="phone" hidden><strong>บิลของฉัน</strong><span class="mini todo"><strong>เหลือกดรับแต้ม</strong><span class="bar"><i class="ok"></i><i class="ok"></i><i class="now"></i></span></span><span class="mini"><strong>ครบแล้ว</strong><span class="bar"><i class="ok"></i><i class="ok"></i><i class="ok"></i></span></span></div>
+          <div id="howto-bar" class="progress"></div>
+          <button id="howto-play" class="play" type="button"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l14 8-14 8z"/></svg></i></button>
+        </div>
+        <button id="howto-off" class="text" type="button" data-copy="videoOff"></button>
       </div>
-      <h1 id="home-title" tabindex="-1" data-copy="homeTitle"></h1>
-      <button id="start" class="btn p mt-s" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M2 2h7v7H2zM15 2h7v7h-7zM2 15h7v7H2zM15 15h3v3h4v4h-7z"/></svg><span data-copy="start"></span></button>
-      <p class="sub" data-copy="homeNote"></p>
-      <button id="howto-on" class="textbtn" type="button" data-copy="videoOn" hidden></button>
-      <button id="line-connect" class="btn l mt-s" type="button" data-copy="lineConnect" hidden></button>
+      <div class="paper scan">
+        <h1 id="home-title" tabindex="-1" data-copy="homeTitle"></h1>
+        <button id="start" class="btn p" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h4v4h-7z"/></svg><span data-copy="start"></span></button>
+        <p class="sub only-howto" data-copy="homeNote"></p>
+        <ol class="track no-howto"><li><i>1</i>สแกน</li><li><i>2</i>ตรวจ</li><li><i>3</i>รับแต้ม</li></ol>
+        <button id="howto-on" class="text" type="button" data-copy="videoOn" hidden></button>
+      </div>
+      <div id="rewards" class="stack"></div>
+      <div id="pending" class="stack" aria-live="polite"></div>
+      <div id="todo" class="paper list" hidden><h2 id="todo-title"></h2><div id="todo-rows"></div></div>
+      <button id="line-connect" class="btn s line-dot" type="button" data-copy="lineConnect" hidden></button>
       <p id="line-connect-note" class="sub" data-copy="lineConnectNote" hidden></p>
       <p id="line-privacy" class="sub" data-copy="linePrivacy" hidden></p>
-      <div id="pending" class="pending" aria-live="polite"></div>
-      <div id="todo" class="band" hidden><h2 id="todo-title"></h2><div id="todo-rows"></div></div>
     </section>
     <section id="bills" hidden aria-labelledby="bills-title">
-      <h1 id="bills-title" tabindex="-1" data-copy="billsTitle"></h1>
-      <p class="sub" data-copy="billsNote"></p>
-      <input id="bills-find" class="find" type="search" autocomplete="off" enterkeyhint="search">
-      <div id="bills-tabs" class="tabs"></div>
-      <div id="bills-rows" class="rows"></div>
-      <a class="textbtn mt-s" href="Staff/" data-copy="staffLink"></a>
+      <div class="head"><h1 id="bills-title" tabindex="-1" data-copy="billsTitle"></h1><div><p data-copy="billsNote"></p><span id="bills-count" role="status"></span></div></div>
+      <div id="bills-list" class="stack" hidden>
+        <div class="seek"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></svg><input id="bills-find" class="white" type="search" autocomplete="off" enterkeyhint="search"></div><select id="bills-per" class="white"><option value="5">5 รายการ</option><option value="10">10 รายการ</option><option value="15">15 รายการ</option><option value="20">20 รายการ</option><option value="30">30 รายการ</option><option value="50">50 รายการ</option><option value="100">100 รายการ</option><option value="all">ทั้งหมด</option></select></div>
+        <div id="bills-tabs" class="tabs" role="group" aria-label="กรองบิล"></div>
+        <div class="paper list"><div id="bills-rows"></div><div id="bills-empty" class="empty" hidden><svg class="cup" viewBox="0 0 84 96" fill="none" aria-hidden="true"><path d="M14 26h56l-6 58a8 8 0 0 1-8 7H28a8 8 0 0 1-8-7z" fill="#141415"/><circle cx="33" cy="54" r="3" fill="#fff"/><circle cx="51" cy="54" r="3" fill="#fff"/><path d="M34 67q8 -7 16 0" stroke="#fff" stroke-width="3" stroke-linecap="round"/><g class="lid"><rect x="18" y="6" width="48" height="14" rx="6" fill="#45494d"/><rect x="8" y="15" width="68" height="14" rx="7" fill="#54585c"/></g></svg><b id="bills-miss"></b><span id="bills-miss-note"></span></div></div>
+      </div>
+      <div id="bills-none" class="paper none" hidden><svg class="cup" viewBox="0 0 84 96" fill="none" aria-hidden="true"><path d="M14 26h56l-6 58a8 8 0 0 1-8 7H28a8 8 0 0 1-8-7z" fill="#141415"/><circle cx="33" cy="54" r="3" fill="#fff"/><circle cx="51" cy="54" r="3" fill="#fff"/><path d="M34 63q8 7 16 0" stroke="#fff" stroke-width="3" stroke-linecap="round"/><g class="lid"><rect x="18" y="6" width="48" height="14" rx="6" fill="#45494d"/><rect x="8" y="15" width="68" height="14" rx="7" fill="#54585c"/></g></svg><h2 data-copy="billsNone"></h2><p data-copy="billsNoneNote"></p><button class="btn p" type="button" data-scan><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h4v4h-7z"/></svg><span data-copy="start"></span></button></div>
+      <a class="text" href="Staff/" data-copy="staffLink"></a>
     </section>
     <section id="camera" hidden aria-labelledby="camera-title">
-      <h1 id="camera-title" tabindex="-1" data-copy="cameraTitle"></h1>
-      <p class="sub" data-copy="cameraBody"></p>
-      <div class="cam mt"><video id="video" autoplay muted playsinline></video><div class="frame"></div><div class="sl"></div></div>
-      <button id="photo" class="link" data-copy="photo"></button>
-      <button class="btn s" data-home data-copy="back"></button>
+      <div class="cam-head"><button type="button" data-home aria-label="กลับหน้าหลัก"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h1 id="camera-title" tabindex="-1" data-copy="cameraTitle"></h1></div>
+      <div id="cam" class="cam"><video id="video" autoplay muted playsinline></video><span class="beam" aria-hidden="true"></span><b class="c1"></b><b class="c2"></b><b class="c3"></b><b class="c4"></b></div>
+      <p data-copy="cameraBody"></p>
+      <button id="photo" class="btn s" type="button" data-copy="photo"></button>
     </section>
     <section id="result" hidden aria-labelledby="result-title">
-      <div class="result-tag"><span class="tag ok" data-copy="resultTag"></span><h1 id="result-title" tabindex="-1" data-copy="resultTitle"></h1></div>
-      <p id="next" class="next"></p>
-      <p id="linked" class="linked" hidden><img id="linked-avatar" alt=""><span id="linked-name"></span></p>
-      <button id="line-link" class="btn g mt-s" type="button"></button>
-      <p id="line-note" class="sub" data-copy="lineNote"></p>
-      <p id="received" class="note ok result-note" data-copy="receivedNote" hidden></p>
-      <div id="cards"></div>
-      <ol id="steps" class="steps"></ol>
-      <div class="receipt">
+      <div class="receipt"><div class="paper">
+        <h1 id="result-title" tabindex="-1"></h1>
+        <div class="score"><div id="result-cup"><svg class="cup" viewBox="0 0 84 96" fill="none" aria-hidden="true"><path d="M14 26h56l-6 58a8 8 0 0 1-8 7H28a8 8 0 0 1-8-7z" fill="#141415"/><circle cx="33" cy="54" r="3" fill="#fff"/><circle cx="51" cy="54" r="3" fill="#fff"/><path d="M34 63q8 7 16 0" stroke="#fff" stroke-width="3" stroke-linecap="round"/><g class="lid"><rect x="18" y="6" width="48" height="14" rx="6" fill="#45494d"/><rect x="8" y="15" width="68" height="14" rx="7" fill="#54585c"/></g></svg></div><p><strong id="points"></strong> <span data-copy="points"></span></p></div>
+        <ol id="steps" class="track"></ol>
         <dl class="receipt-rows">
-          <div class="row"><dt class="k" data-copy="bill"></dt><dd class="v" id="bill-value"></dd></div>
-          <div class="row"><dt class="k" data-copy="shop"></dt><dd class="v" id="shop-value"></dd></div>
-          <div class="row"><dt class="k" data-copy="date"></dt><dd class="v" id="date-value"></dd></div>
-          <div class="row"><dt class="k" data-copy="amount"></dt><dd class="v" id="amount-value"></dd></div>
+          <div><dt data-copy="bill"></dt><dd id="bill-value"></dd></div>
+          <div><dt data-copy="shop"></dt><dd id="shop-value"></dd></div>
+          <div><dt data-copy="date"></dt><dd id="date-value"></dd></div>
+          <div><dt data-copy="amount"></dt><dd id="amount-value"></dd></div>
         </dl>
-        <div class="perf" aria-hidden="true"></div>
-        <div class="receipt-total">
-          <span class="lbl points-label" data-copy="pointsLabel"></span>
-          <div class="ptn" id="points"></div><div class="ptl" data-copy="points"></div>
-          <p id="capped" class="note ok result-note" data-copy="capped" hidden></p>
-        </div>
-      </div>
-      <p id="trial" class="sub" data-copy="trialNote" hidden></p>
-      <div id="pending-result" class="pending" aria-live="polite"></div>
-      <button class="btn s mt-s" data-home data-copy="scanAgain"></button>
+        <p id="capped" class="sub" data-copy="capped" hidden></p>
+        <p id="trial" class="sub" data-copy="trialNote" hidden></p>
+      </div><svg class="tear" viewBox="0 0 358 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L0 8L12 8.9L14 13.9L34 15L36 9.2L56 6.8L58 12.7L78 13.1L95 14.5L97 15L118 13.9L120 15L200 15L202 10.6L213 8.2L227 7.4L243 7.8L255 11.8L260 15L282 15L295 12.8L297 15L317 10.9L335 14.9L357 15L358 13.8L358 0Z" fill="#fff"/></svg></div>
+      <p id="linked" class="linked" hidden><img id="linked-avatar" alt=""><span id="linked-name"></span></p>
+      <button id="line-link" class="btn g" type="button"></button>
+      <p id="line-note" class="sub" data-copy="lineNote"></p>
+      <p id="received" class="hint" data-copy="receivedNote" hidden></p>
+      <div id="cards" class="stack"></div>
+      <div id="pending-result" class="stack" aria-live="polite"></div>
+      <button class="btn s" type="button" data-scan data-copy="scanAgain"></button>
+      <button class="text" type="button" data-home data-copy="back"></button>
     </section>
     <section id="request" hidden aria-labelledby="request-title">
-      <div class="error-body">
-        <div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v5l3 2"/></svg></div>
+      <div class="paper face">
+        <div id="request-cup"></div>
         <h1 id="request-title" tabindex="-1"></h1>
-        <p id="request-body" class="sub"></p>
         <ul id="request-items"></ul>
-        <p id="request-count" class="sub" aria-live="polite"></p>
-        <p id="request-note" class="note ok result-note" hidden></p>
+        <p id="request-body"></p>
+        <p id="request-count" class="count" aria-live="polite"></p>
+        <p id="request-note" class="hint" hidden></p>
       </div>
-      <button id="request-check" class="btn p mt" type="button" hidden></button>
+      <button id="request-check" class="btn p" type="button" hidden></button>
       <button id="request-report" class="btn s" type="button" hidden></button>
-      <button class="btn s mt-s" data-home data-copy="back"></button>
+      <button class="text" type="button" data-home data-copy="back"></button>
     </section>
     <section id="error" hidden aria-labelledby="error-title">
-      <div class="error-body">
-        <div class="ring bad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v8m0 3v1"/></svg></div>
+      <div class="paper face">
+        <div class="shake"><svg class="cup" viewBox="0 0 84 96" fill="none" aria-hidden="true"><path d="M14 26h56l-6 58a8 8 0 0 1-8 7H28a8 8 0 0 1-8-7z" fill="#141415"/><circle cx="33" cy="54" r="3" fill="#fff"/><circle cx="51" cy="54" r="3" fill="#fff"/><path d="M34 67q8 -7 16 0" stroke="#fff" stroke-width="3" stroke-linecap="round"/><g class="lid"><rect x="18" y="6" width="48" height="14" rx="6" fill="#45494d"/><rect x="8" y="15" width="68" height="14" rx="7" fill="#54585c"/></g></svg></div>
         <h1 id="error-title" tabindex="-1" data-copy="errorTitle"></h1>
-        <p class="sub copy" data-copy="errorBody"></p>
+        <div id="error-sums" class="sums" hidden><div><span data-copy="belowMinBill"></span><strong id="error-amount"></strong></div><div><span data-copy="belowMinLimit"></span><strong id="error-minimum"></strong></div></div>
+        <p class="copy" data-copy="errorBody"></p>
       </div>
-      <button id="error-line" class="btn l" type="button" data-copy="lineLogin" hidden></button>
-      <button id="retry" class="btn p" data-copy="retry"></button>
-      <a id="admin-link" class="btn g mt-s" target="_blank" rel="noopener noreferrer" data-copy="adminContact" hidden></a>
+      <button id="error-line" class="btn g" type="button" data-copy="lineLogin" hidden></button>
+      <button id="retry" class="btn p" type="button" data-copy="retry"></button>
+      <a id="admin-link" class="btn s" target="_blank" rel="noopener noreferrer" data-copy="adminContact" hidden></a>
+      <button id="error-home" class="text" type="button" data-home data-copy="back"></button>
     </section>
-    <p id="status" role="status" aria-live="polite"></p>
   </main>
+  <p id="status" role="status" aria-live="polite"></p>
   <nav class="nav" id="nav"><button type="button" data-tab="home" data-copy="navScan"></button><button type="button" data-tab="bills" data-copy="navBills"></button></nav>
+  <template id="light-cup"><svg class="cup" viewBox="0 0 84 96" fill="none" aria-hidden="true"><path d="M14 26h56l-6 58a8 8 0 0 1-8 7H28a8 8 0 0 1-8-7z" fill="#f2f1ee"/><circle cx="33" cy="54" r="3" fill="#141415"/><circle cx="51" cy="54" r="3" fill="#141415"/><path d="M34 63q8 7 16 0" stroke="#141415" stroke-width="3" stroke-linecap="round"/><g class="lid"><rect x="18" y="6" width="48" height="14" rx="6" fill="#7b8083"/><rect x="8" y="15" width="68" height="14" rx="7" fill="#b9bdbf"/></g></svg></template><template id="happy-cup"><svg class="cup" viewBox="0 0 84 96" fill="none" aria-hidden="true"><path d="M14 26h56l-6 58a8 8 0 0 1-8 7H28a8 8 0 0 1-8-7z" fill="#141415"/><circle cx="33" cy="54" r="3" fill="#fff"/><circle cx="51" cy="54" r="3" fill="#fff"/><path d="M34 63q8 7 16 0" stroke="#fff" stroke-width="3" stroke-linecap="round"/><g class="lid"><rect x="18" y="6" width="48" height="14" rx="6" fill="#45494d"/><rect x="8" y="15" width="68" height="14" rx="7" fill="#54585c"/></g></svg></template><template id="sad-cup"><svg class="cup" viewBox="0 0 84 96" fill="none" aria-hidden="true"><path d="M14 26h56l-6 58a8 8 0 0 1-8 7H28a8 8 0 0 1-8-7z" fill="#141415"/><circle cx="33" cy="54" r="3" fill="#fff"/><circle cx="51" cy="54" r="3" fill="#fff"/><path d="M34 67q8 -7 16 0" stroke="#fff" stroke-width="3" stroke-linecap="round"/><g class="lid"><rect x="18" y="6" width="48" height="14" rx="6" fill="#45494d"/><rect x="8" y="15" width="68" height="14" rx="7" fill="#54585c"/></g></svg></template>
   <input id="file" type="file" capture="environment" hidden>
   <canvas id="base" hidden></canvas><canvas id="work" hidden></canvas>
 </div>
@@ -287,10 +238,16 @@ h1:focus{outline:none}
            messageReasons: ['delivery', 'no_cups', 'cup_expired', 'daily_limit']},
     // Bills scanned on this phone. A bill still waiting for step 3 keeps its receive token, so the
     // customer can come back and finish; the token is dropped as soon as the reward link is issued.
-    bills: {storeKey: 'beanhound.bills', max: 30, home: 3},
-    // Silent clip with on-screen captions; 'hidden' holds the date it was closed for.
-    video: {src: 'media/how-to-customer.mp4', poster: 'media/how-to-customer.jpg', hiddenKey: 'beanhound.video.hidden'},
-    fontUrl: 'Admin/fonts/prompt.css',
+    bills: {storeKey: 'beanhound.bills', perKey: 'beanhound.bills.per', max: 30, home: 3},
+    // How-to slides drawn on the page; 'hidden' holds the date they were closed for. The slides are in #howto.
+    howto: {hiddenKey: 'beanhound.video.hidden', slideMs: 3200, slides: [
+      ['', 'สะสมแต้ม\nBeanhound', 'แค่ 3 ขั้นตอน'], ['1', 'กดสแกน QR', 'ปุ่มสีดำในหน้านี้'], ['1', 'วางใบเสร็จ\nในกรอบ', 'ให้เห็นทั้งใบและ QR'],
+      ['2', 'รอระบบตรวจ', 'รอสักครู่ ไม่ต้องกดอะไร'], ['3', 'กดรับแต้ม\nบน LINE', 'เปิดได้ครั้งเดียว\nกดรับให้เสร็จเลย'], ['', 'ทำค้างไว้?', 'เปิดบิลของฉัน\nในมือถือเครื่องเดิม']]},
+    // Coffee-cup loader: title, note, and how long to wait before it shows.
+    loading: {
+      initializing: ['กำลังเปิดหน้าสแกน', 'รอสักครู่', {wait: 1200}],
+      decoding: ['กำลังตรวจใบเสร็จ', 'รอสักครู่ ไม่ต้องกดอะไร'], submitting: ['กำลังตรวจใบเสร็จ', 'รอสักครู่ ไม่ต้องกดอะไร'],
+      receiving: ['กำลังเปิดหน้ารับแต้ม', 'รอสักครู่ ไม่ต้องกดอะไร'], checking: ['กำลังตรวจบิล', 'รอสักครู่'], reporting: ['กำลังส่งคำขอ', 'รอสักครู่']},
     locale: 'th-TH-u-ca-buddhist',
     currency: 'THB',
     dateOptions: {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Bangkok'},
@@ -331,35 +288,36 @@ h1:focus{outline:none}
     messages: {
       title: 'รับแต้มจากใบเสร็จ | BEANHOUND',
       brand: 'Beanhound', byline: 'by Greyhound Café',
-      homeTag: 'ความสุขในทุกแก้ว', homeTitle: 'สแกนใบเสร็จเพื่อรับแต้ม',
-      start: 'สแกน QR บนใบเสร็จ', homeNote: 'เตรียมใบเสร็จให้เห็นทั้งใบและ QR ชัดเจน',
-      videoOff: 'ปิดวิดีโอ วันนี้ไม่ต้องแสดงอีก', videoOn: 'ดูวิดีโอวิธีสแกน', videoLabel: 'วิดีโอวิธีสแกนใบเสร็จรับแต้ม ไม่มีเสียง มีคำบรรยายในภาพ',
-      videoPlay: 'เล่นวิดีโอ', videoPause: 'หยุดวิดีโอ', navLabel: 'เมนูหลัก', navScan: 'สแกน', navBills: 'บิลของฉัน',
-      billsTitle: 'บิลของฉัน', billsNote: 'บิลที่สแกนด้วยมือถือเครื่องนี้', billsFind: 'ค้นเลขบิลหรือสาขา', staffLink: 'สำหรับพนักงาน',
+      homeTag: 'ความสุขในทุกแก้ว', homeTitle: 'สแกนใบเสร็จ รับแต้ม',
+      start: 'สแกน QR', homeNote: 'ให้เห็นทั้งใบและ QR ชัดเจน',
+      videoOff: 'ปิดวิธีใช้ วันนี้ไม่ต้องแสดงอีก', videoOn: 'ดูวิธีสแกน',
+      videoPlay: 'เล่นวิธีใช้', videoPause: 'หยุดวิธีใช้', navLabel: 'เมนูหลัก', navScan: 'สแกน', navBills: 'บิลของฉัน',
+      billsTitle: 'บิลของฉัน', billsNote: 'สแกนด้วยมือถือเครื่องนี้', billsFind: 'ค้นเลขบิลหรือสาขา', staffLink: 'สำหรับพนักงาน',
       tabAll: 'ทั้งหมด {n}', tabLeft: 'ยังไม่ครบ {n}', tabOver: 'จบแล้ว {n}',
-      billsNone: 'ยังไม่มีบิล กดสแกนเพื่อเริ่มสะสมแต้ม', billsNoMatch: 'ไม่เจอบิลนี้ ลองตรวจเลขบนใบเสร็จอีกครั้ง',
+      billsNone: 'ยังไม่มีบิล', billsNoneNote: 'สแกนใบแรก แล้วเริ่มสะสมแต้มกัน',
+      billsNoMatch: 'ไม่เจอบิลนี้', billsNoMatchNote: 'ลองดูเลขบนใบเสร็จอีกครั้ง', billsEmptyTab: 'ยังไม่มีบิลในช่องนี้',
+      billsPer: 'จำนวนรายการที่แสดง', billsCount: '{n} จาก {all} บิล',
+      reward: 'มี {points} แต้มรอรับ', rewardBill: 'บิล {bill}', rewardGo: 'รับเลย',
       todoTitle: 'ยังไม่ครบขั้นตอน {n} บิล', billMeta: '{date} {shop}',
-      step1: 'สแกนใบเสร็จ', step2: 'ตรวจใบเสร็จ', step3: 'กดรับแต้มบน LINE',
-      leftSteps: 'เสร็จแล้ว {done} จาก 3 ขั้น เหลืออีก {left} ขั้น', noSteps: 'ครบทุกขั้นแล้ว',
+      step1: 'สแกน', step2: 'ตรวจ', step3: 'รับแต้ม',
       say_claim: 'เหลือกดรับแต้ม', say_cards: 'เหลือเปิดการ์ด', say_review: 'รอแอดมินตรวจ', say_report: 'รอตรวจบิล', say_done: 'ครบแล้ว', say_rejected: 'ไม่ผ่านการตรวจ',
-      next_claim: 'กดปุ่มสีเขียวเพื่อรับแต้มบน LINE', next_cards: 'กดเปิดการ์ดด้านล่างให้ครบทุกใบ', next_done: 'เปิดหน้ารับแต้มบน LINE แล้ว',
       cameraTitle: 'วางใบเสร็จในกรอบ', cameraBody: 'ให้เห็นทั้งใบ รวมถึง QR ด้านล่าง',
-      photo: 'สแกนไม่ได้ — ถ่ายรูปแทน', back: 'กลับหน้าหลัก',
-      resultTag: 'พบข้อมูลใบเสร็จ', resultTitle: 'รับแต้มได้แล้ว',
-      points: 'แต้ม', pointsLabel: 'แต้มที่จะได้รับ', scanAgain: 'สแกนใบใหม่', bill: 'เลขที่ใบเสร็จ', shop: 'สาขา', date: 'วันที่', amount: 'ยอดที่ใช้รับแต้ม',
-      line: 'รับ {points} แต้มบน LINE', lineNote: 'กดปุ่มเพื่อเปิด LINE และรับแต้มให้เรียบร้อย',
+      photo: 'ถ่ายรูปแทน', back: 'กลับหน้าหลัก',
+      resultTitle: 'รับแต้มได้แล้ว', resultDone: 'เปิดหน้ารับแต้มบน LINE แล้ว', baht: '{amount} บาท',
+      points: 'แต้ม', scanAgain: 'สแกนใบใหม่', bill: 'เลขที่ใบเสร็จ', shop: 'สาขา', date: 'วันที่', amount: 'ยอดที่ใช้รับแต้ม',
+      line: 'รับ {points} แต้มบน LINE', lineNote: 'หน้ารับแต้มเปิดได้ครั้งเดียว กดรับให้เสร็จเลย',
       capped: 'ได้รับแต้มตามเพดานต่อใบเสร็จ',
-      duplicateTitle: 'ใบเสร็จซ้ำ',
-      duplicateBody: 'ใบเสร็จนี้ถูกบันทึกว่าใช้สิทธิ์แล้ว หากยังไม่ได้รับแต้ม กรุณาติดต่อพนักงานหรือแอดมิน',
+      duplicateTitle: 'ใบเสร็จนี้ใช้ไปแล้ว',
+      duplicateBody: 'แต่ละใบรับแต้มได้ครั้งเดียว ถ้ายังไม่ได้แต้ม แจ้งพนักงานหรือแอดมินได้เลย',
       adminContact: 'ติดต่อแอดมิน',
+      loadTitle: 'เปิดหน้าสแกนไม่ได้', loadBody: 'ตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง ถ้ายังไม่ได้ แจ้งพนักงานหน้าร้านได้เลย', scanRetry: 'สแกนอีกครั้ง',
       errorTitle: 'รับแต้มไม่สำเร็จ',
-      errorBody: 'ยังรับแต้มจาก QR Code นี้ไม่ได้ กรุณาลองใหม่อีกครั้ง หากยังไม่สำเร็จ กรุณาติดต่อพนักงานหน้าร้าน หรือติดต่อแอดมิน',
-      belowMinTitle: 'ยอดไม่ถึงขั้นต่ำ',
-      belowMinBody: 'ยอดที่ใช้คำนวณแต้ม {amount} บาท ต้องมียอดขั้นต่ำ {minimum} บาท จึงจะรับแต้มได้',
-      receiving: 'กำลังบันทึกการกดรับแต้ม…',
-      receiveError: 'ยังเปิดหน้ารับแต้มไม่ได้ กรุณากดปุ่มรับแต้มอีกครั้ง',
-      received: 'เปิดหน้ารับแต้ม LINE แล้ว',
-      receivedNote: 'ใบเสร็จนี้ใช้สิทธิ์รับแต้มแล้ว หน้ารับแต้ม LINE เปิดได้ครั้งเดียวต่อใบเสร็จ',
+      errorBody: 'QR ใบนี้ยังใช้ไม่ได้ ลองสแกนใหม่อีกครั้ง ถ้ายังไม่ได้ แจ้งพนักงานหน้าร้านได้เลย',
+      belowMinTitle: 'ยอดยังไม่ถึงขั้นต่ำ', belowMinBody: 'บิลนี้ยังไม่ได้แต้ม ไว้เจอกันบิลหน้านะ',
+      belowMinBill: 'ยอดที่ใช้คิดแต้ม', belowMinLimit: 'ขั้นต่ำ',
+      receiveError: 'ยังเปิดหน้ารับแต้มไม่ได้ กดรับแต้มอีกครั้ง', checkError: 'ยังตรวจไม่ได้ ลองกดอีกครั้ง', reportError: 'ยังส่งคำขอไม่ได้ ลองกดอีกครั้ง',
+      received: '',
+      receivedNote: 'หน้ารับแต้มเปิดได้ครั้งเดียวต่อใบเสร็จ ถ้ายังไม่ได้แต้ม แจ้งพนักงานได้เลย',
       alreadyReceivedTitle: 'กดรับแต้มไปแล้ว',
       alreadyReceivedBody: 'ใบเสร็จนี้เปิดหน้ารับแต้ม LINE ไปแล้ว จึงเปิดซ้ำไม่ได้ หากยังไม่ได้รับแต้ม กรุณาติดต่อพนักงานหน้าร้านหรือแอดมิน',
       lineConnect: 'เชื่อมบัญชี LINE',
@@ -375,27 +333,27 @@ h1:focus{outline:none}
       linkedUnnamed: 'เชื่อมบัญชี LINE แล้ว',
       trialNote: 'ระยะทดลองระบบ: 1 แก้ว = 1 แต้ม',
       not_foundTitle: 'กำลังรอบิลเข้าระบบ',
-      not_foundBody: 'บิลจะเข้าระบบภายในประมาณ 1 นาทีหลังชำระเงิน ระบบจะตรวจให้อีกครั้งอัตโนมัติ',
-      not_foundStill: 'ยังไม่พบบิลนี้ รอ 1–2 นาทีแล้วกดตรวจอีกครั้ง หรือแจ้งปัญหาให้แอดมินตรวจสอบ',
+      not_foundBody: 'ปกติไม่เกิน 1 นาทีหลังจ่ายเงิน เดี๋ยวตรวจให้อีกครั้งเอง',
+      not_foundStillTitle: 'ยังไม่พบบิลนี้', not_foundStill: 'รอ 1–2 นาทีแล้วกดตรวจอีกครั้ง หรือแจ้งปัญหาให้แอดมินดูให้',
       new_itemTitle: 'บิลนี้มีเมนูใหม่',
-      new_itemBody: 'เมนูต่อไปนี้ยังไม่อยู่ในระบบ แจ้งคำขอแต้มได้เลย แอดมินจะตั้งค่าแล้วแต้มทั้งบิลจะรอคุณอยู่',
+      new_itemBody: 'เมนูนี้ยังไม่อยู่ในระบบ กดแจ้งไว้ แอดมินตั้งค่าเสร็จแล้วแต้มทั้งบิลจะรอคุณอยู่',
       mismatchTitle: 'ยอดไม่ตรงกับบิลในระบบ',
       mismatchBody: 'ยอดใน QR ไม่ตรงกับบิลที่ร้านบันทึกไว้ แจ้งคำขอให้แอดมินตรวจสอบได้',
       rejectedTitle: 'คำขอนี้ไม่ผ่านการตรวจสอบ',
       rejectedBody: 'แอดมินตรวจสอบคำขอนี้แล้ว หากมีข้อสงสัย กรุณาติดต่อพนักงาน',
-      countdown: 'ตรวจอีกครั้งอัตโนมัติใน {seconds} วินาที',
-      checkNow: 'รอ 1–2 นาที แล้วกดตรวจอีกครั้ง', checkAgain: 'ตรวจสถานะอีกครั้ง',
+      countdown: 'ตรวจอีกครั้งใน {seconds} วินาที',
+      checkNow: 'ตรวจตอนนี้', checkAgain: 'ตรวจสถานะอีกครั้ง',
       reportProblem: 'แจ้งปัญหา', reportRequest: 'แจ้งคำขอแต้ม',
-      reported: 'รับเรื่องแล้ว แอดมินจะตรวจสอบให้ แต้มของบิลนี้จะรอคุณอยู่ เปิดหน้านี้อีกครั้ง หรือสแกนใบเสร็จใบใหม่ด้วยมือถือเครื่องนี้ จะเห็นแต้มรอรับ',
-      checking: 'กำลังตรวจสอบบิล…', reporting: 'กำลังส่งคำขอ…',
-      pendingTitle: 'แต้มรอรับ', pendingClaim: 'รับแต้มบิล {bill} · {points} แต้ม',
+      reported: 'รับเรื่องแล้ว แอดมินจะตรวจให้ เปิดหน้านี้อีกครั้งด้วยมือถือเครื่องเดิม จะเห็นแต้มรอรับ',
+      checking: 'กำลังตรวจสอบบิล…',
       pendingWaiting: 'รอแอดมินตรวจ {count} บิล', pendingCards: 'การ์ดที่ยังไม่ได้เปิด',
-      cardOpen: 'เปิดการ์ดที่ {n} · {points} แต้ม', cardsNote: 'บิลนี้ได้หลายการ์ด กดเปิดทีละการ์ดจนครบ',
+      cardName: 'การ์ดที่ {n} · {points} แต้ม', cardOpen: 'เปิดบน LINE', cardOpened: 'เปิดแล้ว',
+      cardsNote: 'บิลนี้ได้ {n} การ์ด เหลืออีก {left} ใบ', cardsDone: 'เปิดครบทุกการ์ดแล้ว',
       deliveryTitle: 'บิลเดลิเวอรี', no_cupsTitle: 'บิลนี้ไม่มีแก้วที่นับแต้ม',
       cup_expiredTitle: 'เกินเวลาสแกน', daily_limitTitle: 'ครบจำนวนบิลของวันนี้',
-      retry: 'ลองอีกครั้ง', ready: '', initializing: 'กำลังเตรียมการสแกน…',
-      openingCamera: 'กำลังเปิดกล้อง…', cameraFallback: 'ใช้การถ่ายรูปใบเสร็จแทนได้จากปุ่มด้านล่าง',
-      decoding: 'กำลังอ่านใบเสร็จ…', submitting: 'กำลังตรวจสอบใบเสร็จ…',
+      retry: 'ลองอีกครั้ง', ready: '',
+      openingCamera: 'กำลังเปิดกล้อง…', cameraFallback: 'เปิดกล้องไม่ได้ กดถ่ายรูปแทนได้เลย',
+      
       footer: 'BEANHOUND by Greyhound Café', cameraLabel: 'ภาพสดจากกล้อง',
       fileLabel: 'เลือกรูปใบเสร็จ', noScript: 'กรุณาเปิด JavaScript เพื่อสแกนใบเสร็จ'
     }
@@ -1358,10 +1316,13 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
 ;return p&&P.push({alignmentPattern:{x:p.alignmentPattern.x,y:p.alignmentPattern.y},bottomLeft:{x:y.x,y:y.y},topLeft:{x:h.x,y:h.y},topRight:{x:v.x,y:v.y},dimension:p.dimension}),
 0===P.length?null:P}}]).default});
 </script>
+<script src="brand/loader.js?v=2"></script>
 <script id="app-main">
   'use strict';
   const $ = id => document.getElementById(id);
-  const state = {stream: null, timer: null, busy: false, generation: 0, ready: false, detector: null, controller: null, pending: null, liff: false, lineRequired: [], lineLoading: null, tab: 'All', videoFailed: false, request: null, requestTimer: null, shownCards: null};
+  const state = {stream: null, timer: null, busy: false, generation: 0, ready: false, detector: null, controller: null, pending: null, liff: false, lineRequired: [], lineLoading: null, tab: 'All', per: '5', slide: 0, slideTimer: null, loading: null, stopCup: null, request: null, requestTimer: null, shownCards: null};
+  const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>';
+  const loader = BeanLoader();
   const base = $('base'), work = $('work');
   const baseContext = base.getContext('2d', {willReadFrequently: true});
   const workContext = work.getContext('2d', {willReadFrequently: true});
@@ -1376,22 +1337,37 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
     if (state.stream) state.stream.getTracks().forEach(track => track.stop());
     state.stream = null;
     $('video').srcObject = null;
+    $('cam').classList.remove('live');
+  }
+  function setLoading(copy) {
+    if (!copy) { if (state.loading) loader.hide(); state.loading = null; return; }
+    if (state.loading !== copy[0]) loader.show(...copy); // reading the photo and sending it are one wait to the customer
+    state.loading = copy[0];
   }
   function setBusy(busy, message = 'ready') {
     state.busy = busy;
     document.querySelectorAll('button').forEach(button => { button.disabled = busy; });
     $('start').disabled = busy || !state.ready || lineGate();
     document.querySelector('main').setAttribute('aria-busy', String(busy));
-    setStatus(message);
+    const loading = busy && CONFIG.loading[message];
+    setLoading(loading);
+    setStatus(loading ? 'ready' : message);
+  }
+  function waitCup(on) {
+    if (on && !state.stopCup) state.stopCup = BeanLoader.mount($('request-cup'));
+    if (!on && state.stopCup) { state.stopCup(); state.stopCup = null; }
+    document.body.classList.toggle('waiting', on);
   }
   function showScreen(name) {
     if (name !== 'camera') stopCamera();
     for (const id of ['home', 'bills', 'camera', 'result', 'error', 'request']) $(id).hidden = id !== name;
-    $('nav').hidden = name === 'camera';
+    document.body.dataset.screen = name;
+    $('nav').hidden = name !== 'home' && name !== 'bills';
+    if (name !== 'request') waitCup(false);
     document.querySelectorAll('[data-tab]').forEach(tab => {
       if (tab.dataset.tab === name) tab.setAttribute('aria-current', 'page'); else tab.removeAttribute('aria-current');
     });
-    if (name === 'home') showVideo(); else $('howto-video').pause();
+    if (name === 'home') showHowto(); else playHowto(false);
     if (name !== 'camera') scrollTo(0, 0);
     $(name).querySelector('h1, h2').focus({preventScroll: true});
     document.title = CONFIG.messages.title;
@@ -1402,11 +1378,19 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
     $('error-line').hidden = !(reason === 'line_required' && state.liff);
     $('error-title').textContent = CONFIG.messages[kind + 'Title'];
     document.querySelector('#error .copy').textContent = CONFIG.messages[kind + 'Body'];
+    if (!state.ready) {
+      $('error-title').textContent = CONFIG.messages.loadTitle;
+      document.querySelector('#error .copy').textContent = CONFIG.messages.loadBody;
+    }
+    $('retry').textContent = CONFIG.messages[!state.ready ? 'retry' : kind === 'error' && reason !== 'below_min' && !CONFIG.cups.messageReasons.includes(reason) ? 'scanRetry' : 'scanAgain'];
+    $('error-home').hidden = !state.ready;
+    $('error-sums').hidden = true;
     if (reason === 'below_min' && Number.isFinite(details.amount) && Number.isFinite(details.minimum_amount)) {
       $('error-title').textContent = CONFIG.messages.belowMinTitle;
-      document.querySelector('#error .copy').textContent = CONFIG.messages.belowMinBody
-        .replace('{amount}', moneyFormat.format(details.amount))
-        .replace('{minimum}', moneyFormat.format(details.minimum_amount));
+      document.querySelector('#error .copy').textContent = CONFIG.messages.belowMinBody;
+      $('error-amount').textContent = CONFIG.messages.baht.replace('{amount}', moneyFormat.format(details.amount));
+      $('error-minimum').textContent = CONFIG.messages.baht.replace('{amount}', moneyFormat.format(details.minimum_amount));
+      $('error-sums').hidden = false;
     }
     if (CONFIG.cups.messageReasons.includes(reason) && details.message) {
       $('error-title').textContent = CONFIG.messages[reason + 'Title'];
@@ -1431,19 +1415,33 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
     renderPending();
     if (!state.ready) initialize();
   }
-  function localDay() { return new Date().toLocaleDateString('en-CA'); }
-  function showVideo() {
-    const video = $('howto-video'), hidden = state.videoFailed || readStore(CONFIG.video.hiddenKey, '') === localDay();
-    $('howto').hidden = hidden;
-    $('howto-on').hidden = !hidden || Boolean(state.videoFailed);
-    if (hidden) { video.pause(); return; }
-    if (!video.src) { video.poster = CONFIG.video.poster; video.src = CONFIG.video.src; }
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !video.ended) video.play().catch(() => { /* The play button stays. */ });
+  function scanAgain() {
+    reset();
+    if (!lineGate()) openCamera(); // stays on the home screen while not ready or LINE login is needed
   }
-  function videoState() {
-    const playing = !$('howto-video').paused;
-    $('howto-play').classList.toggle('on', playing);
-    $('howto-play').setAttribute('aria-label', CONFIG.messages[playing ? 'videoPause' : 'videoPlay']);
+  function localDay() { return new Date().toLocaleDateString('en-CA'); }
+  function showHowto() {
+    const hidden = readStore(CONFIG.howto.hiddenKey, '') === localDay();
+    $('howto').hidden = hidden;
+    $('howto-on').hidden = !hidden;
+    document.body.classList.toggle('howto-open', !hidden);
+    playHowto(!hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+  function showSlide(index) {
+    const [number, title, note] = CONFIG.howto.slides[index];
+    state.slide = index;
+    $('howto-number').textContent = number;
+    $('howto-number').hidden = !number;
+    $('howto-title').textContent = title;
+    $('howto-note').textContent = note;
+    $('howto-bar').style.width = (index + 1) / CONFIG.howto.slides.length * 100 + '%';
+    document.querySelectorAll('[data-slide]').forEach(node => { node.hidden = Number(node.dataset.slide) !== index; });
+  }
+  function playHowto(on) {
+    clearInterval(state.slideTimer);
+    state.slideTimer = on ? setInterval(() => showSlide((state.slide + 1) % CONFIG.howto.slides.length), CONFIG.howto.slideMs) : null;
+    $('howto').classList.toggle('playing', on);
+    $('howto-play').setAttribute('aria-label', CONFIG.messages[on ? 'videoPause' : 'videoPlay']);
   }
   // ---- bills scanned on this phone
   function billKey(bill) { return [bill.shop, bill.bill_no, bill.date].join('|'); }
@@ -1480,7 +1478,7 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
       item.className = number <= reached ? 'ok' : number === reached + 1 ? 'now' : '';
       if (tag === 'li') {
         const dot = document.createElement('i');
-        dot.textContent = number <= reached ? '✓' : number;
+        if (number <= reached) dot.innerHTML = CHECK; else dot.textContent = number;
         item.append(dot, CONFIG.messages['step' + number]);
       }
       return item;
@@ -1494,12 +1492,23 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
     row.className = 'bill';
     left.append(span('no', bill.bill_no), span('meta', CONFIG.messages.billMeta
       .replace('{date}', shortDate.format(new Date(bill.date + CONFIG.dateSuffix))).replace('{shop}', bill.shop_name ?? '').trim()));
-    right.append(span('say ' + (kind === 'done' ? 't-done' : kind === 'claim' || kind === 'cards' ? 't-todo' : 't-alert'), CONFIG.messages['say_' + kind]));
+    right.append(span('say ' + (kind === 'done' ? 't-done' : kind === 'rejected' ? 't-alert' : 't-todo'), CONFIG.messages['say_' + kind]));
     if (kind !== 'rejected') { bar.setAttribute('aria-hidden', 'true'); fillSteps(bar, STEP[kind], 'i'); right.append(bar); }
     row.append(left, right);
-    row.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>');
+    row.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>');
     row.addEventListener('click', () => openBill(bill, kind));
     return row;
+  }
+  function rewardCard(billNo, points, open) {
+    const card = document.createElement('button'), text = document.createElement('span');
+    const line = (tag, key, name, value) => { const node = document.createElement(tag); node.textContent = CONFIG.messages[key].replace(name, value); return node; };
+    card.type = 'button';
+    card.className = 'reward';
+    card.innerHTML = $('light-cup').innerHTML;
+    text.append(line('strong', 'reward', '{points}', numberFormat.format(points)), line('span', 'rewardBill', '{bill}', billNo));
+    card.append(text, line('b', 'rewardGo', '', ''));
+    card.addEventListener('click', open);
+    return card;
   }
   function openBill(bill, kind) {
     if (state.busy) return;
@@ -1510,9 +1519,11 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
   }
   function renderTodo(shown = []) {
     const left = readBills().filter(bill => STEP[billState(bill)] < 3 && !shown.includes(billKey(bill)));
-    $('todo').hidden = !left.length;
-    $('todo-title').textContent = CONFIG.messages.todoTitle.replace('{n}', left.length);
-    $('todo-rows').replaceChildren(...left.slice(0, CONFIG.bills.home).map(billRow));
+    const ready = left.filter(bill => billState(bill) === 'claim'), other = left.filter(bill => !ready.includes(bill));
+    $('rewards').replaceChildren(...ready.slice(0, CONFIG.bills.home).map(bill => rewardCard(bill.bill_no, bill.points, () => openBill(bill, 'claim'))));
+    $('todo').hidden = !other.length;
+    $('todo-title').textContent = CONFIG.messages.todoTitle.replace('{n}', other.length);
+    $('todo-rows').replaceChildren(...other.slice(0, CONFIG.bills.home).map(billRow));
   }
   function renderBills() {
     const all = readBills(), left = all.filter(bill => STEP[billState(bill)] < 3), over = all.filter(bill => !left.includes(bill));
@@ -1525,11 +1536,15 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
       tab.addEventListener('click', () => { state.tab = name; renderBills(); [...$('bills-tabs').children][Object.keys(pools).indexOf(name)].focus(); });
       return tab;
     }));
-    const rows = pools[state.tab].filter(bill => (bill.bill_no + ' ' + (bill.shop_name ?? '')).toLowerCase().includes(find));
-    const empty = document.createElement('p');
-    empty.className = 'empty';
-    empty.textContent = CONFIG.messages[all.length ? 'billsNoMatch' : 'billsNone'];
-    $('bills-rows').replaceChildren(...(rows.length ? rows.map(billRow) : [empty]));
+    const found = pools[state.tab].filter(bill => (bill.bill_no + ' ' + (bill.shop_name ?? '')).toLowerCase().includes(find));
+    const rows = state.per === 'all' ? found : found.slice(0, Number(state.per));
+    $('bills-none').hidden = all.length > 0;
+    $('bills-list').hidden = !all.length;
+    $('bills-count').textContent = rows.length ? CONFIG.messages.billsCount.replace('{n}', rows.length).replace('{all}', found.length) : '';
+    $('bills-miss').textContent = CONFIG.messages[find ? 'billsNoMatch' : 'billsEmptyTab'];
+    $('bills-miss-note').textContent = find ? CONFIG.messages.billsNoMatchNote : '';
+    $('bills-empty').hidden = rows.length > 0;
+    $('bills-rows').replaceChildren(...rows.map(billRow));
   }
   function openTab(name) {
     if (state.busy) return;
@@ -1818,7 +1833,8 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
     $('bill-value').textContent = body.bill_no;
     $('shop-value').textContent = body.shop_name;
     $('date-value').textContent = dateFormat.format(new Date(body.date + CONFIG.dateSuffix));
-    $('amount-value').textContent = moneyFormat.format(body.amount);
+    $('amount-value').textContent = CONFIG.messages.baht.replace('{amount}', moneyFormat.format(body.amount));
+    $('result').classList.remove('cards');
     $('capped').hidden = !body.capped;
     setReceived(!open);
     showIdentity();
@@ -1830,10 +1846,8 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
     $('line-link').hidden = done;
     $('line-note').hidden = done;
     $('received').hidden = !done;
-    const next = $('next'), action = document.createElement('b');
-    action.textContent = CONFIG.messages[done ? 'next_done' : 'next_claim'];
-    next.replaceChildren(done ? CONFIG.messages.noSteps : CONFIG.messages.leftSteps.replace('{done}', 2).replace('{left}', 1), action);
-    next.classList.toggle('over', done);
+    $('result-title').textContent = CONFIG.messages[done ? 'resultDone' : 'resultTitle'];
+    $('result-cup').className = done ? 'joy' : 'in';
     fillSteps($('steps'), done ? 3 : 2, 'li');
   }
   async function receiveReward() {
@@ -1897,22 +1911,29 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
   }
   function cardButton(id, card, index) {
     const link = document.createElement('a');
-    link.className = card.opened ? 'btn s' : 'btn g';
+    const name = document.createElement('span'), say = document.createElement('span');
+    link.className = card.opened ? 'card opened' : 'card';
     link.href = card.url;
-    link.textContent = CONFIG.messages.cardOpen.replace('{n}', index + 1).replace('{points}', card.points);
+    name.textContent = CONFIG.messages.cardName.replace('{n}', index + 1).replace('{points}', card.points);
+    say.textContent = CONFIG.messages[card.opened ? 'cardOpened' : 'cardOpen'];
+    link.append(name, say);
     link.addEventListener('click', () => {
       const all = readStore(CONFIG.cups.cardsKey, {});
       if (all[id]) { all[id][index].opened = true; writeStore(CONFIG.cups.cardsKey, all); }
+      // Coming back from LINE shows this card as opened. After the click, so the link still opens.
+      setTimeout(() => { if (all[id] && state.shownCards === String(id)) renderCards(id, all[id]); });
     });
     return link;
   }
   function renderCards(id, cards) {
-    const note = document.createElement('p');
+    const note = document.createElement('p'), left = cards.filter(card => !card.opened).length;
     note.className = 'sub';
-    note.textContent = CONFIG.messages.cardsNote;
+    note.textContent = left ? CONFIG.messages.cardsNote.replace('{n}', cards.length).replace('{left}', left) : CONFIG.messages.cardsDone;
     state.shownCards = String(id);
+    $('result').classList.add('cards');
+    $('result-title').textContent = CONFIG.messages.resultTitle;
+    $('received').hidden = true;
     $('cards').replaceChildren(note, ...cards.map((card, index) => cardButton(id, card, index)));
-    if (cards.some(card => !card.opened)) $('next').querySelector('b').textContent = CONFIG.messages.next_cards;
   }
   function stopRequest() {
     clearTimeout(state.requestTimer);
@@ -1929,13 +1950,15 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
     const kind = info.status === 'rejected' ? 'rejected' : info.waiting_for || info.kind;
     const reported = info.status === 'open' || info.status === 'approved';
     const auto = kind === 'not_found' && checks < CONFIG.cups.autoCheckSeconds.length;
-    state.request = {token, kind};
+    state.request = {token, kind, auto, checks};
+    const ask = kind !== 'not_found' && !reported; // reporting is the main thing to do here
     const url = new URL(location.href);
     url.searchParams.set(CONFIG.cups.param, token);
     history.replaceState(null, '', url.href);
-    $('request-title').textContent = CONFIG.messages[kind + 'Title'] ?? CONFIG.messages.errorTitle;
+    const still = kind === 'not_found' && !auto && !reported;
+    $('request-title').textContent = CONFIG.messages[still ? 'not_foundStillTitle' : kind + 'Title'] ?? CONFIG.messages.errorTitle;
     $('request-body').textContent = kind === 'rejected' && info.note ? info.note
-      : CONFIG.messages[kind === 'not_found' && !auto ? 'not_foundStill' : kind + 'Body'] ?? '';
+      : reported ? '' : CONFIG.messages[still ? 'not_foundStill' : kind + 'Body'] ?? '';
     $('request-items').replaceChildren(...(kind === 'new_item' ? info.new_items ?? [] : []).map(name => {
       const item = document.createElement('li'); item.textContent = name; return item;
     }));
@@ -1944,10 +1967,15 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
     $('request-count').textContent = '';
     $('request-report').textContent = CONFIG.messages[kind === 'not_found' ? 'reportProblem' : 'reportRequest'];
     $('request-check').textContent = CONFIG.messages[kind === 'not_found' && !reported ? 'checkNow' : 'checkAgain'];
-    $('request-check').hidden = auto || kind === 'rejected';
+    $('request-check').hidden = kind === 'rejected';
+    $('request-check').className = ask ? 'btn s' : 'btn p';
+    $('request-report').className = ask ? 'btn p first' : 'btn s';
+    if (!auto) waitCup(false);
+    if (!auto) $('request-cup').innerHTML = $(kind === 'rejected' ? 'sad-cup' : 'happy-cup').innerHTML;
     $('request-report').hidden = auto || reported || kind === 'rejected';
     if (kind === 'rejected') forgetRequest(token);
     showScreen('request');
+    waitCup(auto);
     if (auto) {
       const previous = checks ? CONFIG.cups.autoCheckSeconds[checks - 1] : 0;
       countdown(token, CONFIG.cups.autoCheckSeconds[checks] - previous, checks);
@@ -1968,7 +1996,10 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
   }
   async function checkRequest(token, checks = CONFIG.cups.autoCheckSeconds.length) {
     if (state.busy) return;
-    setBusy(true, 'checking');
+    const auto = state.request?.token === token && state.request.auto; // the waiting screen already shows the cup
+    clearTimeout(state.requestTimer);
+    if (auto) $('request-count').textContent = CONFIG.messages.checking;
+    setBusy(true, auto ? 'ready' : 'checking');
     try {
       const body = await fetchRequest(token);
       setBusy(false);
@@ -1980,7 +2011,10 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
         return;
       }
       showRequest(token, body, checks);
-    } catch { setBusy(false, 'receiveError'); }
+    } catch {
+      setBusy(false, 'checkError');
+      if (auto && state.request?.token === token) countdown(token, CONFIG.cups.autoCheckSeconds[0], state.request.checks);
+    }
   }
   function openFromLink() {
     const token = new URL(location.href).searchParams.get(CONFIG.cups.param);
@@ -2001,7 +2035,7 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
       setBusy(false);
       showRequest(token, {kind: state.request.kind, waiting_for: state.request.kind, status: body.status,
                           new_items: [...$('request-items').children].map(item => item.textContent)});
-    } catch { setBusy(false, 'receiveError'); }
+    } catch { setBusy(false, 'reportError'); }
   }
   async function renderPending() {
     const tokens = readStore(CONFIG.cups.storeKey, []);
@@ -2021,12 +2055,7 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
       try {
         const body = await fetchRequest(token);
         if (body.status === 'claimed' && body.claim && !body.claim.reward_received) {
-          const button = document.createElement('button');
-          button.type = 'button';
-          button.className = 'btn g';
-          button.textContent = CONFIG.messages.pendingClaim.replace('{bill}', body.bill_no).replace('{points}', body.claim.points);
-          button.addEventListener('click', () => { forgetRequest(token); showClaim(body.claim); });
-          nodes.push(button);
+          nodes.push(rewardCard(body.bill_no, body.claim.points, () => { forgetRequest(token); showClaim(body.claim); }));
           shown.push(billKey(body.claim));
         } else if (body.status === 'claimed' || body.status === 'rejected') {
           if (body.status === 'claimed') forgetRequest(token);
@@ -2038,10 +2067,6 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
       const note = document.createElement('p'); note.className = 'pw';
       note.textContent = CONFIG.messages.pendingWaiting.replace('{count}', waiting);
       nodes.push(note);
-    }
-    if (nodes.length) {
-      const title = document.createElement('p'); title.className = 'ph'; title.textContent = CONFIG.messages.pendingTitle;
-      nodes.unshift(title);
     }
     const target = $('result').hidden ? $('pending') : $('pending-result');
     $('pending').replaceChildren();
@@ -2072,6 +2097,7 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
       state.stream = stream;
       $('video').srcObject = stream;
       await $('video').play();
+      $('cam').classList.add('live');
       setStatus('ready');
       scanLive(generation);
     } catch { if (generation === state.generation) { stopCamera(); setStatus('cameraFallback'); } }
@@ -2095,29 +2121,29 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
   $('video').setAttribute('aria-label', CONFIG.messages.cameraLabel);
   $('file').setAttribute('aria-label', CONFIG.messages.fileLabel);
   $('file').accept = CONFIG.imageAccept;
-  const font = document.createElement('link'); font.rel = 'stylesheet'; font.href = CONFIG.fontUrl; document.head.append(font);
   $('start').addEventListener('click', openCamera);
   $('nav').setAttribute('aria-label', CONFIG.messages.navLabel);
   document.querySelectorAll('[data-tab]').forEach(tab => tab.addEventListener('click', () => openTab(tab.dataset.tab)));
   $('bills-find').placeholder = CONFIG.messages.billsFind;
   $('bills-find').setAttribute('aria-label', CONFIG.messages.billsFind);
   $('bills-find').addEventListener('input', renderBills);
-  $('howto-video').muted = true;
-  $('howto-video').setAttribute('aria-label', CONFIG.messages.videoLabel);
-  for (const type of ['play', 'pause', 'ended']) $('howto-video').addEventListener(type, videoState);
-  $('howto-video').addEventListener('error', () => { state.videoFailed = true; showVideo(); });
-  $('howto-play').addEventListener('click', () => { const video = $('howto-video'); if (video.paused) video.play().catch(() => {}); else video.pause(); });
-  $('howto-off').addEventListener('click', () => { writeStore(CONFIG.video.hiddenKey, localDay()); showVideo(); $('howto-on').focus(); });
-  $('howto-on').addEventListener('click', () => { writeStore(CONFIG.video.hiddenKey, ''); $('howto-video').currentTime = 0; showVideo(); $('howto-play').focus(); });
-  videoState();
+  const savedPer = String(readStore(CONFIG.bills.perKey, ''));
+  if ([...$('bills-per').options].some(option => option.value === savedPer)) state.per = savedPer;
+  $('bills-per').value = state.per;
+  $('bills-per').setAttribute('aria-label', CONFIG.messages.billsPer);
+  $('bills-per').addEventListener('change', () => { state.per = $('bills-per').value; writeStore(CONFIG.bills.perKey, state.per); renderBills(); });
+  $('howto-play').addEventListener('click', () => playHowto(!state.slideTimer));
+  $('howto-off').addEventListener('click', () => { writeStore(CONFIG.howto.hiddenKey, localDay()); showHowto(); $('howto-on').focus(); });
+  $('howto-on').addEventListener('click', () => { writeStore(CONFIG.howto.hiddenKey, ''); showSlide(0); showHowto(); scrollTo(0, 0); $('howto-play').focus(); });
   $('line-connect').addEventListener('click', connectLine);
   $('error-line').addEventListener('click', connectLine);
   $('photo').addEventListener('click', () => $('file').click());
   $('file').addEventListener('change', handlePhoto);
-  $('retry').addEventListener('click', reset);
+  $('retry').addEventListener('click', () => { if (state.ready) scanAgain(); else reset(); });
   $('line-link').addEventListener('click', receiveReward);
-  $('request-check').addEventListener('click', () => state.request && checkRequest(state.request.token));
+  $('request-check').addEventListener('click', () => state.request && checkRequest(state.request.token, state.request.auto ? state.request.checks : undefined));
   $('request-report').addEventListener('click', reportRequest);
+  document.querySelectorAll('[data-scan]').forEach(button => button.addEventListener('click', scanAgain));
   document.querySelectorAll('[data-home]').forEach(button => button.addEventListener('click', reset));
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && state.stream) {
@@ -2126,7 +2152,8 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
   });
   window.addEventListener('pagehide', stopCamera);
   document.querySelector('[data-tab=home]').setAttribute('aria-current', 'page');
-  showVideo();
+  showSlide(0);
+  showHowto();
   renderTodo();
   initialize();
   </script>

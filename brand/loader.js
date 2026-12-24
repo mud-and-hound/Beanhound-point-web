@@ -155,9 +155,18 @@ window.BeanLoader = function () {
     if (!calm.matches) frame = requestAnimationFrame(tick);
   };
   return {
-    show(title, note, options = {}) { remove(true); wait = setTimeout(() => open(title, note, options.onSkip), WAIT); },
+    show(title, note, options = {}) { remove(true); wait = setTimeout(() => open(title, note, options.onSkip), options.wait ?? WAIT); },
     hide(now = false) { if (!box || now || calm.matches || time < POP) remove(now); else { clearTimeout(skip); box.querySelector('button')?.remove(); ending = true; } }
   };
 };
 window.BeanLoader.pose = pose;
+// The same loop inside a page (no overlay): const stop = BeanLoader.mount(node); stop();
+window.BeanLoader.mount = function (host) {
+  host.innerHTML = SCENE;
+  const svg = host.querySelector('svg'), started = performance.now();
+  let frame = 0;
+  const run = (now) => { draw(svg, pose(((now - started) / 1000) % T)); frame = requestAnimationFrame(run); };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) draw(svg, pose(0)); else frame = requestAnimationFrame(run);
+  return () => { cancelAnimationFrame(frame); host.replaceChildren(); };
+};
 })();
