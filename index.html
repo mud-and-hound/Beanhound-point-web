@@ -51,8 +51,29 @@ body:not(.howto-open) .only-howto,.howto-open .no-howto{display:none}
 .reward .cup{width:28px;animation:hop 2.6s ease-in-out infinite;transform-origin:50% 100%}.reward>span{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.4}
 .reward strong{font-size:17px;font-weight:600}.reward span span{font-size:14px;color:var(--pale)}.reward b{color:#f0b45a;font-weight:600;white-space:nowrap}
 @keyframes hop{0%,70%,100%{transform:none}76%{transform:scale(1.08,.9)}84%{transform:translateY(-7px) scale(.96,1.05)}92%{transform:scale(1.05,.94)}}
-.account{padding:8px 6px 8px 18px;display:flex;align-items:center;justify-content:space-between;gap:8px}.account>span{min-width:0;overflow-wrap:anywhere}.account span span{display:block;font-size:14px;color:var(--soft)}.account b{font-weight:600}.account .text{flex:none;margin:0}
-.phone-card{padding:20px 20px 10px;display:flex;flex-direction:column;gap:12px}.phone-card label{font-size:17px;font-weight:600}.phone-card input{padding:0 16px;font-size:18px}.phone-card .sub{text-align:left}#line-box .sub{padding-bottom:0}
+#home{position:relative}#home-main{flex:1;display:flex;flex-direction:column;gap:14px}#home-main.leaving{position:absolute;inset:0 0 auto;z-index:3;pointer-events:none}.howto.flying{position:absolute;inset:0 0 auto;z-index:2}
+.account{width:100%;min-height:60px;padding:8px 18px;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left}.account b{min-width:0;font-weight:600;overflow-wrap:anywhere}.chev{flex:none;width:18px;height:18px;color:var(--soft)}
+/* signed in: the bar stays, with the how-to button and the profile picture */
+.chip,.me{display:none;place-items:center;height:48px}.signed .chip,.signed .me{display:grid}.chip{width:44px;margin-left:auto;visibility:hidden}.chip.on{visibility:visible}.chip i{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:var(--ivory);color:var(--ink)}.chip svg{width:13px;height:13px}
+.me{width:48px;margin-right:-6px}.me img,.who img{width:40px;height:40px;border-radius:50%;object-fit:cover;background:var(--ivory)}.top :focus-visible{outline-color:#f0b45a}
+[data-screen=home].signed .bar-top{display:block}[data-screen=home].signed .wall,body.signed .no-howto,.signed #howto-on{display:none}body.signed:not(.howto-open) .only-howto{display:block}
+/* mobile number and settings */
+.phone-card{padding:12px 20px;display:flex;flex-direction:column;gap:14px;transform-origin:50% 0}.card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-right:-10px}.card-head b,.who b{min-width:0;font-weight:600;overflow-wrap:anywhere}
+.card-head button{flex:none;width:44px;height:44px;display:grid;place-items:center;color:var(--soft)}.card-head svg{width:20px;height:20px}.phone-card h1{font-size:22px;line-height:1.35}.phone-card label span+span{font-size:15px;font-weight:400;color:var(--soft)}
+#phone-field{position:relative}#phone{height:64px;padding:0 68px 0 20px;border-radius:22px;border-color:#aeb2b4;font:600 22px/1 var(--num);letter-spacing:.5px;font-variant-numeric:tabular-nums}
+#phone-save{position:absolute;right:8px;top:8px;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:#058a3c;color:#fff}#phone-save svg{width:24px;height:24px}
+.phone-card .sub{text-align:left}.phone-card .text{margin:-8px auto 0}
+#settings{display:flex;flex-direction:column;gap:14px;transform-origin:50% 0}.set-head{display:flex;align-items:center;gap:4px;margin-left:-8px}.set-head button{width:48px;height:48px;display:grid;place-items:center}.set-head svg{width:24px;height:24px}
+.rows{overflow:hidden}.who{padding:28px 20px 22px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;font-size:18px}.who img{width:104px;height:104px}
+.row{position:relative;width:100%;min-height:64px;padding:8px 18px;display:flex;align-items:center;gap:14px;border-top:1px solid var(--line);text-align:left;cursor:pointer}.row>svg:first-child{flex:none;width:22px;height:22px}.row>span{flex:1;min-width:0;font-weight:500}.row b{display:block;font-weight:500}.row small{font-size:14px;font-weight:400;color:var(--soft)}
+.row input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.row:focus-within{outline:3px solid #c27a1c;outline-offset:-3px}
+/* profile menu: coffee beans that open into buttons */
+#menu-dim{position:fixed;inset:calc(64px + var(--t)) 0 0;z-index:8;width:100%;background:rgba(14,14,15,.5);cursor:default}
+#menu{position:absolute;right:calc(12px + var(--r));top:calc(80px + var(--t));z-index:9;width:200px;display:flex;flex-direction:column;align-items:flex-end;gap:12px}#menu-beans{position:absolute;left:0;top:0;pointer-events:none}#menu-beans svg{position:absolute;width:24px;height:18px}
+.bean-btn{position:relative;width:152px;height:56px;overflow:hidden;border-radius:28px;background:#7d4726;color:#fff}.bean-btn>span{position:absolute;top:0;right:0;width:152px;height:56px;padding:0 20px 0 9px;display:flex;align-items:center;gap:12px;font-size:17px;white-space:nowrap}.bean-btn.wide,.bean-btn.wide>span{width:200px}
+.bean-btn b{font-weight:600}.bean-btn i{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--ivory);color:var(--ink)}.bean-btn i svg{width:19px;height:19px}.crease{position:absolute;right:0;top:0;width:56px;height:56px;opacity:0}
+.menu-open,.acting{overflow:hidden}
+#line-box .sub{padding-bottom:0}
 .ph{margin-top:4px;font-size:15px;font-weight:600}.pw{font-size:14px;color:var(--soft);text-align:center}
 /* how-to slides */
 .howto{margin-bottom:-14px}.slides{position:relative;height:202px;overflow:hidden;border-radius:24px;background:linear-gradient(90deg,rgba(14,14,15,.82),rgba(14,14,15,.62)),url(brand/hero.jpg) 30% 58%/1100px auto,var(--black);color:#fff;font-size:14px;line-height:1.4}
@@ -89,7 +110,8 @@ select.white{padding:0 34px 0 14px;appearance:none;-webkit-appearance:none;backg
 /* camera and the waiting screen are black */
 [data-screen=camera],.waiting{background:var(--black);color:#fff}[data-screen=camera]{background:linear-gradient(rgba(14,14,15,.7),rgba(14,14,15,.7)),url(brand/hero.jpg) 50% 60%/1500px auto fixed,var(--black)}
 [data-screen=camera] :focus-visible,.waiting :focus-visible{outline-color:#f0b45a}
-[data-screen=camera] main{padding:calc(10px + var(--t)) calc(16px + var(--r)) calc(20px + var(--b)) calc(16px + var(--l))}
+#lens{position:fixed;inset:0;z-index:12;overflow:auto;background-attachment:scroll}.sight{min-height:100%;max-width:480px;margin:0 auto;padding:calc(10px + var(--t)) calc(16px + var(--r)) calc(20px + var(--b)) calc(16px + var(--l));display:flex;flex-direction:column}.sight>section{flex:1;display:flex;flex-direction:column;gap:14px}
+.act{position:fixed;inset:0;pointer-events:none}.act.dark{z-index:11;background:var(--black);opacity:0}.act.cup-fly{z-index:13}.act.press{z-index:14;min-height:0;font-size:20px}.act.skip{z-index:15;width:100%;pointer-events:auto}
 .cam-head{display:flex;align-items:center}.cam-head button{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:rgba(14,14,15,.6)}.cam-head svg{width:16px;height:16px}.cam-head h1{flex:1;margin-right:48px;font-size:20px;text-align:center}
 .cam{position:relative;flex:1;min-height:300px;max-height:640px}.cam video{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);object-fit:cover;border-radius:18px;background:rgba(14,14,15,.6)}
 .cam>b{width:32px;height:32px}.cam .c1{border-top-left-radius:24px}.cam .c2{border-top-right-radius:24px}.cam .c3{border-bottom-left-radius:24px}.cam .c4{border-bottom-right-radius:24px}
@@ -114,7 +136,7 @@ select.white{padding:0 34px 0 14px;appearance:none;-webkit-appearance:none;backg
 .linked{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;color:var(--soft)}.linked img{width:26px;height:26px;border-radius:50%;object-fit:cover}
 /* messages and menu */
 #status{position:sticky;bottom:calc(96px + var(--b));z-index:3;width:max-content;max-width:calc(100% - 32px);margin:0 auto 12px;padding:10px 18px;border-radius:18px;background:var(--ink);color:#fff;font-size:15px;text-align:center}#status:empty{display:none}
-[data-screen=camera] #status{position:fixed;left:16px;right:16px;bottom:auto;top:44%;margin:0 auto;background:var(--ivory);color:var(--ink)}
+[data-screen=camera] #status{position:fixed;z-index:16;left:16px;right:16px;bottom:auto;top:44%;margin:0 auto;background:var(--ivory);color:var(--ink)}
 .nav{position:sticky;bottom:calc(16px + var(--b));z-index:2;width:calc(100% - 32px);max-width:448px;margin:0 auto calc(16px + var(--b));padding:6px;display:flex;gap:4px;border-radius:24px;background:var(--black)}
 .nav button{flex:1;min-height:52px;border-radius:18px;color:#d3d6d7;font-weight:500}.nav button[aria-current]{background:var(--stone);color:var(--black);font-weight:600}.nav :focus-visible{outline-color:#f0b45a}
 @media(max-width:359px){.words{left:16px}.words strong{font-size:18px}.words span{font-size:13px}.phone{right:12px;width:122px;padding:16px 8px}.phone .mini{padding:8px 6px}.phone .mini strong{font-size:12px}.aim{right:8px}.three{right:12px}.three span{width:116px;padding:8px 10px}.play i{width:36px;height:36px}}
@@ -123,11 +145,14 @@ select.white{padding:0 34px 0 14px;appearance:none;-webkit-appearance:none;backg
 </head>
 <body class="stone" data-screen="home">
 <div class="app">
-  <div class="bar-top"><header class="top"><svg class="logo" role="img" aria-label="Beanhound by Greyhound Café"><use href="brand/logo.svg#logo"/></svg></header><div class="stone-edge" aria-hidden="true"></div></div>
+  <div class="bar-top"><header class="top"><svg class="logo" role="img" aria-label="Beanhound by Greyhound Café"><use href="brand/logo.svg#logo"/></svg>
+    <button id="howto-chip" class="chip" type="button" data-label="videoOpen"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l14 8-14 8z"/></svg></i></button>
+    <button id="face" class="me" type="button" aria-expanded="false" aria-controls="menu" data-label="myAccount"><img data-face alt=""></button></header><div class="stone-edge" aria-hidden="true"></div></div>
   <div class="wall"><svg class="logo" role="img" aria-label="Beanhound by Greyhound Café"><use href="brand/logo.svg#logo"/></svg></div>
   <main>
     <noscript><p class="paper nojs">กรุณาเปิด JavaScript เพื่อสแกนใบเสร็จ</p></noscript>
     <section id="home" aria-labelledby="home-title">
+      <div id="home-main">
       <div id="howto" class="howto" hidden>
         <div class="slides">
           <div class="words"><i id="howto-number"></i><strong id="howto-title"></strong><span id="howto-note"></span></div>
@@ -155,19 +180,29 @@ select.white{padding:0 34px 0 14px;appearance:none;-webkit-appearance:none;backg
         <ol class="track no-howto"><li><i>1</i>สแกน</li><li><i>2</i>ตรวจ</li><li><i>3</i>รับแต้ม</li></ol>
         <button id="howto-on" class="text" type="button" data-copy="videoOn" hidden></button>
       </div>
-      <div id="account" class="paper account" hidden><span><b id="account-name"></b><span id="account-phone"></span></span><button id="phone-edit" class="text" type="button" data-copy="phoneEdit"></button></div>
-      <form id="phone-card" class="paper phone-card" novalidate hidden>
-        <label for="phone" data-copy="phoneLabel"></label>
-        <input id="phone" class="white" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" aria-describedby="phone-note phone-error">
-        <p id="phone-error" class="hint" role="alert" hidden></p>
-        <button id="phone-save" class="btn p" type="submit" data-copy="phoneSave"></button>
-        <p id="phone-note" class="sub" data-copy="phoneNote"></p>
-        <button id="phone-skip" class="text" type="button"></button>
-        <a class="text" href="privacy/" data-copy="privacyLink"></a>
-      </form>
+      <button id="account" class="paper account" type="button" hidden><b data-name></b><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
       <div id="rewards" class="stack"></div>
       <div id="pending" class="stack" aria-live="polite"></div>
       <div id="todo" class="paper list" hidden><h2 id="todo-title"></h2><div id="todo-rows"></div></div>
+      </div>
+      <form id="phone-card" class="paper phone-card" novalidate hidden>
+        <div class="card-head"><b data-name></b><button id="phone-close" type="button" data-label="phoneClose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+        <h1><label for="phone"><span data-copy="phoneLabel"></span> <span data-copy="phoneOptional"></span></label></h1>
+        <div id="phone-field"><input id="phone" class="white" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16" aria-describedby="phone-note phone-error"><button id="phone-save" type="submit" data-label="phoneSave" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></button></div>
+        <p id="phone-error" class="hint" role="alert" hidden></p>
+        <p id="phone-note" class="sub" data-copy="phoneNote"></p>
+        <button id="phone-remove" class="text" type="button" data-copy="phoneRemove" hidden></button>
+        <a class="text" href="privacy/" data-copy="privacyLink"></a>
+      </form>
+      <div id="settings" hidden>
+        <div class="set-head"><button type="button" data-home data-label="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h1 id="settings-title" tabindex="-1" data-copy="settings"></h1></div>
+        <div class="paper rows">
+          <div class="who"><img id="face-big" data-face alt=""><b data-name></b></div>
+          <label class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3.500l1.500-2.500h6L16.500 7H20a1.500 1.500 0 0 1 1.500 1.500v10A1.500 1.500 0 0 1 20 20H4a1.500 1.500 0 0 1-1.500-1.500v-10A1.500 1.500 0 0 1 4 7z"></path><circle cx="12" cy="13" r="3.800"></circle></svg><span><b data-copy="faceChange"></b><small data-copy="faceNote"></small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg><input id="face-file" type="file" accept="image/*"></label>
+          <button id="face-line" class="row" type="button" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.9,7.005H2.793L7.1,2.7,5.682,1.288.732,6.237a2.5,2.5,0,0,0,0,3.535l4.95,4.951L7.1,13.309l-4.3-4.3H20.9a1.034,1.034,0,0,1,1.1.95v11.1a1.034,1.034,0,0,1-1.1.949H2v2H20.9A3.031,3.031,0,0,0,24,21.056V9.955A3.031,3.031,0,0,0,20.9,7.005Z"></path></svg><span data-copy="faceLine"></span></button>
+          <button id="phone-row" class="row" type="button" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.5,0h-7c-2.481,0-4.5,2.019-4.5,4.5v15c0,2.481,2.019,4.5,4.5,4.5h7c2.481,0,4.5-2.019,4.5-4.5V4.5c0-2.481-2.019-4.5-4.5-4.5Zm-7,1h7c1.93,0,3.5,1.57,3.5,3.5v12.5H5V4.5c0-1.93,1.57-3.5,3.5-3.5Zm7,22h-7c-1.93,0-3.5-1.57-3.5-3.5v-1.5h6.5v1.5c0,.276,.224,.5,.5,.5s.5-.224,.5-.5v-1.5h6.5v1.5c0,1.93-1.57,3.5-3.5,3.5Z"></path></svg><span data-copy="phoneChange"></span><small id="phone-saved"></small><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
+      </div>
     </section>
     <section id="bills" hidden aria-labelledby="bills-title">
       <div class="head"><h1 id="bills-title" tabindex="-1" data-copy="billsTitle"></h1><div><p data-copy="billsNote"></p><span id="bills-count" role="status"></span></div></div>
@@ -178,12 +213,6 @@ select.white{padding:0 34px 0 14px;appearance:none;-webkit-appearance:none;backg
       </div>
       <div id="bills-none" class="paper none" hidden><svg class="cup" viewBox="0 0 84 96" fill="none" aria-hidden="true"><path d="M14 26h56l-6 58a8 8 0 0 1-8 7H28a8 8 0 0 1-8-7z" fill="#141415"/><circle cx="33" cy="54" r="3" fill="#fff"/><circle cx="51" cy="54" r="3" fill="#fff"/><path d="M34 63q8 7 16 0" stroke="#fff" stroke-width="3" stroke-linecap="round"/><g class="lid"><rect x="18" y="6" width="48" height="14" rx="6" fill="#45494d"/><rect x="8" y="15" width="68" height="14" rx="7" fill="#54585c"/></g></svg><h2 data-copy="billsNone"></h2><p data-copy="billsNoneNote"></p><button class="btn p" type="button" data-scan><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h4v4h-7z"/></svg><span data-copy="start"></span></button></div>
       <a class="text" href="Staff/" data-copy="staffLink"></a>
-    </section>
-    <section id="camera" hidden aria-labelledby="camera-title">
-      <div class="cam-head"><button type="button" data-home aria-label="กลับหน้าหลัก"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h1 id="camera-title" tabindex="-1" data-copy="cameraTitle"></h1></div>
-      <div id="cam" class="cam"><video id="video" autoplay muted playsinline></video><span class="beam" aria-hidden="true"></span><b class="c1"></b><b class="c2"></b><b class="c3"></b><b class="c4"></b></div>
-      <p data-copy="cameraBody"></p>
-      <button id="photo" class="btn s" type="button" data-copy="photo"></button>
     </section>
     <section id="result" hidden aria-labelledby="result-title">
       <div class="receipt"><div class="paper">
@@ -213,6 +242,7 @@ select.white{padding:0 34px 0 14px;appearance:none;-webkit-appearance:none;backg
         <div id="request-cup"></div>
         <h1 id="request-title" tabindex="-1"></h1>
         <ul id="request-items"></ul>
+        <p id="request-known" class="hint" hidden></p>
         <p id="request-body"></p>
         <p id="request-count" class="count" aria-live="polite"></p>
         <p id="request-note" class="hint" hidden></p>
@@ -236,6 +266,20 @@ select.white{padding:0 34px 0 14px;appearance:none;-webkit-appearance:none;backg
   </main>
   <p id="status" role="status" aria-live="polite"></p>
   <nav class="nav" id="nav"><button type="button" data-tab="home" data-copy="navScan"></button><button type="button" data-tab="bills" data-copy="navBills"></button></nav>
+  <button id="menu-dim" type="button" tabindex="-1" data-label="menuClose" hidden></button>
+  <div id="menu" hidden>
+    <button id="menu-settings" class="bean-btn" type="button"><span><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21,12c0-.622-.071-1.26-.211-1.899l2.998-1.85-3.151-5.106-2.998,1.851c-.801-.647-1.685-1.145-2.638-1.481V0h-6V3.514c-.953,.337-1.837,.834-2.638,1.481l-2.998-1.851L.213,8.251l2.998,1.85c-.14,.64-.211,1.277-.211,1.899s.071,1.26,.211,1.899L.213,15.749l3.151,5.106,2.998-1.851c.801,.647,1.685,1.145,2.638,1.481v3.514h6v-3.514c.953-.337,1.837-.834,2.638-1.481l2.998,1.851,3.151-5.106-2.998-1.85c.14-.64,.211-1.277,.211-1.899Zm1.411,4.075l-2.101,3.403-2.769-1.708c-.968,.911-2.139,1.583-3.541,1.985v3.244h-4v-3.244c-1.278-.331-2.461-.983-3.541-1.985l-2.769,1.708-2.101-3.403,2.769-1.709s-.358-.93-.358-2.366,.358-2.366,.358-2.366l-2.769-1.709,2.101-3.403,2.769,1.708c.977-.884,2.15-1.553,3.541-1.985V1h4v3.244c1.276,.324,2.454,.993,3.541,1.985l2.769-1.708,2.101,3.403-2.769,1.709s.358,.956,.358,2.366-.358,2.366-.358,2.366l2.769,1.709ZM12,8c-2.206,0-4,1.794-4,4s1.794,4,4,4,4-1.794,4-4-1.794-4-4-4Zm0,7c-1.654,0-3-1.346-3-3s1.346-3,3-3,3,1.346,3,3-1.346,3-3,3Z"></path></svg></i><b data-copy="settings"></b></span><svg class="crease" viewBox="-28 -28 56 56" fill="none" aria-hidden="true"><path d="M-25 4C-11 -10 9 12 25 -4" stroke="#36200f" stroke-width="4" stroke-linecap="round"/></svg></button>
+    <button id="menu-out" class="bean-btn wide" type="button"><span><i><svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><g><path d="M170.698,448H72.757c-4.814-0.012-8.714-3.911-8.725-8.725V72.725c0.012-4.814,3.911-8.714,8.725-8.725h97.941 c17.673,0,32-14.327,32-32s-14.327-32-32-32H72.757C32.611,0.047,0.079,32.58,0.032,72.725v366.549 C0.079,479.42,32.611,511.953,72.757,512h97.941c17.673,0,32-14.327,32-32S188.371,448,170.698,448z"></path><path d="M483.914,188.117l-82.816-82.752c-12.501-12.495-32.764-12.49-45.259,0.011s-12.49,32.764,0.011,45.259l72.789,72.768 L138.698,224c-17.673,0-32,14.327-32,32s14.327,32,32,32l0,0l291.115-0.533l-73.963,73.963 c-12.042,12.936-11.317,33.184,1.618,45.226c12.295,11.445,31.346,11.436,43.63-0.021l82.752-82.752 c37.491-37.49,37.491-98.274,0.001-135.764c0,0-0.001-0.001-0.001-0.001L483.914,188.117z"></path></g></svg></i><b data-copy="signOut"></b></span><svg class="crease" viewBox="-28 -28 56 56" fill="none" aria-hidden="true"><path d="M-25 4C-11 -10 9 12 25 -4" stroke="#36200f" stroke-width="4" stroke-linecap="round"/></svg></button>
+    <div id="menu-beans" aria-hidden="true"></div>
+  </div>
+<div id="lens" data-screen="camera" hidden><div class="sight">
+  <section id="camera" hidden aria-labelledby="camera-title">
+      <div class="cam-head"><button type="button" id="camera-back" data-label="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h1 id="camera-title" tabindex="-1" data-copy="cameraTitle"></h1></div>
+      <div id="cam" class="cam"><video id="video" autoplay muted playsinline></video><span class="beam" aria-hidden="true"></span><b class="c1"></b><b class="c2"></b><b class="c3"></b><b class="c4"></b></div>
+      <p data-copy="cameraBody"></p>
+      <button id="photo" class="btn s" type="button" data-copy="photo"></button>
+    </section>
+</div></div>
   <template id="light-cup"><svg class="cup" viewBox="0 0 84 96" fill="none" aria-hidden="true"><path d="M14 26h56l-6 58a8 8 0 0 1-8 7H28a8 8 0 0 1-8-7z" fill="#f2f1ee"/><circle cx="33" cy="54" r="3" fill="#141415"/><circle cx="51" cy="54" r="3" fill="#141415"/><path d="M34 63q8 7 16 0" stroke="#141415" stroke-width="3" stroke-linecap="round"/><g class="lid"><rect x="18" y="6" width="48" height="14" rx="6" fill="#7b8083"/><rect x="8" y="15" width="68" height="14" rx="7" fill="#b9bdbf"/></g></svg></template><template id="happy-cup"><svg class="cup" viewBox="0 0 84 96" fill="none" aria-hidden="true"><path d="M14 26h56l-6 58a8 8 0 0 1-8 7H28a8 8 0 0 1-8-7z" fill="#141415"/><circle cx="33" cy="54" r="3" fill="#fff"/><circle cx="51" cy="54" r="3" fill="#fff"/><path d="M34 63q8 7 16 0" stroke="#fff" stroke-width="3" stroke-linecap="round"/><g class="lid"><rect x="18" y="6" width="48" height="14" rx="6" fill="#45494d"/><rect x="8" y="15" width="68" height="14" rx="7" fill="#54585c"/></g></svg></template><template id="sad-cup"><svg class="cup" viewBox="0 0 84 96" fill="none" aria-hidden="true"><path d="M14 26h56l-6 58a8 8 0 0 1-8 7H28a8 8 0 0 1-8-7z" fill="#141415"/><circle cx="33" cy="54" r="3" fill="#fff"/><circle cx="51" cy="54" r="3" fill="#fff"/><path d="M34 67q8 -7 16 0" stroke="#fff" stroke-width="3" stroke-linecap="round"/><g class="lid"><rect x="18" y="6" width="48" height="14" rx="6" fill="#45494d"/><rect x="8" y="15" width="68" height="14" rx="7" fill="#54585c"/></g></svg></template>
   <input id="file" type="file" capture="environment" hidden>
   <canvas id="base" hidden></canvas><canvas id="work" hidden></canvas>
@@ -258,9 +302,11 @@ select.white{padding:0 34px 0 14px;appearance:none;-webkit-appearance:none;backg
     howto: {hiddenKey: 'beanhound.video.hidden', slideMs: 3200, slides: [
       ['', 'สะสมแต้ม\nBeanhound', 'แค่ 3 ขั้นตอน'], ['1', 'กดสแกน QR', 'ปุ่มสีดำในหน้านี้'], ['1', 'วางใบเสร็จ\nในกรอบ', 'ให้เห็นทั้งใบและ QR'],
       ['2', 'รอระบบตรวจ', 'รอสักครู่ ไม่ต้องกดอะไร'], ['3', 'กดรับแต้ม\nบน LINE', 'เปิดได้ครั้งเดียว\nกดรับให้เสร็จเลย'], ['', 'ทำค้างไว้?', 'เปิดบิลของฉัน\nในมือถือเครื่องเดิม']]},
-    // Coffee-cup loader: title, note, and how long to wait before it shows.
+    // Shown in place of slide 1 while a LINE login is needed: number, title, note, button.
+    howtoLogin: ['1', 'เข้าสู่ระบบ\nด้วย LINE', 'ปุ่มสีเขียว แล้วค่อย\nกดสแกน QR', 'เข้าด้วย LINE'],
+    // Coffee-cup loader: title, note, and how long to wait before it shows. quick = played once each time the page opens.
     loading: {
-      initializing: ['กำลังเปิดหน้าสแกน', 'รอสักครู่', {wait: 1200}],
+      initializing: ['กำลังเปิดหน้าสแกน', 'รอสักครู่', {wait: 0, quick: true}],
       decoding: ['กำลังตรวจใบเสร็จ', 'รอสักครู่ ไม่ต้องกดอะไร'], submitting: ['กำลังตรวจใบเสร็จ', 'รอสักครู่ ไม่ต้องกดอะไร'],
       receiving: ['กำลังเปิดหน้ารับแต้ม', 'รอสักครู่ ไม่ต้องกดอะไร'], checking: ['กำลังตรวจบิล', 'รอสักครู่'], reporting: ['กำลังส่งคำขอ', 'รอสักครู่']},
     locale: 'th-TH-u-ca-buddhist',
@@ -301,7 +347,7 @@ select.white{padding:0 34px 0 14px;appearance:none;-webkit-appearance:none;backg
     line: {sdkUrl: 'https://static.line-scdn.net/liff/edge/2/sdk.js', sdkTimeoutMs: 15000,
            tokenField: 'line_id_token', unavailableField: 'line_unavailable', unavailableValue: '1', pictureProtocol: 'https:',
            // LINE ID tokens last one hour, but isLoggedIn() stays true after that.
-           appUrl: 'https://liff.line.me/', seenKey: 'beanhound.line.seen', phoneSkipKey: 'beanhound.phone.skip', phoneSkipDays: 30, renewBeforeMs: 5 * 60 * 1000,
+           appUrl: 'https://liff.line.me/', seenKey: 'beanhound.line.seen', faceKey: 'beanhound.face', faceSize: 256, faceQuality: .85, phonePrefix: /^0[689]/, phoneDigits: 10, renewBeforeMs: 5 * 60 * 1000,
            phonePattern: /iPhone|iPad|iPod|Android/i, appTriedKey: 'beanhound.line.app', appBounceMs: 15000},
     messages: {
       title: 'รับแต้มจากใบเสร็จ | BEANHOUND',
@@ -350,13 +396,16 @@ select.white{padding:0 34px 0 14px;appearance:none;-webkit-appearance:none;backg
       lineRequiredBody: 'สาขานี้รับแต้มผ่าน LINE กดปุ่มเข้าสู่ระบบด้วย LINE แล้วสแกนใบเสร็จอีกครั้ง',
       linePrivacy: 'เราเก็บรหัสผู้ใช้ ชื่อ และรูปโปรไฟล์ LINE เพื่อแสดงบัญชีของคุณ ให้แต้ม และตรวจสอบการรับแต้ม',
       privacyLink: 'นโยบายความเป็นส่วนตัว',
-      accountName: 'LINE: {name}', accountPhone: 'เบอร์ {phone}', accountNoPhone: 'ยังไม่ได้ใส่เบอร์มือถือ',
-      phoneLabel: 'เบอร์มือถือ (ไม่บังคับ)', phoneSave: 'บันทึกเบอร์', phoneEdit: 'แก้เบอร์', phoneAdd: 'ใส่เบอร์',
-      phoneSkip: 'ข้ามไปก่อน', phoneCancel: 'ยกเลิก',
+      accountName: 'LINE: {name}', videoOpen: 'เปิดวิธีใช้', myAccount: 'บัญชีของฉัน', menuClose: 'ปิดเมนู',
+      settings: 'ตั้งค่า', signOut: 'ออกจากระบบ', signedOut: 'ออกจากระบบแล้ว',
+      faceChange: 'เปลี่ยนรูปโปรไฟล์', faceNote: 'เห็นเฉพาะในเครื่องนี้', faceLine: 'กลับไปใช้รูปจาก LINE', faceSaved: 'เปลี่ยนรูปแล้ว',
+      faceLineDone: 'ใช้รูปจาก LINE แล้ว', faceFail: 'เปิดรูปนี้ไม่ได้ ลองเลือกรูปอื่น',
+      phoneLabel: 'เบอร์มือถือ', phoneOptional: '(ไม่บังคับ)', phoneExample: '08X-XXX-XXXX', phoneChange: 'เปลี่ยนเบอร์ติดต่อ', phoneNone: 'ยังไม่ได้ใส่เบอร์',
+      phoneAdd: 'ใส่เบอร์มือถือ', phoneClose: 'ปิด', phoneSave: 'บันทึกเบอร์', phoneSaved: 'บันทึกเบอร์แล้ว', phoneRemove: 'ลบเบอร์', phoneRemoved: 'ลบเบอร์แล้ว',
       phoneNote: 'ใช้ติดต่อเรื่องแต้มและตรวจสอบการรับแต้มเท่านั้น แก้หรือลบได้ทุกเมื่อ',
-      phoneRemoveNote: 'ใส่เบอร์ใหม่ หรือเว้นว่างแล้วกดบันทึกเพื่อลบเบอร์เดิม',
+      phoneWrong: 'เบอร์มือถือขึ้นต้นด้วย 06, 08 หรือ 09',
       phoneError: 'ใส่เบอร์มือถือ 10 หลัก ขึ้นต้นด้วย 06, 08 หรือ 09',
-      phoneFail: 'ยังบันทึกไม่ได้ กดบันทึกอีกครั้ง', phoneLogin: 'การเข้าสู่ระบบ LINE หมดอายุ เข้าสู่ระบบใหม่แล้วใส่เบอร์อีกครั้ง',
+      phoneFail: 'ยังบันทึกไม่ได้ ลองอีกครั้ง', phoneLogin: 'การเข้าสู่ระบบ LINE หมดอายุ เข้าสู่ระบบใหม่แล้วใส่เบอร์อีกครั้ง',
       linkedAs: 'เชื่อมกับบัญชี {name} แล้ว',
       linkedUnnamed: 'เชื่อมบัญชี LINE แล้ว',
       trialNote: 'ระยะทดลองระบบ: 1 แก้ว = 1 แต้ม',
@@ -374,13 +423,14 @@ select.white{padding:0 34px 0 14px;appearance:none;-webkit-appearance:none;backg
       reportProblem: 'แจ้งปัญหา', reportRequest: 'แจ้งคำขอแต้ม',
       reported: 'รับเรื่องแล้ว แอดมินจะตรวจให้ เปิดหน้านี้อีกครั้งด้วยมือถือเครื่องเดิม จะเห็นแต้มรอรับ',
       checking: 'กำลังตรวจสอบบิล…',
+      requestKnown: 'บิลนี้สแกนไว้แล้วเมื่อ {when} ไม่ต้องสแกนซ้ำ',
       pendingWaiting: 'รอแอดมินตรวจ {count} บิล', pendingCards: 'การ์ดที่ยังไม่ได้เปิด',
       cardName: 'การ์ดที่ {n} · {points} แต้ม', cardOpen: 'เปิดบน LINE', cardOpened: 'เปิดแล้ว',
       cardsNote: 'บิลนี้ได้ {n} การ์ด เหลืออีก {left} ใบ', cardsDone: 'เปิดครบทุกการ์ดแล้ว',
       deliveryTitle: 'บิลเดลิเวอรี', no_cupsTitle: 'บิลนี้ไม่มีแก้วที่นับแต้ม',
       cup_expiredTitle: 'เกินเวลาสแกน', daily_limitTitle: 'ครบจำนวนบิลของวันนี้',
       retry: 'ลองอีกครั้ง', ready: '',
-      openingCamera: 'กำลังเปิดกล้อง…', cameraFallback: 'เปิดกล้องไม่ได้ กดถ่ายรูปแทนได้เลย',
+      skipAct: 'ข้ามไปเปิดกล้องเลย', openingCamera: 'กำลังเปิดกล้อง…', cameraFallback: 'เปิดกล้องไม่ได้ กดถ่ายรูปแทนได้เลย',
       
       footer: 'BEANHOUND by Greyhound Café', cameraLabel: 'ภาพสดจากกล้อง',
       fileLabel: 'เลือกรูปใบเสร็จ', noScript: 'กรุณาเปิด JavaScript เพื่อสแกนใบเสร็จ'
@@ -1344,11 +1394,11 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
 ;return p&&P.push({alignmentPattern:{x:p.alignmentPattern.x,y:p.alignmentPattern.y},bottomLeft:{x:y.x,y:y.y},topLeft:{x:h.x,y:h.y},topRight:{x:v.x,y:v.y},dimension:p.dimension}),
 0===P.length?null:P}}]).default});
 </script>
-<script src="brand/loader.js?v=2"></script>
+<script src="brand/loader.js?v=3"></script>
 <script id="app-main">
   'use strict';
   const $ = id => document.getElementById(id);
-  const state = {stream: null, timer: null, busy: false, generation: 0, ready: false, detector: null, controller: null, pending: null, liff: false, liffId: '', lineRequired: [], lineLoading: null, customer: null, refusedIat: null, phoneOpen: false, tab: 'All', per: '5', slide: 0, slideTimer: null, loading: null, stopCup: null, request: null, requestTimer: null, shownCards: null};
+  const state = {view: 'home', stream: null, timer: null, busy: false, generation: 0, ready: false, detector: null, controller: null, pending: null, liff: false, liffId: '', lineRequired: [], lineLoading: null, customer: null, refusedIat: null, phoneOpen: false, tab: 'All', per: '5', slide: 0, slideTimer: null, loading: null, stopCup: null, request: null, requestTimer: null, shownCards: null};
   const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>';
   const loader = BeanLoader();
   const base = $('base'), work = $('work');
@@ -1358,6 +1408,7 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
   const dateFormat = new Intl.DateTimeFormat(CONFIG.locale, CONFIG.dateOptions);
   const shortDate = new Intl.DateTimeFormat(CONFIG.locale, {day: 'numeric', month: 'short', timeZone: CONFIG.dateOptions.timeZone});
   const numberFormat = new Intl.NumberFormat(CONFIG.locale);
+  const scanTime = new Intl.DateTimeFormat(CONFIG.locale, {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Bangkok'});
 
   function setStatus(key) { $('status').textContent = CONFIG.messages[key]; }
   function stopCamera() {
@@ -1390,6 +1441,7 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
     if (name !== 'camera') stopCamera();
     for (const id of ['home', 'bills', 'camera', 'result', 'error', 'request']) $(id).hidden = id !== name;
     document.body.dataset.screen = name;
+    $('lens').hidden = name !== 'camera';
     $('nav').hidden = name !== 'home' && name !== 'bills';
     if (name !== 'request') waitCup(false);
     document.querySelectorAll('[data-tab]').forEach(tab => {
@@ -1439,6 +1491,7 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
     setBusy(false);
     showIdentity();
     showScreen('home');
+    setView('home');
     renderTodo();
     renderPending();
     if (!state.ready) initialize();
@@ -1453,10 +1506,15 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
     $('howto').hidden = hidden;
     $('howto-on').hidden = !hidden;
     document.body.classList.toggle('howto-open', !hidden);
-    playHowto(!hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches);
+    playHowto(!hidden && state.view === 'home' && !still());
+    $('howto-chip').classList.toggle('on', hidden || state.view !== 'home');
   }
   function showSlide(index) {
-    const [number, title, note] = CONFIG.howto.slides[index];
+    const login = index === 1 && lineGate() && !state.lineLoading; // the scan button is not on the page yet
+    const [number, title, note] = login ? CONFIG.howtoLogin : CONFIG.howto.slides[index];
+    const go = document.querySelector('[data-slide="1"] .go');
+    go.textContent = login ? CONFIG.howtoLogin[3] : CONFIG.messages.start;
+    go.classList.toggle('line', login);
     state.slide = index;
     $('howto-number').textContent = number;
     $('howto-number').hidden = !number;
@@ -1470,6 +1528,232 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
     state.slideTimer = on ? setInterval(() => showSlide((state.slide + 1) % CONFIG.howto.slides.length), CONFIG.howto.slideMs) : null;
     $('howto').classList.toggle('playing', on);
     $('howto-play').setAttribute('aria-label', CONFIG.messages[on ? 'videoPause' : 'videoPlay']);
+  }
+  // ---- motion: drawn in the design file, one function per moment. Reduced motion: everything is simply there.
+  const NO_FACE = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" fill="#f2f1ee"/><circle cx="20" cy="16" r="7" fill="#54575a"/><path d="M6 40c1-10 7-14 14-14s13 4 14 14z" fill="#54575a"/></svg>');
+  // The first 3 beans stay on the menu buttons, the others fall through the screen.
+  const BEANS = [{x: 25, y: 58, turn: -14, fill: '#b5743f', rest: true}, {x: 70, y: -8, turn: 10, fill: '#a16237', rest: true}, {x: 92, y: -8, turn: -8, fill: '#c08850', rest: true},
+    {vx: -190, fill: '#8f5630'}, {vx: -120, fill: '#b5743f'}, {vx: -250, fill: '#a16237'}, {vx: -60, fill: '#c08850'}, {vx: -310, fill: '#b5743f'}, {vx: -20, fill: '#8f5630'}];
+  function still() { return matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  function halt(node) { node.getAnimations().forEach(animation => animation.cancel()); }
+  function play(node, frames, options) { return node && !still() ? node.animate(frames, {fill: 'backwards', ...options}) : null; }
+  function boing(node, {x = 0, y = 0, sx = 1, sy = 1, turn = 0, fade = false}, duration, delay = 0, swing = 15, calm = 5.5, fill = 'backwards') {
+    const n = 48, frames = [];
+    for (let i = 0; i <= n; i++) {
+      const t = i / n, k = i === n ? 0 : Math.exp(-calm * t) * Math.cos(swing * t);
+      frames.push({transform: `translate(${x * k}px,${y * k}px) rotate(${turn * k}deg) scale(${Math.max(0, 1 + (sx - 1) * k)},${Math.max(0, 1 + (sy - 1) * k)})`, ...(fade ? {opacity: Math.min(1, t * 9)} : {})});
+    }
+    return play(node, frames, {duration, delay, fill});
+  }
+  const slides = document.querySelector('.slides'), barLogo = document.querySelector('.top .logo');
+  function belowHowto() { return [...$('home-main').children].filter(node => node !== $('howto') && node.offsetHeight); }
+  function wayToChip() {
+    if (!slides.offsetWidth) return null;
+    halt(slides); halt($('howto-off'));
+    const a = slides.getBoundingClientRect(), b = $('howto-chip').getBoundingClientRect();
+    return {x: b.left + b.width / 2 - a.left - a.width / 2, y: b.top + b.height / 2 - a.top, h: slides.offsetHeight};
+  }
+  const shape = (x, y, sx, sy) => `translate(${x}px,${y}px) scale(${sx},${sy})`;
+  function foldHowto() { // the how-to is thrown up into its small button in the bar
+    const w = wayToChip(); if (!w) return;
+    play($('howto-off'), [{opacity: 1}, {opacity: 0}], {duration: 90, fill: 'both'});
+    play(slides, [
+      {offset: 0, transform: shape(0, 0, 1, 1), opacity: 1, easing: 'cubic-bezier(.2,.7,.3,1)'},
+      {offset: .36, transform: shape(0, 22, .93, 1.24), opacity: 1, easing: 'ease-in-out'},
+      {offset: .46, transform: shape(0, 26, .92, 1.27), opacity: 1, easing: 'cubic-bezier(.6,0,.9,.5)'},
+      {offset: .74, transform: shape(w.x * .45, w.y * .75, .34, .82), opacity: 1, easing: 'linear'},
+      {offset: .96, transform: shape(w.x, w.y - w.h * .07, .1, .14), opacity: 1},
+      {offset: 1, transform: shape(w.x, w.y - w.h * .05, .1, .1), opacity: 0}], {duration: 640, fill: 'both'});
+    boing($('howto-chip'), {y: 16, sx: .1, sy: .1, fade: true}, 900, 590, 19, 7);
+    boing(barLogo, {y: 5, sx: 1.05, sy: .7}, 700, 590, 17, 5, 'none');
+  }
+  function dropHowto() {
+    const w = wayToChip(); if (!w) return;
+    play(slides, [
+      {offset: 0, transform: shape(w.x, w.y - w.h * .05, .1, .1), easing: 'cubic-bezier(.5,0,.8,.5)'},
+      {offset: .34, transform: shape(w.x * .2, 6, .8, 1.16), easing: 'ease-out'},
+      {offset: .48, transform: shape(0, 0, 1.03, .9), easing: 'ease-in-out'},
+      {offset: .64, transform: shape(0, 0, .985, 1.07), easing: 'ease-in-out'},
+      {offset: .82, transform: shape(0, 0, 1.006, .975), easing: 'ease-in-out'},
+      {offset: 1, transform: shape(0, 0, 1, 1)}], {duration: 820});
+    play($('howto-off'), [{opacity: 0}, {opacity: 1}], {duration: 200, delay: 420});
+  }
+  function hideHowto() {
+    const signed = document.body.classList.contains('signed'), box = $('howto'), height = box.offsetHeight;
+    writeStore(CONFIG.howto.hiddenKey, localDay());
+    showHowto();
+    if (signed && !still()) {
+      box.hidden = false; box.classList.add('flying');
+      foldHowto();
+      belowHowto().forEach((node, i) => boing(node, {y: height}, 900, 260 + i * 50, 13, 9));
+      clearTimeout(state.flyTimer);
+      state.flyTimer = setTimeout(() => { box.classList.remove('flying'); showHowto(); }, 660);
+    }
+    $(signed ? 'howto-chip' : 'howto-on').focus({preventScroll: signed});
+  }
+  function openHowto() {
+    clearTimeout(state.flyTimer);
+    $('howto').classList.remove('flying');
+    writeStore(CONFIG.howto.hiddenKey, '');
+    showSlide(0);
+    if (state.view !== 'home') setView('home');
+    else { showHowto(); dropHowto(); belowHowto().forEach((node, i) => boing(node, {y: -$('howto').offsetHeight}, 850, i * 40, 12, 6)); }
+    scrollTo(0, 0);
+    $('howto-play').focus({preventScroll: true});
+  }
+  // home, mobile number and settings share the first screen
+  function setView(view, back) {
+    const from = state.view, main = $('home-main'), howtoShown = !$('howto').hidden;
+    if (from === view) return;
+    clearTimeout(state.leaveTimer);
+    main.classList.remove('leaving');
+    state.view = view;
+    if (view === 'phone') state.back = back;
+    $('phone-card').hidden = view !== 'phone';
+    $('settings').hidden = view !== 'settings';
+    main.hidden = view !== 'home';
+    showHowto();
+    if (view === 'home') {
+      if ($('home').hidden) return;
+      belowHowto().forEach((node, i) => { halt(node); boing(node, {y: 90, sx: .94, sy: .9, fade: true}, 850, 60 + i * 80, 13, 5.5); });
+      dropHowto();
+      $('home-title').focus({preventScroll: true});
+      return;
+    }
+    const card = $(view === 'phone' ? 'phone-card' : 'settings'), first = from === 'home', slow = first ? 290 : 0;
+    if (first && !still()) {
+      main.hidden = false; main.classList.add('leaving');
+      if (howtoShown) foldHowto();
+      belowHowto().forEach(node => play(node, [{transform: 'none', opacity: 1}, {transform: 'translateY(46px) scale(.94)', opacity: 0}], {duration: 170, easing: 'ease-in', fill: 'both'}));
+      state.leaveTimer = setTimeout(() => { main.hidden = true; main.classList.remove('leaving'); }, 660);
+    }
+    scrollTo(0, 0);
+    boing(card, {y: first ? 260 : 60, sx: .92, sy: .8, fade: true}, 950, slow, 14, 8);
+    if (view === 'phone') boing($('phone-field'), {y: 26, sx: .72, sy: .5}, 1000, slow + 170, 19, 5);
+    else boing($('face-big'), {sx: .3, sy: .3, turn: -30}, 1000, slow + 170, 17, 5);
+    $(view === 'phone' ? 'phone' : 'settings-title').focus({preventScroll: true});
+  }
+  function openSettings() {
+    closeMenu(true);
+    if ($('home').hidden) { reset(); }
+    setView('settings');
+  }
+  // ---- profile menu
+  function openMenu() {
+    if (state.busy || state.acting) return;
+    clearTimeout(state.menuTimer);
+    halt($('menu')); halt($('menu-dim'));
+    scrollTo(0, 0);
+    $('menu').hidden = $('menu-dim').hidden = false;
+    $('face').setAttribute('aria-expanded', 'true');
+    document.body.classList.add('menu-open');
+    document.querySelector('main').inert = $('nav').inert = true;
+    rainBeans();
+    $('menu-settings').focus({preventScroll: true});
+  }
+  function closeMenu(now = false) {
+    if ($('menu').hidden) return;
+    $('face').setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('menu-open');
+    document.querySelector('main').inert = $('nav').inert = false;
+    const end = () => { $('menu').hidden = $('menu-dim').hidden = true; };
+    clearTimeout(state.menuTimer);
+    if (now || still()) { end(); return; }
+    play($('menu-dim'), [{opacity: 1}, {opacity: 0}], {duration: 170, fill: 'both'});
+    play($('menu'), [{transform: 'none', opacity: 1}, {transform: 'translateY(60px) scale(.9)', opacity: 0}], {duration: 170, easing: 'ease-in', fill: 'both'});
+    state.menuTimer = setTimeout(end, 165);
+  }
+  function rainBeans() {
+    if (!$('menu-beans').children.length) $('menu-beans').innerHTML = BEANS.map(bean => `<svg viewBox="-12 -9 24 18" fill="none" style="left:${bean.rest ? bean.x - 12 : 0}px;top:${bean.rest ? bean.y - 9 : 0}px;opacity:${bean.rest ? 1 : 0};transform:rotate(${bean.turn ?? 0}deg)"><ellipse rx="10.5" ry="7.4" fill="${bean.fill}"/><path d="M-9.300 1.600C-4 -3.800 3.500 4.300 9.300 -1.600" stroke="#36200f" stroke-width="1.800" stroke-linecap="round"/></svg>`).join('');
+    if (still()) return;
+    boing($('face'), {sx: 1.3, sy: .76}, 600, 0, 17, 6);
+    play($('menu-dim'), [{opacity: 0}, {opacity: 1}], {duration: 200});
+    // Each button falls as a bean, hits, and opens into a button; the lower one lands first.
+    for (const [node, wide, high, delay] of [[$('menu-out'), 200, -118, 0], [$('menu-settings'), 152, -50, 130]]) {
+      const at = (y, turn, sx, sy) => `translateY(${y}px) rotate(${turn}deg) scale(${sx},${sy})`;
+      play(node, [
+        {offset: 0, transform: at(high, -70, .5, .38), easing: 'cubic-bezier(.45,0,.9,.55)'},
+        {offset: .34, transform: at(0, 0, .9, .74), easing: 'ease-out'},
+        {offset: .42, transform: at(4, 0, 1.16, .56), easing: 'ease-out'},
+        {offset: .62, transform: at(-16, 0, .96, 1.08), easing: 'ease-in'},
+        {offset: .8, transform: at(0, 0, 1.03, .93), easing: 'ease-in-out'},
+        {offset: 1, transform: at(0, 0, 1, 1)}], {duration: 720, delay});
+      const n = 40, grow = [];
+      for (let i = 0; i <= n; i++) { const t = i / n, k = i === n ? 0 : Math.exp(-5.5 * t) * Math.cos(13 * t); grow.push({width: `${wide - (wide - 56) * k}px`}); }
+      play(node, grow, {duration: 800, delay: delay + 300});
+      play(node.querySelector('span'), [{opacity: 0}, {opacity: 1}], {duration: 160, delay: delay + 360});
+      play(node.querySelector('.crease'), [{opacity: 1}, {opacity: 0}], {duration: 140, delay: delay + 300});
+    }
+    const from = {x: 176, y: -48};
+    [...$('menu-beans').children].forEach((node, i) => {
+      const bean = BEANS[i], frames = [], n = 40;
+      if (bean.rest) {
+        const dx = from.x - bean.x, dy = from.y - bean.y, hit = .55;
+        for (let j = 0; j <= n; j++) {
+          const t = j / n, y = t < hit ? dy * (1 - (t / hit) ** 2) : -Math.abs(Math.sin((t - hit) / (1 - hit) * Math.PI * 2)) * (t < hit + (1 - hit) / 2 ? 16 : 5);
+          frames.push({transform: `translate(${dx * (1 - t) ** 1.4}px,${y}px) rotate(${bean.turn + 420 * (1 - t) ** 1.5}deg)`, opacity: t < .03 ? 0 : 1});
+        }
+        play(node, frames, {duration: 820, delay: 420 + i * 90});
+      } else {
+        const long = .95;
+        for (let j = 0; j <= n; j++) {
+          const t = j / n * long;
+          frames.push({transform: `translate(${from.x + bean.vx * t}px,${from.y - 130 * t + 950 * t * t}px) rotate(${bean.vx * t * 2.4}deg)`, opacity: t / long > .8 ? Math.max(0, (1 - t / long) / .2) : 1});
+        }
+        play(node, frames, {duration: long * 1000, delay: (i - 3) * 65, fill: 'none'});
+      }
+    });
+  }
+  // ---- scan button to camera: the button becomes the cup, and its circle of beans opens onto the camera picture
+  function scanAct() {
+    const button = $('start').getBoundingClientRect(), W = document.documentElement.clientWidth, H = innerHeight;
+    if (still() || !button.width || button.bottom < 0 || button.top > H) return null;
+    const lens = $('lens'), sight = lens.firstElementChild, layer = (tag, name) => { const node = document.createElement(tag); node.className = 'act ' + name; node.setAttribute('aria-hidden', 'true'); return node; };
+    const dark = layer('div', 'dark'), cup = layer('div', 'cup-fly'), press = layer('div', 'press btn p'), skip = layer('button', 'skip');
+    press.innerHTML = $('start').innerHTML;
+    Object.assign(press.style, {inset: 'auto', left: button.left + 'px', top: button.top + 'px', width: button.width + 'px', height: button.height + 'px'});
+    skip.type = 'button'; skip.removeAttribute('aria-hidden'); skip.setAttribute('aria-label', CONFIG.messages.skipAct);
+    halt(lens);
+    lens.style.clipPath = 'circle(0px)';
+    lens.inert = false;
+    lens.hidden = $('camera').hidden = false;
+    document.body.classList.add('acting');
+    document.body.append(dark, cup, press, skip);
+    document.querySelector('.app').inert = true;
+    state.acting = true;
+    skip.focus({preventScroll: true});
+    return new Promise(resolve => {
+      const act = BeanLoader.scan(cup, {x: button.left + button.width / 2, y: button.top + button.height / 2, w: W, h: H,
+        frame(view) {
+          const wide = 2.4 * view.ring / (W - 48); // the picture always fills the circle, up to its real size
+          dark.style.opacity = view.dark;
+          lens.style.clipPath = `circle(${view.r.toFixed(1)}px at ${view.x.toFixed(1)}px ${view.y.toFixed(1)}px)`;
+          sight.style.transform = `translate(${(view.x - W / 2).toFixed(1)}px,${(view.y - H / 2).toFixed(1)}px) scale(${(wide / Math.pow(1 + Math.pow(wide, 8), .125)).toFixed(4)})`;
+          const t = view.now, push = t < .1 ? t / .1 : Math.exp(-7 * (t - .1)) * Math.cos(26 * (t - .1));
+          press.style.transform = `translateY(${(push * 5).toFixed(1)}px) scale(${(1 + .03 * push).toFixed(3)},${(1 - .16 * push).toFixed(3)})`;
+          press.style.opacity = Math.max(0, 1 - Math.max(0, t - .42) * 7);
+        },
+        done() {
+          [dark, cup, press, skip].forEach(node => node.remove());
+          lens.style.clipPath = sight.style.transform = '';
+          document.querySelector('.app').inert = false;
+          document.body.classList.remove('acting');
+          state.acting = false;
+          if (document.body.dataset.screen === 'home') showScreen('camera'); // another screen may have come up meanwhile
+          resolve();
+        }});
+      skip.addEventListener('click', act.skip);
+    });
+  }
+  function closeCamera() {
+    reset();
+    const lens = $('lens'), button = $('start').getBoundingClientRect();
+    if (still() || !button.width) return;
+    const at = `at ${button.left + button.width / 2}px ${button.top + button.height / 2}px`;
+    lens.hidden = $('camera').hidden = false;
+    lens.inert = true;
+    play(lens, [{clipPath: `circle(${Math.hypot(innerWidth, innerHeight)}px ${at})`}, {clipPath: `circle(0px ${at})`}], {duration: 420, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'both'})
+      .onfinish = event => { lens.hidden = $('camera').hidden = true; lens.inert = false; event.target.cancel(); boing($('start'), {sx: .9, sy: .8}, 700); };
   }
   // ---- bills scanned on this phone
   function billKey(bill) { return [bill.shop, bill.bill_no, bill.date].join('|'); }
@@ -1707,55 +1991,127 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
     const id = profile ? String(profile.sub) + profile.iat : '';
     if (state.customer?.id !== id) {
       state.customer = {id, phone: null};
-      state.phoneOpen = false;
       const mine = state.customer;
       if (profile) sendCustomer({}).then(body => { mine.phone = body.phone; }, () => { /* No answer: the number is not asked for. */ })
         .then(() => { if (state.customer === mine) showIdentity(); });
     }
-    const phone = state.customer.phone, known = profile && phone !== null;
-    const skipped = Number(readStore(CONFIG.line.phoneSkipKey, 0)) > Date.now();
-    const open = Boolean(known && (state.phoneOpen || !phone && !skipped));
-    $('account').hidden = !profile;
-    $('account-name').textContent = profile ? CONFIG.messages.accountName.replace('{name}', () => profile.name || '-') : '';
-    $('account-phone').textContent = !known ? '' : phone ? CONFIG.messages.accountPhone.replace('{phone}', phone) : CONFIG.messages.accountNoPhone;
-    $('phone-edit').hidden = !known || open;
-    $('phone-edit').textContent = CONFIG.messages[phone ? 'phoneEdit' : 'phoneAdd'];
-    $('phone-card').hidden = !open;
-    $('phone-note').textContent = CONFIG.messages[phone ? 'phoneRemoveNote' : 'phoneNote'];
-    $('phone-skip').textContent = CONFIG.messages[phone ? 'phoneCancel' : 'phoneSkip'];
+    const phone = state.customer.phone;
+    document.body.classList.toggle('signed', Boolean(profile));
+    if (!profile) { closeMenu(true); setView('home'); }
+    document.querySelectorAll('[data-name]').forEach(node => { node.textContent = profile ? CONFIG.messages.accountName.replace('{name}', () => profile.name || '-') : ''; });
+    if (profile) showFace(profile);
+    $('account').hidden = !profile || phone !== ''; // nothing to ask when a number is saved or the server did not answer
+    $('phone-row').hidden = !profile || phone === null;
+    $('phone-saved').textContent = phone || CONFIG.messages.phoneNone;
+    $('phone-remove').hidden = !phone;
+    $('phone').placeholder = phone || CONFIG.messages.phoneExample; // the server only ever sends the number masked
   }
+  // The customer's own picture stays on this phone. Admin keeps seeing the LINE picture.
+  function showFace(profile) {
+    const own = readStore(CONFIG.line.faceKey, null), mine = own && own.sub === profile.sub ? own.data : null;
+    let line = null;
+    try { if (new URL(profile.picture).protocol === CONFIG.line.pictureProtocol) line = profile.picture; } catch { /* No picture. */ }
+    document.querySelectorAll('[data-face]').forEach(node => {
+      const src = mine || line || NO_FACE;
+      if (node.dataset.src === src) return;
+      node.dataset.src = src;
+      node.referrerPolicy = 'no-referrer';
+      node.onerror = () => { node.onerror = null; node.src = NO_FACE; };
+      node.src = src;
+    });
+    $('face-line').hidden = !mine;
+  }
+  async function pickFace() {
+    const file = $('face-file').files[0], profile = linkedProfile();
+    $('face-file').value = '';
+    if (!file || !profile) return;
+    const url = URL.createObjectURL(file);
+    try {
+      const image = new Image(), size = CONFIG.line.faceSize, canvas = document.createElement('canvas');
+      image.src = url;
+      await image.decode();
+      const side = Math.min(image.naturalWidth, image.naturalHeight);
+      canvas.width = canvas.height = size;
+      canvas.getContext('2d').drawImage(image, (image.naturalWidth - side) / 2, (image.naturalHeight - side) / 2, side, side, 0, 0, size, size);
+      writeStore(CONFIG.line.faceKey, {sub: profile.sub, data: canvas.toDataURL('image/jpeg', CONFIG.line.faceQuality)});
+      showFace(profile);
+      boing($('face-big'), {sx: .5, sy: .5}, 900, 0, 17, 5);
+      say($('face-line').hidden ? 'faceFail' : 'faceSaved');
+    } catch { say('faceFail'); } finally { URL.revokeObjectURL(url); }
+  }
+  function lineFace() {
+    try { localStorage.removeItem(CONFIG.line.faceKey); } catch { /* Storage blocked: nothing was saved. */ }
+    showFace(linkedProfile() || {});
+    say('faceLineDone');
+    $('settings-title').focus({preventScroll: true});
+  }
+  function signOut() {
+    closeMenu(true);
+    try { liff.logout(); sessionStorage.removeItem(CONFIG.line.appTriedKey); } catch { /* Already out. */ }
+    showIdentity();
+    say('signedOut');
+    $('line-connect').focus({preventScroll: true});
+  }
+  function say(key) {
+    setStatus(key);
+    clearTimeout(state.sayTimer);
+    state.sayTimer = setTimeout(() => { if ($('status').textContent === CONFIG.messages[key]) setStatus('ready'); }, 2600);
+  }
+  // ---- mobile number
   function phoneError(key) {
     $('phone-error').textContent = key ? CONFIG.messages[key] : '';
     $('phone-error').hidden = !key;
     $('phone').setAttribute('aria-invalid', String(Boolean(key)));
   }
-  function closePhone() {
-    state.phoneOpen = false;
-    $('phone').value = '';
-    phoneError('');
-    showIdentity();
-    $('phone-edit').focus();
+  function phoneDigits() { return $('phone').value.replace(/\D/g, '').slice(0, CONFIG.line.phoneDigits); }
+  function phoneReady(digits) { return digits.length === CONFIG.line.phoneDigits && CONFIG.line.phonePrefix.test(digits); }
+  function typePhone() {
+    const input = $('phone'), digits = phoneDigits(), text = [digits.slice(0, 3), digits.slice(3, 6), digits.slice(6)].filter(Boolean).join('-');
+    const before = input.value.slice(0, input.selectionStart).replace(/\D/g, '').length;
+    if (input.value !== text) {
+      input.value = text;
+      let at = 0;
+      for (let left = Math.min(before, digits.length); left > 0; at++) if (text[at] !== '-') left--;
+      input.setSelectionRange(at, at);
+    }
+    phoneError(digits.length > 1 && !CONFIG.line.phonePrefix.test(digits) ? 'phoneWrong' : null);
+    const was = $('phone-save').hidden, ready = phoneReady(digits);
+    $('phone-save').hidden = !ready;
+    if (ready && was) boing($('phone-save'), {sx: 0, sy: 0, turn: -60}, 900, 0, 19, 5);
   }
+  function openPhone() {
+    if (state.customer?.phone == null) return;
+    $('phone').value = '';
+    typePhone();
+    setView('phone', state.view);
+  }
+  function closePhone() { setView(state.back || 'home'); }
   function phoneLogin() { // the form closes and the login button is back
     showIdentity();
     setStatus('phoneLogin');
     $('line-connect').focus();
   }
-  async function savePhone(event) {
+  function savePhone(event) {
     event.preventDefault();
-    const mine = state.customer, typed = $('phone').value.trim();
-    if (!typed && !mine.phone) { phoneError('phoneError'); $('phone').focus(); return; }
+    if (!phoneReady(phoneDigits())) { phoneError('phoneError'); $('phone').focus(); return; }
+    sendPhone(phoneDigits());
+  }
+  async function sendPhone(typed) {
+    const mine = state.customer, buttons = [$('phone-save'), $('phone-remove')];
     if (!lineActive()) { phoneLogin(); return; }
     phoneError('');
-    $('phone-save').disabled = true;
+    buttons.forEach(button => { button.disabled = true; });
     try {
       mine.phone = (await sendCustomer({phone: typed})).phone;
-      if (state.customer === mine) closePhone();
+      if (state.customer !== mine) return;
+      showIdentity();
+      if (state.view === 'phone') closePhone();
+      say(typed ? 'phoneSaved' : 'phoneRemoved');
     } catch (error) {
       if (error.status === 401) { state.refusedIat = liff.getDecodedIDToken()?.iat; phoneLogin(); return; }
       phoneError(error.status === 400 ? 'phoneError' : 'phoneFail');
       $('phone').focus();
-    } finally { $('phone-save').disabled = false; }
+    } finally { buttons.forEach(button => { button.disabled = false; }); }
   }
   async function startLine(remote) {
     if (!remote.line_login_enabled || !remote.line_liff_id) return;
@@ -1945,8 +2301,12 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
       saveRequest(body.request_token);
       saveRequestBill(body.request_token, {status: body.request_status, bill_no: parsed.bill_no, shop: parsed.shop, date: parsed.bill_date});
       setBusy(false);
+      if (body.request_known) { // scanned before: say so, and show its points if they are ready by now
+        state.known = body.request_token;
+        if (await checkRequest(body.request_token)) return;
+      }
       showRequest(body.request_token, {kind: body.reason, waiting_for: body.reason, new_items: body.new_items,
-                                       status: body.request_status}, 0);
+                                       status: body.request_status, requested_at: body.requested_at}, 0);
       return;
     }
     if (!result.ok || !body.ok) {
@@ -2104,6 +2464,8 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
     }));
     $('request-note').textContent = CONFIG.messages.reported;
     $('request-note').hidden = !reported;
+    $('request-known').hidden = state.known !== token || !info.requested_at;
+    if (info.requested_at) $('request-known').textContent = CONFIG.messages.requestKnown.replace('{when}', scanTime.format(new Date(info.requested_at * 1000)));
     $('request-count').textContent = '';
     $('request-report').textContent = CONFIG.messages[kind === 'not_found' ? 'reportProblem' : 'reportRequest'];
     $('request-check').textContent = CONFIG.messages[kind === 'not_found' && !reported ? 'checkNow' : 'checkAgain'];
@@ -2143,14 +2505,15 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
     try {
       const body = await fetchRequest(token);
       setBusy(false);
-      if (state.request && state.request.token !== token) return;
+      if (state.request && state.request.token !== token) return true;
       if (body.status === 'claimed' && body.claim) {
         stopRequest();
         if (body.claim.reward_received) forgetRequest(token);
         showClaim(body.claim);
-        return;
+        return true;
       }
       showRequest(token, body, checks);
+      return true;
     } catch {
       setBusy(false, 'checkError');
       if (auto && state.request?.token === token) countdown(token, CONFIG.cups.autoCheckSeconds[0], state.request.checks);
@@ -2226,11 +2589,12 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
       state.timer = setTimeout(() => scanLive(generation), CONFIG.liveIntervalMs);
     } catch (error) { if (generation === state.generation) showError(error.reason, error.details); }
   }
-  async function openCamera() {
-    if (state.busy || !state.ready) return;
+  async function openCamera(event) {
+    if (state.busy || !state.ready || state.acting) return;
     const generation = ++state.generation;
-    showScreen('camera');
-    setStatus('openingCamera');
+    const act = event ? scanAct() : null; // from the scan button: the cup plays while the camera starts
+    if (act) act.then(() => { if (generation === state.generation && !state.stream) setStatus('openingCamera'); });
+    else { showScreen('camera'); setStatus('openingCamera'); }
     try {
       const stream = await navigator.mediaDevices.getUserMedia(CONFIG.camera);
       if (generation !== state.generation) { stream.getTracks().forEach(track => track.stop()); return; }
@@ -2238,9 +2602,11 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
       $('video').srcObject = stream;
       await $('video').play();
       $('cam').classList.add('live');
+      await act;
+      if (generation !== state.generation) return;
       setStatus('ready');
       scanLive(generation);
-    } catch { if (generation === state.generation) { stopCamera(); setStatus('cameraFallback'); } }
+    } catch { await act; if (generation === state.generation) { stopCamera(); setStatus('cameraFallback'); } }
   }
   async function handlePhoto() {
     const file = $('file').files[0];
@@ -2257,6 +2623,9 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
     finally { $('file').value = ''; }
   }
   document.querySelectorAll('[data-copy]').forEach(element => { element.textContent = CONFIG.messages[element.dataset.copy]; });
+  document.querySelectorAll('[data-label]').forEach(element => { element.setAttribute('aria-label', CONFIG.messages[element.dataset.label]); });
+  $('account').setAttribute('aria-label', CONFIG.messages.phoneAdd);
+  $('face-file').setAttribute('aria-label', CONFIG.messages.faceChange);
   document.title = CONFIG.messages.title;
   $('video').setAttribute('aria-label', CONFIG.messages.cameraLabel);
   $('file').setAttribute('aria-label', CONFIG.messages.fileLabel);
@@ -2273,17 +2642,26 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
   $('bills-per').setAttribute('aria-label', CONFIG.messages.billsPer);
   $('bills-per').addEventListener('change', () => { state.per = $('bills-per').value; writeStore(CONFIG.bills.perKey, state.per); renderBills(); });
   $('howto-play').addEventListener('click', () => playHowto(!state.slideTimer));
-  $('howto-off').addEventListener('click', () => { writeStore(CONFIG.howto.hiddenKey, localDay()); showHowto(); $('howto-on').focus(); });
+  $('howto-off').addEventListener('click', hideHowto);
+  $('howto-chip').addEventListener('click', openHowto);
   $('howto-on').addEventListener('click', () => { writeStore(CONFIG.howto.hiddenKey, ''); showSlide(0); showHowto(); scrollTo(0, 0); $('howto-play').focus(); });
   $('line-connect').addEventListener('click', connectLine);
   addEventListener('visibilitychange', () => { if (!document.hidden && state.liff) showIdentity(); });
   $('error-line').addEventListener('click', connectLine);
   $('phone-card').addEventListener('submit', savePhone);
-  $('phone-edit').addEventListener('click', () => { state.phoneOpen = true; showIdentity(); $('phone').focus(); });
-  $('phone-skip').addEventListener('click', () => {
-    if (!state.customer.phone) writeStore(CONFIG.line.phoneSkipKey, Date.now() + CONFIG.line.phoneSkipDays * 864e5);
-    closePhone();
-  });
+  $('phone').addEventListener('input', typePhone);
+  $('phone-close').addEventListener('click', closePhone);
+  $('phone-remove').addEventListener('click', () => sendPhone(''));
+  $('account').addEventListener('click', openPhone);
+  $('phone-row').addEventListener('click', openPhone);
+  $('face').addEventListener('click', () => { if ($('menu').hidden) openMenu(); else closeMenu(); });
+  $('menu-dim').addEventListener('click', () => closeMenu());
+  $('menu-settings').addEventListener('click', openSettings);
+  $('menu-out').addEventListener('click', signOut);
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && !$('menu').hidden) { closeMenu(); $('face').focus(); } });
+  $('face-file').addEventListener('change', pickFace);
+  $('face-line').addEventListener('click', lineFace);
+  $('camera-back').addEventListener('click', closeCamera);
   $('photo').addEventListener('click', () => $('file').click());
   $('file').addEventListener('change', handlePhoto);
   $('retry').addEventListener('click', () => { if (state.ready) scanAgain(); else reset(); });
