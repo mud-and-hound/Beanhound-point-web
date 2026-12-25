@@ -301,7 +301,8 @@ select.white{padding:0 34px 0 14px;appearance:none;-webkit-appearance:none;backg
     line: {sdkUrl: 'https://static.line-scdn.net/liff/edge/2/sdk.js', sdkTimeoutMs: 15000,
            tokenField: 'line_id_token', unavailableField: 'line_unavailable', unavailableValue: '1', pictureProtocol: 'https:',
            // LINE ID tokens last one hour, but isLoggedIn() stays true after that.
-           appUrl: 'https://liff.line.me/', seenKey: 'beanhound.line.seen', phoneSkipKey: 'beanhound.phone.skip', phoneSkipDays: 30, renewBeforeMs: 5 * 60 * 1000},
+           appUrl: 'https://liff.line.me/', seenKey: 'beanhound.line.seen', phoneSkipKey: 'beanhound.phone.skip', phoneSkipDays: 30, renewBeforeMs: 5 * 60 * 1000,
+           phonePattern: /iPhone|iPad|iPod|Android/i, appTriedKey: 'beanhound.line.app', appBounceMs: 15000},
     messages: {
       title: 'รับแต้มจากใบเสร็จ | BEANHOUND',
       brand: 'Beanhound', byline: 'by Greyhound Café',
@@ -1766,6 +1767,7 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
     } catch { state.liff = false; }
     state.lineLoading = null;
     showIdentity();
+    continueWithoutApp();
   }
   function needsLine(shop) {
     return state.lineRequired.includes('*') || state.lineRequired.includes(shop);
@@ -1784,9 +1786,25 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
     try {
       if (liff.isLoggedIn()) liff.logout(); // Expired or refused token: login() alone keeps the old one.
       // Inside the LINE app login() is not available; opening the LIFF link again signs in by itself.
-      if (liff.isInClient()) location.href = CONFIG.line.appUrl + state.liffId;
-      else liff.login();
+      // On a phone login() hands over to the LINE app, which can return to another browser. That browser
+      // cannot finish the login and shows the button again, so the page is opened inside LINE instead.
+      if (liff.isInClient() || CONFIG.line.phonePattern.test(navigator.userAgent) && !appTried()) openInLine();
+      else { if (appTried()) sessionStorage.removeItem(CONFIG.line.appTriedKey); liff.login(); }
     } catch { setStatus(state.lineRequired.length ? 'lineLoginError' : 'lineConnectError'); }
+  }
+  function appTried() { // when this tab last opened the LINE app link, 0 if it has not
+    try { return Number(sessionStorage.getItem(CONFIG.line.appTriedKey)) || 0; } catch { return 0; }
+  }
+  function openInLine() {
+    try { sessionStorage.setItem(CONFIG.line.appTriedKey, String(Date.now())); } catch { /* Storage blocked: the link still opens. */ }
+    const token = new URL(location.href).searchParams.get(CONFIG.cups.param);
+    location.href = CONFIG.line.appUrl + state.liffId
+      + (token ? '?' + new URLSearchParams({[CONFIG.cups.param]: token}) : '');
+  }
+  function continueWithoutApp() {
+    // No LINE app on this phone: the link leads straight back here, so go on with the login in this browser.
+    if (state.liff && !liff.isInClient() && !lineActive() && appTried()
+        && Date.now() - appTried() < CONFIG.line.appBounceMs) connectLine();
   }
   function identityToken() {
     if (!lineActive()) return null;
