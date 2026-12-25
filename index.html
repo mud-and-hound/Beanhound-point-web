@@ -51,6 +51,8 @@ body:not(.howto-open) .only-howto,.howto-open .no-howto{display:none}
 .reward .cup{width:28px;animation:hop 2.6s ease-in-out infinite;transform-origin:50% 100%}.reward>span{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.4}
 .reward strong{font-size:17px;font-weight:600}.reward span span{font-size:14px;color:var(--pale)}.reward b{color:#f0b45a;font-weight:600;white-space:nowrap}
 @keyframes hop{0%,70%,100%{transform:none}76%{transform:scale(1.08,.9)}84%{transform:translateY(-7px) scale(.96,1.05)}92%{transform:scale(1.05,.94)}}
+.account{padding:8px 6px 8px 18px;display:flex;align-items:center;justify-content:space-between;gap:8px}.account>span{min-width:0;overflow-wrap:anywhere}.account span span{display:block;font-size:14px;color:var(--soft)}.account b{font-weight:600}.account .text{flex:none;margin:0}
+.phone-card{padding:20px 20px 10px;display:flex;flex-direction:column;gap:12px}.phone-card label{font-size:17px;font-weight:600}.phone-card input{padding:0 16px;font-size:18px}.phone-card .sub{text-align:left}#line-box .sub{padding-bottom:0}
 .ph{margin-top:4px;font-size:15px;font-weight:600}.pw{font-size:14px;color:var(--soft);text-align:center}
 /* how-to slides */
 .howto{margin-bottom:-14px}.slides{position:relative;height:202px;overflow:hidden;border-radius:24px;background:linear-gradient(90deg,rgba(14,14,15,.82),rgba(14,14,15,.62)),url(brand/hero.jpg) 30% 58%/1100px auto,var(--black);color:#fff;font-size:14px;line-height:1.4}
@@ -143,16 +145,29 @@ select.white{padding:0 34px 0 14px;appearance:none;-webkit-appearance:none;backg
       <div class="paper scan">
         <h1 id="home-title" tabindex="-1" data-copy="homeTitle"></h1>
         <button id="start" class="btn p" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h4v4h-7z"/></svg><span data-copy="start"></span></button>
-        <p class="sub only-howto" data-copy="homeNote"></p>
+        <p id="home-note" class="sub only-howto" data-copy="homeNote"></p>
+        <div id="line-box" class="stack" hidden>
+          <button id="line-connect" class="btn s line-dot" type="button" data-copy="lineConnect" hidden></button>
+          <p id="line-connect-note" class="sub" data-copy="lineConnectNote" hidden></p>
+          <p id="line-privacy" class="sub" data-copy="linePrivacy" hidden></p>
+          <a class="text" href="privacy/" data-copy="privacyLink"></a>
+        </div>
         <ol class="track no-howto"><li><i>1</i>สแกน</li><li><i>2</i>ตรวจ</li><li><i>3</i>รับแต้ม</li></ol>
         <button id="howto-on" class="text" type="button" data-copy="videoOn" hidden></button>
       </div>
+      <div id="account" class="paper account" hidden><span><b id="account-name"></b><span id="account-phone"></span></span><button id="phone-edit" class="text" type="button" data-copy="phoneEdit"></button></div>
+      <form id="phone-card" class="paper phone-card" novalidate hidden>
+        <label for="phone" data-copy="phoneLabel"></label>
+        <input id="phone" class="white" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" aria-describedby="phone-note phone-error">
+        <p id="phone-error" class="hint" role="alert" hidden></p>
+        <button id="phone-save" class="btn p" type="submit" data-copy="phoneSave"></button>
+        <p id="phone-note" class="sub" data-copy="phoneNote"></p>
+        <button id="phone-skip" class="text" type="button"></button>
+        <a class="text" href="privacy/" data-copy="privacyLink"></a>
+      </form>
       <div id="rewards" class="stack"></div>
       <div id="pending" class="stack" aria-live="polite"></div>
       <div id="todo" class="paper list" hidden><h2 id="todo-title"></h2><div id="todo-rows"></div></div>
-      <button id="line-connect" class="btn s line-dot" type="button" data-copy="lineConnect" hidden></button>
-      <p id="line-connect-note" class="sub" data-copy="lineConnectNote" hidden></p>
-      <p id="line-privacy" class="sub" data-copy="linePrivacy" hidden></p>
     </section>
     <section id="bills" hidden aria-labelledby="bills-title">
       <div class="head"><h1 id="bills-title" tabindex="-1" data-copy="billsTitle"></h1><div><p data-copy="billsNote"></p><span id="bills-count" role="status"></span></div></div>
@@ -228,7 +243,7 @@ select.white{padding:0 34px 0 14px;appearance:none;-webkit-appearance:none;backg
 <script id="app-config">
   const CONFIG = {
     API_URL: 'https://beanhoundscan.mobile1234.site',
-    endpoints: {config: '/api/config', claim: '/api/claim', receive: '/api/claim/{id}/receive',
+    endpoints: {config: '/api/config', claim: '/api/claim', receive: '/api/claim/{id}/receive', customer: '/api/customer',
                 request: '/api/cups/request/{token}', report: '/api/cups/request/{token}/report'},
     // Cup points: a bill not yet in the POS Journal is checked again automatically at these
     // seconds after the scan, then the customer chooses to wait or report. Request links are
@@ -284,7 +299,9 @@ select.white{padding:0 34px 0 14px;appearance:none;-webkit-appearance:none;backg
     // LINE Login runs through LIFF, so the SDK is a declared, server-gated dependency.
     // Nothing is fetched while the API reports line_login_enabled=false.
     line: {sdkUrl: 'https://static.line-scdn.net/liff/edge/2/sdk.js', sdkTimeoutMs: 15000,
-           tokenField: 'line_id_token', unavailableField: 'line_unavailable', unavailableValue: '1', pictureProtocol: 'https:'},
+           tokenField: 'line_id_token', unavailableField: 'line_unavailable', unavailableValue: '1', pictureProtocol: 'https:',
+           // LINE ID tokens last one hour, but isLoggedIn() stays true after that.
+           appUrl: 'https://liff.line.me/', seenKey: 'beanhound.line.seen', phoneSkipKey: 'beanhound.phone.skip', phoneSkipDays: 30, renewBeforeMs: 5 * 60 * 1000},
     messages: {
       title: 'รับแต้มจากใบเสร็จ | BEANHOUND',
       brand: 'Beanhound', byline: 'by Greyhound Café',
@@ -325,10 +342,20 @@ select.white{padding:0 34px 0 14px;appearance:none;-webkit-appearance:none;backg
       lineConnecting: 'กำลังเชื่อมบัญชี LINE…',
       lineConnectError: 'เชื่อมบัญชี LINE ไม่สำเร็จ สแกนรับแต้มต่อได้ตามปกติ',
       lineLogin: 'เข้าสู่ระบบด้วย LINE',
+      lineSomeRequiredNote: 'บางสาขาต้องเข้าสู่ระบบ LINE ก่อนรับแต้ม เข้าไว้ก่อนจะได้ไม่ต้องสแกนซ้ำ',
+      lineLoginError: 'เข้าสู่ระบบ LINE ไม่สำเร็จ ลองอีกครั้ง',
       lineRequiredNote: 'เข้าสู่ระบบ LINE ก่อนสแกนรับแต้ม เพื่อให้แต้มผูกกับ LINE ของคุณ',
       lineRequiredTitle: 'เข้าสู่ระบบ LINE ก่อนรับแต้ม',
       lineRequiredBody: 'สาขานี้รับแต้มผ่าน LINE กดปุ่มเข้าสู่ระบบด้วย LINE แล้วสแกนใบเสร็จอีกครั้ง',
-      linePrivacy: 'เราเก็บรหัสผู้ใช้ LINE และชื่อที่แสดง เพื่อใช้ตรวจสอบการรับแต้มเท่านั้น',
+      linePrivacy: 'เราเก็บรหัสผู้ใช้ ชื่อ และรูปโปรไฟล์ LINE เพื่อแสดงบัญชีของคุณ ให้แต้ม และตรวจสอบการรับแต้ม',
+      privacyLink: 'นโยบายความเป็นส่วนตัว',
+      accountName: 'LINE: {name}', accountPhone: 'เบอร์ {phone}', accountNoPhone: 'ยังไม่ได้ใส่เบอร์มือถือ',
+      phoneLabel: 'เบอร์มือถือ (ไม่บังคับ)', phoneSave: 'บันทึกเบอร์', phoneEdit: 'แก้เบอร์', phoneAdd: 'ใส่เบอร์',
+      phoneSkip: 'ข้ามไปก่อน', phoneCancel: 'ยกเลิก',
+      phoneNote: 'ใช้ติดต่อเรื่องแต้มและตรวจสอบการรับแต้มเท่านั้น แก้หรือลบได้ทุกเมื่อ',
+      phoneRemoveNote: 'ใส่เบอร์ใหม่ หรือเว้นว่างแล้วกดบันทึกเพื่อลบเบอร์เดิม',
+      phoneError: 'ใส่เบอร์มือถือ 10 หลัก ขึ้นต้นด้วย 06, 08 หรือ 09',
+      phoneFail: 'ยังบันทึกไม่ได้ กดบันทึกอีกครั้ง', phoneLogin: 'การเข้าสู่ระบบ LINE หมดอายุ เข้าสู่ระบบใหม่แล้วใส่เบอร์อีกครั้ง',
       linkedAs: 'เชื่อมกับบัญชี {name} แล้ว',
       linkedUnnamed: 'เชื่อมบัญชี LINE แล้ว',
       trialNote: 'ระยะทดลองระบบ: 1 แก้ว = 1 แต้ม',
@@ -1320,7 +1347,7 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
 <script id="app-main">
   'use strict';
   const $ = id => document.getElementById(id);
-  const state = {stream: null, timer: null, busy: false, generation: 0, ready: false, detector: null, controller: null, pending: null, liff: false, lineRequired: [], lineLoading: null, tab: 'All', per: '5', slide: 0, slideTimer: null, loading: null, stopCup: null, request: null, requestTimer: null, shownCards: null};
+  const state = {stream: null, timer: null, busy: false, generation: 0, ready: false, detector: null, controller: null, pending: null, liff: false, liffId: '', lineRequired: [], lineLoading: null, customer: null, refusedIat: null, phoneOpen: false, tab: 'All', per: '5', slide: 0, slideTimer: null, loading: null, stopCup: null, request: null, requestTimer: null, shownCards: null};
   const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>';
   const loader = BeanLoader();
   const base = $('base'), work = $('work');
@@ -1613,17 +1640,41 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
   }
   function linkedProfile() {
     // Only what LIFF already decoded for display; the server re-verifies the token.
-    if (!state.liff || !liff.isLoggedIn()) return null;
+    if (!lineActive()) return null;
     try { return liff.getDecodedIDToken(); } catch { return null; }
+  }
+  function lineActive() {
+    // Logged in with an ID token the server will still accept. The age is counted from when this
+    // device first saw the token, so a phone with a wrong clock is not locked out.
+    if (!state.liff || !liff.isLoggedIn()) return false;
+    try {
+      const {iat, exp} = liff.getDecodedIDToken() || {};
+      if (iat && iat === state.refusedIat) return false; // the server has just refused this login
+      if (!iat || !exp) return true;
+      let seen = JSON.parse(localStorage.getItem(CONFIG.line.seenKey) || 'null');
+      if (seen?.iat !== iat) {
+        seen = {iat, at: Date.now()};
+        localStorage.setItem(CONFIG.line.seenKey, JSON.stringify(seen));
+      }
+      return Date.now() - seen.at < (exp - iat) * 1000 - CONFIG.line.renewBeforeMs;
+    } catch { return true; } // Storage blocked: the server still checks the token.
   }
   function showIdentity() {
     const profile = linkedProfile();
     $('line-connect').hidden = Boolean(profile) || !state.liff;
     $('line-connect-note').hidden = Boolean(profile) || !state.liff;
-    $('line-connect-note').textContent = CONFIG.messages[state.lineRequired.includes('*') ? 'lineRequiredNote' : 'lineConnectNote'];
-    $('line-privacy').hidden = !state.liff;
+    $('line-connect-note').textContent = CONFIG.messages[state.lineRequired.includes('*') ? 'lineRequiredNote'
+      : state.lineRequired.length ? 'lineSomeRequiredNote' : 'lineConnectNote'];
+    $('line-connect').textContent = CONFIG.messages[state.lineRequired.length ? 'lineLogin' : 'lineConnect'];
+    $('line-privacy').hidden = Boolean(profile) || !state.liff;
+    $('line-box').hidden = Boolean(profile) || !state.liff;
+    // LINE first: while a login is needed the login button takes the place of the scan button.
+    const loginFirst = lineGate() && !state.lineLoading;
+    $('start').hidden = $('home-note').hidden = loginFirst;
     $('start').disabled = state.busy || !state.ready || lineGate();
+    $('line-connect').className = lineGate() ? 'btn g' : 'btn s line-dot'; // the one thing to press while Start is locked
     $('linked').hidden = !profile;
+    showCustomer(profile);
     if (!profile) return;
     $('linked-name').textContent = profile.name
       ? CONFIG.messages.linkedAs.replace('{name}', profile.name) : CONFIG.messages.linkedUnnamed;
@@ -1640,11 +1691,77 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
       } catch { /* A malformed portrait never blocks the linked-account notice. */ }
     }
   }
+  // Tells the server who signed in and asks for a mobile number, which is optional. Scanning never waits for this.
+  async function sendCustomer(body) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), CONFIG.configTimeoutMs);
+    try {
+      const result = await fetch(CONFIG.API_URL + CONFIG.endpoints.customer, {method: 'POST', cache: 'no-store', signal: controller.signal,
+        headers: {'Content-Type': 'application/json', Authorization: 'Bearer ' + identityToken()}, body: JSON.stringify(body)});
+      if (!result.ok) throw Object.assign(new Error('customer'), {status: result.status});
+      return await result.json();
+    } finally { clearTimeout(timer); }
+  }
+  function showCustomer(profile) {
+    const id = profile ? String(profile.sub) + profile.iat : '';
+    if (state.customer?.id !== id) {
+      state.customer = {id, phone: null};
+      state.phoneOpen = false;
+      const mine = state.customer;
+      if (profile) sendCustomer({}).then(body => { mine.phone = body.phone; }, () => { /* No answer: the number is not asked for. */ })
+        .then(() => { if (state.customer === mine) showIdentity(); });
+    }
+    const phone = state.customer.phone, known = profile && phone !== null;
+    const skipped = Number(readStore(CONFIG.line.phoneSkipKey, 0)) > Date.now();
+    const open = Boolean(known && (state.phoneOpen || !phone && !skipped));
+    $('account').hidden = !profile;
+    $('account-name').textContent = profile ? CONFIG.messages.accountName.replace('{name}', () => profile.name || '-') : '';
+    $('account-phone').textContent = !known ? '' : phone ? CONFIG.messages.accountPhone.replace('{phone}', phone) : CONFIG.messages.accountNoPhone;
+    $('phone-edit').hidden = !known || open;
+    $('phone-edit').textContent = CONFIG.messages[phone ? 'phoneEdit' : 'phoneAdd'];
+    $('phone-card').hidden = !open;
+    $('phone-note').textContent = CONFIG.messages[phone ? 'phoneRemoveNote' : 'phoneNote'];
+    $('phone-skip').textContent = CONFIG.messages[phone ? 'phoneCancel' : 'phoneSkip'];
+  }
+  function phoneError(key) {
+    $('phone-error').textContent = key ? CONFIG.messages[key] : '';
+    $('phone-error').hidden = !key;
+    $('phone').setAttribute('aria-invalid', String(Boolean(key)));
+  }
+  function closePhone() {
+    state.phoneOpen = false;
+    $('phone').value = '';
+    phoneError('');
+    showIdentity();
+    $('phone-edit').focus();
+  }
+  function phoneLogin() { // the form closes and the login button is back
+    showIdentity();
+    setStatus('phoneLogin');
+    $('line-connect').focus();
+  }
+  async function savePhone(event) {
+    event.preventDefault();
+    const mine = state.customer, typed = $('phone').value.trim();
+    if (!typed && !mine.phone) { phoneError('phoneError'); $('phone').focus(); return; }
+    if (!lineActive()) { phoneLogin(); return; }
+    phoneError('');
+    $('phone-save').disabled = true;
+    try {
+      mine.phone = (await sendCustomer({phone: typed})).phone;
+      if (state.customer === mine) closePhone();
+    } catch (error) {
+      if (error.status === 401) { state.refusedIat = liff.getDecodedIDToken()?.iat; phoneLogin(); return; }
+      phoneError(error.status === 400 ? 'phoneError' : 'phoneFail');
+      $('phone').focus();
+    } finally { $('phone-save').disabled = false; }
+  }
   async function startLine(remote) {
     if (!remote.line_login_enabled || !remote.line_liff_id) return;
     try {
       await loadScript(CONFIG.line.sdkUrl);
       await liff.init({liffId: remote.line_liff_id});
+      state.liffId = remote.line_liff_id;
       state.liff = true;
     } catch { state.liff = false; }
     state.lineLoading = null;
@@ -1658,16 +1775,21 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
     // scanning stays open and the claim is sent as 'LINE unavailable' (owner decision 22 Dec 2026).
     if (!state.lineRequired.includes('*')) return false;
     if (state.lineLoading) return true;
-    return state.liff && !liff.isLoggedIn();
+    return state.liff && !lineActive();
   }
   function connectLine() {
     if (state.busy) return;
     if (!state.liff) { setStatus('lineConnectError'); return; }
     setStatus('lineConnecting');
-    try { liff.login(); } catch { setStatus('lineConnectError'); }
+    try {
+      if (liff.isLoggedIn()) liff.logout(); // Expired or refused token: login() alone keeps the old one.
+      // Inside the LINE app login() is not available; opening the LIFF link again signs in by itself.
+      if (liff.isInClient()) location.href = CONFIG.line.appUrl + state.liffId;
+      else liff.login();
+    } catch { setStatus(state.lineRequired.length ? 'lineLoginError' : 'lineConnectError'); }
   }
   function identityToken() {
-    if (!state.liff || !liff.isLoggedIn()) return null;
+    if (!lineActive()) return null;
     try { return liff.getIDToken(); } catch { return null; }
   }
   function parseQR(text) {
@@ -2136,7 +2258,14 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
   $('howto-off').addEventListener('click', () => { writeStore(CONFIG.howto.hiddenKey, localDay()); showHowto(); $('howto-on').focus(); });
   $('howto-on').addEventListener('click', () => { writeStore(CONFIG.howto.hiddenKey, ''); showSlide(0); showHowto(); scrollTo(0, 0); $('howto-play').focus(); });
   $('line-connect').addEventListener('click', connectLine);
+  addEventListener('visibilitychange', () => { if (!document.hidden && state.liff) showIdentity(); });
   $('error-line').addEventListener('click', connectLine);
+  $('phone-card').addEventListener('submit', savePhone);
+  $('phone-edit').addEventListener('click', () => { state.phoneOpen = true; showIdentity(); $('phone').focus(); });
+  $('phone-skip').addEventListener('click', () => {
+    if (!state.customer.phone) writeStore(CONFIG.line.phoneSkipKey, Date.now() + CONFIG.line.phoneSkipDays * 864e5);
+    closePhone();
+  });
   $('photo').addEventListener('click', () => $('file').click());
   $('file').addEventListener('change', handlePhoto);
   $('retry').addEventListener('click', () => { if (state.ready) scanAgain(); else reset(); });

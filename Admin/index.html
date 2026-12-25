@@ -187,6 +187,14 @@ fieldset{min-width:0;margin:0;padding:0;border:0}legend{padding:0;margin-bottom:
 .drawer>.row{position:sticky;top:0;z-index:3;margin:0 -24px 16px;padding:calc(18px + var(--t)) 24px 14px;flex-wrap:nowrap;background:#fff}.drawer h2{font-size:20px}.drawer .table-scroll{max-height:none}@media(min-width:701px){.drawer :is(th,td){padding-inline:8px}.drawer .row-index,.drawer th:first-child:not(.pick-all){display:none}.drawer .cups-why{min-width:90px}.drawer #cups-req-body th:first-child{display:table-cell}}#crm-match .flags{min-width:150px}#crm-match td .chip{white-space:normal}body:has(.drawer:not([hidden])){overflow:hidden}
 .cups-req-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px}#cups-req-photo img{max-width:100%;border-radius:18px}#cups-req-body{display:flex;flex-direction:column;gap:12px}
 #cups{position:relative}.cups-block{position:absolute;inset:0;z-index:8;padding:24px}.cups-block>.panel{position:sticky;top:24px;max-width:760px;margin:0 auto;box-shadow:0 0 0 100vmax rgba(14,14,15,.72)}.cups-block-row{padding:12px 0;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;border-top:1px solid var(--line)}
+/* ---------- customers and what they did ---------- */
+.face{flex:none;width:52px;height:52px;border-radius:50%;object-fit:cover;background:var(--card)}.face.big{width:84px;height:84px}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:12px}
+.people button,.people button:hover:not(:disabled){width:100%;height:auto;padding:16px 18px;justify-content:flex-start;gap:14px;border:0;border-radius:20px;background:#fff;color:var(--ink);font-weight:400;text-align:left;white-space:normal}.people button:hover:not(:disabled){box-shadow:0 8px 20px rgba(30,24,16,.12)}
+.people .who{min-width:0;flex:1;display:flex;flex-direction:column;overflow-wrap:anywhere}.people strong{font-size:16px;font-weight:600}.people small{font-size:13px;color:var(--soft)}
+.person-top{display:flex;align-items:center;gap:18px}.person-top .facts{flex:1;min-width:0;margin:0}.person-top .facts div{padding:4px 0}.person-top dd{margin:0;overflow-wrap:anywhere}
+.timeline h3{margin:24px 0 8px;font-size:15px}.timeline li{padding:12px 0;display:flex;align-items:flex-start;gap:14px;border-top:1px solid var(--line)}.timeline time{flex:none;width:52px;color:var(--soft);font-variant-numeric:tabular-nums}.timeline div{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}.timeline strong{font-weight:600}.timeline small{font-size:13px;color:var(--soft)}
+.table-scroll .profile-open,.table-scroll .profile-open:hover:not(:disabled){max-width:100%;padding:0;justify-content:flex-start;border:0;background:none;color:var(--ink);font-weight:400;text-align:left;white-space:normal}@media(min-width:701px){.table-scroll .profile-open{height:28px}}.profile-open .profile-name{text-decoration:underline;text-underline-offset:3px}#person{gap:0}.timeline .chip:not(.warning){background:var(--card)}
 /* ---------- feedback ---------- */
 .kind-buttons{width:100%;max-width:840px;margin-top:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:16px}.kind-buttons button{height:auto;padding:18px 20px;flex-direction:column;align-items:flex-start;gap:4px;border-color:var(--field);border-radius:16px;background:var(--card);color:var(--ink);font-weight:400;white-space:normal;text-align:left}.kind-buttons button:hover:not(:disabled){background:#fff}.kind-buttons strong{font-size:16px;font-weight:600}
 .inbox-list{display:grid;gap:12px}.fb-card{padding:20px 24px;display:grid;gap:10px;border-radius:24px;background:#fff}.fb-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.fb-head h2{flex:1 1 200px}.fb-status{margin:0;display:flex;align-items:center;gap:8px}.fb-detail{white-space:pre-wrap;overflow-wrap:anywhere}.fb-meta{font-size:13px;color:var(--soft)}
@@ -368,6 +376,17 @@ calendar-month::part(button){height:44px;block-size:44px}#date-calendar::part(bu
   </div>
  </div>
 </section>
+<section id="people" data-view hidden aria-labelledby="people-title">
+ <h1 tabindex="-1" id="people-title" data-copy="peopleTitle"></h1>
+ <form id="people-search" class="row apart" role="search" novalidate>
+  <div class="search"><button type="submit" aria-label="ค้นหา"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></svg></button><input id="people-q" type="search" autocomplete="off" enterkeyhint="search" data-copy-placeholder="peopleSearch" aria-label="ค้นหาลูกค้า"></div>
+  <div class="per"><span id="people-count" role="status"></span><select id="people-per" data-per aria-label="จำนวนรายการที่แสดง"></select></div>
+ </form>
+ <div id="people-error" class="paper problem" hidden><p id="people-error-text" role="status"></p><button id="people-retry" type="button" data-copy="retry"></button></div>
+ <ul class="people" id="people-list"></ul>
+ <section class="paper blank" id="people-empty" hidden><h2 id="people-empty-title"></h2><p id="people-empty-note"></p></section>
+</section>
+<section class="drawer" id="person" hidden role="dialog" aria-labelledby="person-title"><div class="row apart"><h2 id="person-title" tabindex="-1"></h2><button type="button" class="secondary" id="person-close" data-copy="close"></button></div><div id="person-body"></div></section>
 <section id="inbox" data-view hidden aria-labelledby="inbox-title">
  <div class="row apart"><h1 tabindex="-1" id="inbox-title" data-copy="inboxTitle"></h1><button type="button" id="inbox-new" aria-haspopup="dialog" aria-controls="feedback-dialog" hidden>เขียนข้อเสนอแนะ</button></div>
  <div class="row apart"><div class="filter-chips" id="inbox-filter" role="group" aria-label="กรองตามสถานะ"></div><div class="per"><span id="inbox-count" role="status"></span><select id="inbox-per" data-per aria-label="จำนวนรายการที่แสดง"></select></div></div>
@@ -461,7 +480,7 @@ const CONFIG = {
  numeric:['row_number','id','tier_amount','points','amount','amount_net','amount_gross','amount_used','duplicate_scan_count','min_amount','reward_max','max_points_per_bill','claim_window_min'],
  timestamps:['reward_clicked_at','created_at','updated_at','first_duplicate_at','last_duplicate_at','effective_from','effective_to'],
  statuses:{ok:'สแกนผ่าน / กลับมารับแต้ม',duplicate:'ใบเสร็จซ้ำ',bill_mismatch:'เลขบิลไม่ตรง',reprint:'ใบพิมพ์ซ้ำ',expired:'เกินเวลา',shop_closed:'สาขาปิดใช้งาน',unreadable:'อ่านไม่ได้',below_min:'ยอดไม่ถึง',no_link:'ไม่มีลิงก์รับแต้ม',rate_limited:'เกินจำนวนครั้ง',error:'ข้อผิดพลาด'},
- messages:{exportOpen:'Export',exportTitle:'ดาวน์โหลดรายงาน',exportHelp:'เลือกข้อมูลที่ต้องการในไฟล์ Excel โดยใช้ตัวกรองที่แสดงรายงานแล้ว',exportChoose:'รูปแบบข้อมูล',exportSummary:'สรุป · ตามหน้าเว็บ',exportDetail:'Detail · รายละเอียดทั้งหมด',exportSummaryHint:'{columns} คอลัมน์ตามตารางนี้ · ครบทุกรายการที่ตรงตัวกรอง',exportDetailHint:'{reports} รายงาน · ทุกคอลัมน์ แยกเป็นชีตในไฟล์เดียว',exportCancel:'ยกเลิก',dateHelp:'เลือกวันและเวลา (เวลาไทย) แล้วกดตกลงเพื่ออัปเดตรายงาน',datePending:'ยังไม่ได้ใช้วันเวลาที่เลือก กดตกลงเพื่อแสดงรายงาน หรือยกเลิกเพื่อใช้ค่าเดิม',dateConfirm:'ตกลงและแสดงรายงาน',dateCancel:'ยกเลิก',dateHour:'ชั่วโมง',dateMinute:'นาที',dateSecond:'วินาที',datePrevious:'เดือนก่อน',dateNext:'เดือนถัดไป',dateInvalidTime:'ระบุเวลาให้ครบ ชั่วโมง 0–23 และนาที/วินาที 0–59',dateUnavailable:'เปิดปฏิทินไม่ได้ กรุณารีเฟรชหน้าเว็บแล้วลองใหม่',reportReady:'อัปเดตรายงานแล้ว',reportUpdated:'อัปเดตรายงานตามช่วงเวลาที่เลือกแล้ว',close:'ปิด',retry:'ลองโหลดอีกครั้ง',reportRequired:'โหลดรายงานให้สำเร็จก่อนดาวน์โหลดข้อมูล',appliedRange:'ข้อมูลที่แสดง: {start} ถึง {end}',currentConfig:'ข้อมูลตั้งค่าปัจจุบัน',unknownColumn:'ข้อมูลเพิ่มเติม',lineMissing:'ยังไม่มีข้อมูล LINE',lineProfileMissing:'ยังไม่มีชื่อโปรไฟล์',lineId:'เลขไอดี LINE',lineDetail:'ดูรายละเอียด LINE',deviceDetail:'ดูรายละเอียดอุปกรณ์ที่สแกน',deviceUnknown:'ไม่สามารถระบุอุปกรณ์ได้',deviceMissing:'ไม่มีข้อมูลอุปกรณ์',deviceSource:'ข้อมูลที่เบราว์เซอร์ส่งมา',sortHint:'กดเพื่อเรียง {column} {direction}',asc:'จากน้อยไปมาก',desc:'จากมากไปน้อย',brand:'BEANHOUND',byline:'by Greyhound Café · REPORTS',workspace:'BEANHOUND / REPORTS',loginTitle:'เข้าสู่ระบบแอดมิน',loginHint:'ดูรายงานการรับแต้มและประวัติการสแกน',username:'ชื่อบัญชี',password:'รหัสผ่าน',showPassword:'แสดง',hidePassword:'ซ่อน',login:'เข้าสู่ระบบ',logout:'ออกจากระบบ',reportTitle:'รายงานการรับแต้ม',intro:'ตรวจสอบใบเสร็จ การสแกน และแต้มในที่เดียว',dataset:'รายงาน',start:'ตั้งแต่ (เวลาไทย)',end:'ถึง (เวลาไทย)',shop:'สาขา',bill:'ค้นหาเลขใบเสร็จ',clear:'ล้าง',result:'สถานะ',search:'ค้นหา',clearFilters:'ล้างตัวกรอง',clearFiltersHint:'กลับเป็นวันนี้ และล้างสาขา เลขใบเสร็จ สถานะ และการเรียง',filtersReset:'ล้างตัวกรองแล้ว แสดงข้อมูลของวันนี้',claims:'ใบเสร็จผ่านการตรวจ',points:'แต้มที่คำนวณได้',scans:'จำนวนสแกน',duplicates:'สแกนซ้ำ',exportExcel:'ดาวน์โหลด Excel',empty:'ไม่พบข้อมูลตามตัวกรอง ลองเลือกช่วงเวลาอื่น',prev:'ก่อนหน้า',next:'ถัดไป',footer:'สถานะกดรับบันทึกการเปิด LINE ไม่ยืนยันว่าแต้มเข้าแล้ว • รายการเดิมที่ไม่มีเวลากดรับจะแสดงว่าไม่ทราบการกดรับ • Export เลือกแบบสรุปหรือ Detail ได้',all:'ทั้งหมด',detail:'ดูรายละเอียด',collapse:'ย่อรายละเอียด',loading:'กำลังโหลดข้อมูล…',exporting:'กำลังสร้างไฟล์รายงาน…',ready:'',error:'โหลดข้อมูลไม่ได้ กรุณาลองใหม่',required:'กรอกชื่อบัญชีและรหัสผ่านให้ครบ',invalidRange:'วันเวลาเริ่มต้นต้องไม่เกินวันเวลาสิ้นสุด กรุณาเลือกใหม่',session:'session หมดอายุ กรุณาเข้าสู่ระบบใหม่',loggedOut:'ออกจากระบบแล้ว',logoutOffline:'ออกจากระบบบนเครื่องนี้แล้ว แต่ติดต่อเซิร์ฟเวอร์ไม่ได้ session เดิมจะสิ้นสุดเมื่อหมดอายุ',saved:'ดาวน์โหลดรายงานแล้ว',rangeNote:'ยืนยันวันเวลา หรือเลือกสาขาและสถานะแล้วรายงานจะอัปเดตทันที • ค้นหาเลขใบเสร็จด้วยปุ่มค้นหาหรือ Enter',configNote:'ข้อมูลตั้งค่าปัจจุบัน ไม่ใช้ตัวกรองวันเวลา สาขา หรือเลขบิล',summaryNote:'สรุปธุรกรรมตามช่วงเวลา สาขา และเลขบิล ไม่จำกัดสถานะ',records:'{shown} จาก {count}',page:'หน้า {page} / {pages}',timezone:'เขตเวลา {zone}',caption:'กดหัวคอลัมน์เพื่อสลับการเรียง • เลื่อนซ้าย–ขวาเพื่อดูทุกคอลัมน์ • กดดูรายละเอียดสำหรับข้อมูลยาว • Export รวมทุกรายการที่ตรงตัวกรอง',ellipsis:'…',dash:'—',pageSize:'แสดง',pageSizeUnit:'รายการต่อหน้า',noScript:'กรุณาเปิด JavaScript เพื่อใช้งานรายงานแอดมิน'}
+ messages:{exportOpen:'Export',exportTitle:'ดาวน์โหลดรายงาน',exportHelp:'เลือกข้อมูลที่ต้องการในไฟล์ Excel โดยใช้ตัวกรองที่แสดงรายงานแล้ว',exportChoose:'รูปแบบข้อมูล',exportSummary:'สรุป · ตามหน้าเว็บ',exportDetail:'Detail · รายละเอียดทั้งหมด',exportSummaryHint:'{columns} คอลัมน์ตามตารางนี้ · ครบทุกรายการที่ตรงตัวกรอง',exportDetailHint:'{reports} รายงาน · ทุกคอลัมน์ แยกเป็นชีตในไฟล์เดียว',exportCancel:'ยกเลิก',dateHelp:'เลือกวันและเวลา (เวลาไทย) แล้วกดตกลงเพื่ออัปเดตรายงาน',datePending:'ยังไม่ได้ใช้วันเวลาที่เลือก กดตกลงเพื่อแสดงรายงาน หรือยกเลิกเพื่อใช้ค่าเดิม',dateConfirm:'ตกลงและแสดงรายงาน',dateCancel:'ยกเลิก',dateHour:'ชั่วโมง',dateMinute:'นาที',dateSecond:'วินาที',datePrevious:'เดือนก่อน',dateNext:'เดือนถัดไป',dateInvalidTime:'ระบุเวลาให้ครบ ชั่วโมง 0–23 และนาที/วินาที 0–59',dateUnavailable:'เปิดปฏิทินไม่ได้ กรุณารีเฟรชหน้าเว็บแล้วลองใหม่',reportReady:'อัปเดตรายงานแล้ว',reportUpdated:'อัปเดตรายงานตามช่วงเวลาที่เลือกแล้ว',close:'ปิด',retry:'ลองโหลดอีกครั้ง',reportRequired:'โหลดรายงานให้สำเร็จก่อนดาวน์โหลดข้อมูล',appliedRange:'ข้อมูลที่แสดง: {start} ถึง {end}',currentConfig:'ข้อมูลตั้งค่าปัจจุบัน',unknownColumn:'ข้อมูลเพิ่มเติม',lineMissing:'ยังไม่มีข้อมูล LINE',lineProfileMissing:'ยังไม่มีชื่อโปรไฟล์',lineId:'เลขไอดี LINE',customerPhone:'เบอร์',lineDetail:'ดูรายละเอียด LINE',deviceDetail:'ดูรายละเอียดอุปกรณ์ที่สแกน',deviceUnknown:'ไม่สามารถระบุอุปกรณ์ได้',deviceMissing:'ไม่มีข้อมูลอุปกรณ์',deviceSource:'ข้อมูลที่เบราว์เซอร์ส่งมา',sortHint:'กดเพื่อเรียง {column} {direction}',asc:'จากน้อยไปมาก',desc:'จากมากไปน้อย',brand:'BEANHOUND',byline:'by Greyhound Café · REPORTS',workspace:'BEANHOUND / REPORTS',loginTitle:'เข้าสู่ระบบแอดมิน',loginHint:'ดูรายงานการรับแต้มและประวัติการสแกน',username:'ชื่อบัญชี',password:'รหัสผ่าน',showPassword:'แสดง',hidePassword:'ซ่อน',login:'เข้าสู่ระบบ',logout:'ออกจากระบบ',reportTitle:'รายงานการรับแต้ม',intro:'ตรวจสอบใบเสร็จ การสแกน และแต้มในที่เดียว',dataset:'รายงาน',start:'ตั้งแต่ (เวลาไทย)',end:'ถึง (เวลาไทย)',shop:'สาขา',bill:'ค้นหาเลขใบเสร็จ',clear:'ล้าง',result:'สถานะ',search:'ค้นหา',clearFilters:'ล้างตัวกรอง',clearFiltersHint:'กลับเป็นวันนี้ และล้างสาขา เลขใบเสร็จ สถานะ และการเรียง',filtersReset:'ล้างตัวกรองแล้ว แสดงข้อมูลของวันนี้',claims:'ใบเสร็จผ่านการตรวจ',points:'แต้มที่คำนวณได้',scans:'จำนวนสแกน',duplicates:'สแกนซ้ำ',exportExcel:'ดาวน์โหลด Excel',empty:'ไม่พบข้อมูลตามตัวกรอง ลองเลือกช่วงเวลาอื่น',prev:'ก่อนหน้า',next:'ถัดไป',footer:'สถานะกดรับบันทึกการเปิด LINE ไม่ยืนยันว่าแต้มเข้าแล้ว • รายการเดิมที่ไม่มีเวลากดรับจะแสดงว่าไม่ทราบการกดรับ • Export เลือกแบบสรุปหรือ Detail ได้',all:'ทั้งหมด',detail:'ดูรายละเอียด',collapse:'ย่อรายละเอียด',loading:'กำลังโหลดข้อมูล…',exporting:'กำลังสร้างไฟล์รายงาน…',ready:'',error:'โหลดข้อมูลไม่ได้ กรุณาลองใหม่',required:'กรอกชื่อบัญชีและรหัสผ่านให้ครบ',invalidRange:'วันเวลาเริ่มต้นต้องไม่เกินวันเวลาสิ้นสุด กรุณาเลือกใหม่',session:'session หมดอายุ กรุณาเข้าสู่ระบบใหม่',loggedOut:'ออกจากระบบแล้ว',logoutOffline:'ออกจากระบบบนเครื่องนี้แล้ว แต่ติดต่อเซิร์ฟเวอร์ไม่ได้ session เดิมจะสิ้นสุดเมื่อหมดอายุ',saved:'ดาวน์โหลดรายงานแล้ว',rangeNote:'ยืนยันวันเวลา หรือเลือกสาขาและสถานะแล้วรายงานจะอัปเดตทันที • ค้นหาเลขใบเสร็จด้วยปุ่มค้นหาหรือ Enter',configNote:'ข้อมูลตั้งค่าปัจจุบัน ไม่ใช้ตัวกรองวันเวลา สาขา หรือเลขบิล',summaryNote:'สรุปธุรกรรมตามช่วงเวลา สาขา และเลขบิล ไม่จำกัดสถานะ',records:'{shown} จาก {count}',page:'หน้า {page} / {pages}',timezone:'เขตเวลา {zone}',caption:'กดหัวคอลัมน์เพื่อสลับการเรียง • เลื่อนซ้าย–ขวาเพื่อดูทุกคอลัมน์ • กดดูรายละเอียดสำหรับข้อมูลยาว • Export รวมทุกรายการที่ตรงตัวกรอง',ellipsis:'…',dash:'—',pageSize:'แสดง',pageSizeUnit:'รายการต่อหน้า',noScript:'กรุณาเปิด JavaScript เพื่อใช้งานรายงานแอดมิน'}
 };
 Object.assign(CONFIG.icons,{crm:'icons/crm.svg',upload:'icons/upload.svg',feedback:'icons/feedback.svg',pen:'icons/pen.svg',undo:'icons/undo.svg',image:'icons/image.svg',capture:'icons/capture.svg',customer:'icons/customer.svg',clock:'icons/clock.svg',coffee:'icons/coffee.svg',match:'icons/match.svg',warning:'icons/warning.svg',checklist:'icons/checklist.svg'});
 CONFIG.crm={
@@ -487,7 +506,7 @@ CONFIG.feedback={
  imageType:'image/png',
 };
 // Menu of each workspace: the first group is daily work, the second is set-up.
-CONFIG.menu={dashboard:[['claims','attempts','duplicates'],['shops','rules','tiers']],crm:[['sales','customers','match']],cups:[['bills','requests'],['items','shops']]};
+CONFIG.menu={dashboard:[['claims','attempts','duplicates','people'],['shops','rules','tiers']],crm:[['sales','customers','match']],cups:[['bills','requests'],['items','shops']]};
 CONFIG.ranges={today:0,yesterday:1,week:6,month:29};
 CONFIG.lists={key:'beanhound.admin.per',first:'5',choices:['5','10','15','20','30','50','100','all']};
 CONFIG.toast={ok:4000,error:12000};
@@ -597,6 +616,13 @@ Object.assign(CONFIG.messages,{
 });
 </script>
 <script src="../brand/loader.js?v=2"></script>
+<script id="app-people-config">
+Object.assign(CONFIG.messages,{peopleTitle:'ลูกค้าและประวัติ',peopleSearch:'ชื่อ LINE เบอร์ หรือเลขบิล',peopleNone:'ยังไม่มีลูกค้าล็อกอินผ่าน LINE',peopleNoneNote:'เมื่อเปิดใช้การล็อกอินแล้ว รูป ชื่อ และสิ่งที่ลูกค้ากดจะแสดงที่นี่',peopleNoMatch:'ไม่พบลูกค้าที่ค้นหา',peopleNoMatchNote:'ลองค้นด้วยชื่อ LINE เบอร์ หรือเลขบิล',peopleTotals:'สแกน {scans} ครั้ง · กดรับแต้ม {receives} ครั้ง',peopleOpen:'ดูประวัติ',personPhone:'เบอร์มือถือ',personNoPhone:'ไม่ได้ให้ไว้',personFirst:'ใช้ครั้งแรก',personLast:'ใช้ล่าสุด',personLine:'รหัส LINE',personMore:'แสดง {n} รายการล่าสุด จากทั้งหมด {all}',personPoints:'{n} แต้ม',personShop:'สาขา {shop}',personBill:'บิล {bill}'});
+CONFIG.people={
+ actions:{first_login:'ล็อกอินครั้งแรก',visit:'เข้าหน้าเว็บ',phone_saved:'บันทึกเบอร์มือถือ',phone_removed:'ลบเบอร์มือถือ',scan:'สแกนใบเสร็จ',receive:'กดรับแต้ม',receive_again:'กดรับแต้มซ้ำ',report:'แจ้งปัญหาใบเสร็จ'},
+ results:{ok:['ผ่าน','good'],duplicate:['ใบเสร็จซ้ำ','critical'],bill_mismatch:['เลขบิลไม่ตรง','critical'],reprint:['ใบพิมพ์ซ้ำ','critical'],mismatch:['ยอดไม่ตรง','critical'],expired:['เกินเวลา','warning'],cup_expired:['เกินเวลา','warning'],daily_limit:['ครบจำนวนบิลต่อวัน','warning'],below_min:['ยอดไม่ถึง','info'],no_cups:['ไม่มีแก้วที่ได้แต้ม','info'],delivery:['บิลเดลิเวอรี','info'],not_found:['ยังไม่พบบิล','warning'],new_item:['มีเมนูใหม่','warning'],shop_closed:['สาขาปิดใช้งาน','info'],unreadable:['อ่านไม่ได้','info'],no_link:['ไม่มีลิงก์รับแต้ม','critical'],rate_limited:['เกินจำนวนครั้ง','warning'],error:['ระบบขัดข้อง','critical']}
+};
+</script>
 <script id="app-main">
 'use strict';
 const $=id=>document.getElementById(id);
@@ -674,12 +700,21 @@ function fieldValue(key,value,row={}){
  return typeof value==='object'?JSON.stringify(value):String(value);
 }
 function localIcon(name,className='icon'){const icon=document.createElement('span');icon.className=className;icon.setAttribute('aria-hidden','true');icon.dataset.icon=name;icon.style.setProperty('--icon-url','url("'+CONFIG.icons[name]+'")');return icon;}
+// A LINE picture is a link to LINE's own server; a broken or missing one falls back to the plain icon.
+function setPicture(img,address){
+ img.alt='';img.src=CONFIG.icons.profile;if(!address)return img;
+ try{const url=new URL(address);if(CONFIG.profileProtocols.includes(url.protocol)){img.referrerPolicy='no-referrer';img.addEventListener('error',()=>{img.src=CONFIG.icons.profile;},{once:true});img.src=url.href;}}catch{}
+ return img;
+}
 function renderProfile(td,row){
- td.className='profile-cell';const person=document.createElement('div');person.className='profile-person';
- const avatar=document.createElement('img'),name=document.createElement('span');avatar.className='profile-avatar';avatar.alt='';avatar.src=CONFIG.icons.profile;name.className='profile-name';
- const id=row.line_user_id;const displayName=id&&row[CONFIG.profileFields.name];name.textContent=displayName||(id?copy('lineProfileMissing'):copy('lineMissing'));if(!displayName)name.classList.add('profile-note');
- if(id&&row[CONFIG.profileFields.picture]){try{const url=new URL(row[CONFIG.profileFields.picture]);if(CONFIG.profileProtocols.includes(url.protocol)){avatar.referrerPolicy='no-referrer';avatar.addEventListener('error',()=>{avatar.src=CONFIG.icons.profile;},{once:true});avatar.src=url.href;}}catch{}}
+ td.className='profile-cell';
+ const avatar=document.createElement('img'),name=document.createElement('span');avatar.className='profile-avatar';name.className='profile-name';
+ const id=row.line_user_id,person=document.createElement(id?'button':'div');person.className='profile-person';
+ if(id){person.type='button';person.classList.add('profile-open');person.title=copy('peopleOpen');person.addEventListener('click',()=>openPerson(id,person));}
+ const displayName=id&&row[CONFIG.profileFields.name];name.textContent=displayName||(id?copy('lineProfileMissing'):copy('lineMissing'));if(!displayName)name.classList.add('profile-note');
+ setPicture(avatar,id&&row[CONFIG.profileFields.picture]);
  person.append(avatar,name);td.append(person);
+ if(row.customer_phone){const phone=document.createElement('div');phone.className='cell-value profile-phone';phone.textContent=copy('customerPhone')+' '+row.customer_phone;td.append(phone);}
  if(id){const detail=document.createElement('details'),summary=document.createElement('summary'),value=document.createElement('div');detail.className='cell-detail profile-detail';summary.textContent=copy('lineDetail');value.className='cell-value';value.textContent=copy('lineId')+': '+String(id);detail.append(summary,value);td.append(detail);}
 }
 function renderDevice(td,value){
@@ -864,9 +899,11 @@ function showView(name,focus=true){
  if(state.busy&&focus)return;
  crm.view=name;
  document.querySelectorAll('[data-view]').forEach(section=>section.hidden=section.id!==name);
- document.querySelectorAll('[data-view-target]').forEach(tab=>tab.dataset.viewTarget===name?tab.setAttribute('aria-current','page'):tab.removeAttribute('aria-current'));
+ document.querySelectorAll('[data-view-target]').forEach(tab=>tab.dataset.viewTarget===(name==='people'?'dashboard':name)?tab.setAttribute('aria-current','page'):tab.removeAttribute('aria-current'));
  if(name==='crm'&&!crm.loaded)crmStart();else if(name==='crm')requestAnimationFrame(drawCharts);
  if(name==='inbox')loadInbox();
+ if(name==='people')loadPeople();
+ $('person').hidden=true;
  if(name==='cups'&&!cup.loaded)cupsStart();
  if(focus)$(name==='dashboard'?'report-title':name+'-title')?.focus();
 }
@@ -884,7 +921,7 @@ function crmLock(){
  for(const id of ['crm-uploads','crm-sales','crm-customers','crm-match','inbox-list','inbox-filter','crm-shop','crm-period'])$(id).replaceChildren();
  $('crm-range').textContent='';$('crm-files').hidden=true;$('crm-files-open').setAttribute('aria-expanded','false');$('crm-match-note').textContent='';$('crm-error').hidden=true;$('inbox-error').hidden=true;hideTip();
  for(const url of crm.images.values())URL.revokeObjectURL(url);crm.images.clear();
- resetFeedback();cupsReset();
+ resetFeedback();cupsReset();peopleReset();
 }
 
 // ── CRM data ───────────────────────────────────────────────────────────────
@@ -1678,6 +1715,62 @@ document.addEventListener('click',event=>{const form=$('cups-bill-filters');if(f
 lists.redraw.push(renderCupBills,()=>cup.requests&&renderCupRequests());
 renderPicked();
 </script>
+<script id="app-people">
+'use strict';
+// ── Customers who signed in with LINE, and what each of them did ──
+const people={data:null,generation:0,timer:0,trigger:null,opening:0};
+const PP=CONFIG.people;
+const eventDay=new Intl.DateTimeFormat(CONFIG.locale,{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:CONFIG.timezone});
+const personName=row=>row.name||copy('lineProfileMissing');
+const face=(row,big)=>setPicture(node('img',{class:big?'face big':'face'}),row.picture);
+function peopleReset(){
+ people.generation++;people.opening++;people.data=null;people.trigger=null;clearTimeout(people.timer);$('people-q').value='';$('people-count').textContent='';
+ for(const id of ['people-list','person-body'])$(id).replaceChildren();$('person-title').textContent='';$('person').hidden=$('people-empty').hidden=$('people-error').hidden=true;
+}
+async function loadPeople(){
+ if(!state.token)return;
+ const generation=++people.generation,first=!people.data,ready=first?wait('peopleTitle',{wait:900}):null;$('people-error').hidden=true;
+ try{const data=await (await api('/customers?'+new URLSearchParams({q:$('people-q').value.trim()}))).json();if(generation!==people.generation)return;people.data=data;renderPeople();}
+ catch(error){if(state.token&&generation===people.generation){$('people-error-text').textContent=error.message;$('people-error').hidden=false;}}
+ finally{ready?.();}
+}
+function renderPeople(){
+ const data=people.data;if(!data)return;
+ const searched=Boolean($('people-q').value.trim());
+ $('people-empty').hidden=data.people.length>0;$('people-empty-title').textContent=copy(searched?'peopleNoMatch':'peopleNone');$('people-empty-note').textContent=copy(searched?'peopleNoMatchNote':'peopleNoneNote');
+ $('people-list').replaceChildren(...perPage(data.people,'people-count').map(row=>node('li',{},node('button',{type:'button',onclick:event=>openPerson(row.user_id,event.currentTarget)},face(row),
+  node('span',{class:'who'},node('strong',{text:personName(row)}),row.phone?node('span',{text:row.phone}):null,
+   node('small',{text:copy('peopleTotals',{scans:number.format(row.scans),receives:number.format(row.receives)})}),
+   node('small',{text:(row.last?PP.actions[row.last.action]||row.last.action:copy('personLast'))+' '+when(row.last?row.last.at:row.last_seen)}))))));
+ if(data.total>data.people.length)$('people-count').textContent=copy('shown',{n:number.format($('people-list').children.length),all:number.format(data.total)});
+}
+function eventRow(event){
+ const known=PP.results[event.result],where=[event.shop_code&&copy('personShop',{shop:event.shop_code}),event.bill_no&&copy('personBill',{bill:event.bill_no}),event.points!==null&&copy('personPoints',{n:number.format(event.points)})].filter(Boolean).join(' · ');
+ return node('li',{},node('time',{datetime:new Date(event.at*C.msPerSecond).toISOString(),text:clock.format(new Date(event.at*C.msPerSecond))}),
+  node('div',{},node('strong',{text:PP.actions[event.action]||event.action}),event.result?node('span',{class:'chip '+(known?known[1]:'info'),text:known?known[0]:event.result}):null,where?node('small',{text:where}):null));
+}
+async function openPerson(id,trigger){
+ const opening=++people.opening;
+ try{
+  const row=await (await api('/customers/'+encodeURIComponent(id))).json();if(opening!==people.opening||!state.token)return;
+  const fact=(label,value)=>node('div',{},node('dt',{text:label}),node('dd',{text:value})),days=new Map();
+  for(const event of row.events){const label=eventDay.format(new Date(event.at*C.msPerSecond));if(!days.has(label))days.set(label,[]);days.get(label).push(event);}
+  $('person-title').textContent=personName(row);
+  $('person-body').replaceChildren(node('div',{},node('div',{class:'person-top'},face(row,true),node('dl',{class:'facts'},fact(copy('personPhone'),row.phone||copy('personNoPhone')),fact(copy('personFirst'),when(row.first_seen)),fact(copy('personLast'),when(row.last_seen)))),
+   node('div',{class:'timeline'},...[...days].flatMap(([label,events])=>[node('h3',{text:label}),node('ul',{},...events.map(eventRow))])),
+   row.total_events>row.events.length?node('p',{class:'panel-note',text:copy('personMore',{n:number.format(row.events.length),all:number.format(row.total_events)})}):null,
+   node('details',{class:'cell-detail'},node('summary',{text:copy('personLine')}),node('div',{class:'cell-value',text:row.user_id}))));
+  people.trigger=trigger;$('person').hidden=false;$('person').scrollTop=0;$('person-title').focus();
+ }catch(error){if(state.token)status(error.message,true);}
+}
+function closePerson(){$('person').hidden=true;const trigger=people.trigger;people.trigger=null;if(trigger?.isConnected)trigger.focus({preventScroll:true});}
+$('person-close').addEventListener('click',closePerson);
+$('people-retry').addEventListener('click',loadPeople);
+$('people-search').addEventListener('submit',event=>{event.preventDefault();clearTimeout(people.timer);loadPeople();});
+$('people-q').addEventListener('input',()=>{clearTimeout(people.timer);people.timer=setTimeout(loadPeople,CONFIG.searchDelayMs);});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!$('person').hidden&&!document.querySelector('dialog[open]'))closePerson();});
+lists.redraw.push(renderPeople);
+</script>
 <script id="app-menu">
 // ── Top menu: every workspace opens its own pages from the bar, with the coffee-cup animation ──
 const TRIP={
@@ -1685,9 +1778,10 @@ const TRIP={
  pour:'<svg class="bh-drop" width="14" height="18" viewBox="0 0 12 16" fill="none"><path d="M6 0C6 5 11 7.500 11 11a5 5 0 0 1-10 0C1 7.500 6 5 6 0z" fill="#f2f1ee" stroke="#0e0e0f" stroke-width="0.8"/></svg><span class="bh-stream"></span><span class="bh-dot"></span><span class="bh-dot"></span>'};
 const TICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>';
 const nav={open:null,timer:0},account=$('account'),phone=matchMedia('(max-width:700px)');
-const pageNames={dashboard:CONFIG.datasets,crm:C.tabs,cups:CU.tabs},pageNow={dashboard:()=>$('kind').value,crm:()=>crm.tab,cups:()=>cup.tab};
+const pageNames={dashboard:{...CONFIG.datasets,people:copy('peopleTitle')},crm:C.tabs,cups:CU.tabs},pageNow={dashboard:()=>crm.view==='people'?'people':$('kind').value,crm:()=>crm.tab,cups:()=>cup.tab};
 function openPage(view,page){
  closeMenus();if(state.busy)return;
+ if(page==='people'){showView('people');scrollTo(0,0);return;}
  const moved=crm.view!==view;
  if(view==='crm')showCrmTab(page);
  if(view==='cups')showCupTab(page);
@@ -1702,7 +1796,7 @@ function closeMenus(){
  if(!$('account-menu').hidden){$('account-menu').hidden=true;account.setAttribute('aria-expanded','false');$('acct').classList.remove('bh-in');$('acct').classList.add('bh-out');}
 }
 function menuItem(view,page){
- const button=node('button',{type:'button','aria-current':crm.view===view&&pageNow[view]()===page?'page':null,onclick:()=>openPage(view,page)},node('span',{text:pageNames[view][page]}));
+ const button=node('button',{type:'button','aria-current':(crm.view===view||page==='people'&&crm.view===page)&&pageNow[view]()===page?'page':null,onclick:()=>openPage(view,page)},node('span',{text:pageNames[view][page]}));
  if(view==='cups'&&page==='requests'&&$('cups-req-count').textContent)button.append(node('span',{class:'badge-n',text:$('cups-req-count').textContent}));
  button.insertAdjacentHTML('beforeend',TICK);return button;
 }
