@@ -299,8 +299,8 @@ select.white{padding:0 34px 0 14px;appearance:none;-webkit-appearance:none;backg
     // Bills scanned on this phone. A bill still waiting for step 3 keeps its receive token, so the
     // customer can come back and finish; the token is dropped as soon as the reward link is issued.
     bills: {storeKey: 'beanhound.bills', perKey: 'beanhound.bills.per', max: 30, home: 3,
-            // Test receipts cleared on the server on 28 Dec 2026 14:54: this phone forgets them too. 32 was not a test.
-            cleared: {from: 23, to: 38, keep: 32, at: 1798444467256}},
+            // Test receipts cleared on the server on 28 Dec 2026 (23-38 at 14:54, 39 later): this phone forgets them too. 32 was not a test.
+            cleared: {from: 23, to: 39, keep: 32, at: 1798444467256}},
     // How-to slides drawn on the page; 'hidden' holds the date they were closed for. The slides are in #howto.
     howto: {hiddenKey: 'beanhound.video.hidden', slideMs: 3200, slides: [
       ['', 'สะสมแต้ม\nBeanhound', 'แค่ 3 ขั้นตอน'], ['1', 'กดสแกน QR', 'ปุ่มสีดำในหน้านี้'], ['1', 'วางใบเสร็จ\nในกรอบ', 'ให้เห็นทั้งใบและ QR'],
@@ -312,9 +312,9 @@ select.white{padding:0 34px 0 14px;appearance:none;-webkit-appearance:none;backg
       initializing: ['กำลังเปิดหน้าสแกน', 'รอสักครู่', {wait: 0, quick: true}],
       decoding: ['กำลังตรวจใบเสร็จ', 'รอสักครู่ ไม่ต้องกดอะไร'], submitting: ['กำลังตรวจใบเสร็จ', 'รอสักครู่ ไม่ต้องกดอะไร'],
       receiving: ['กำลังเปิดหน้ารับแต้ม', 'รอสักครู่ ไม่ต้องกดอะไร'], checking: ['กำลังตรวจบิล', 'รอสักครู่'], reporting: ['กำลังส่งคำขอ', 'รอสักครู่']},
-    // After a scan the points come up on a flying bill, then LINE's receive page opens by itself.
-    // seconds: time to read the bill (a tap closes it sooner). stayMs: LINE may open over this page; then the result page shows here.
-    bill: {seconds: 3, stayMs: 2500, logo: 'brand/logo.svg#logo'},
+    // A scanned receipt pours its own cup (cup: the waits that show it), the points come up, then LINE's receive page opens
+    // by itself. seconds: time to read the points (a tap closes them sooner). stayMs: LINE may open over this page; then the result page shows here.
+    bill: {seconds: 3, stayMs: 2500, cup: ['decoding', 'submitting'], files: {stone: 'brand/concrete.jpg', logo: 'brand/logo.svg'}},
     locale: 'th-TH-u-ca-buddhist',
     currency: 'THB',
     dateOptions: {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Bangkok'},
@@ -376,7 +376,7 @@ select.white{padding:0 34px 0 14px;appearance:none;-webkit-appearance:none;backg
       photo: 'ถ่ายรูปแทน', back: 'กลับหน้าหลัก',
       resultTitle: 'รับแต้มได้แล้ว', resultDone: 'เปิดหน้ารับแต้มบน LINE แล้ว', baht: '{amount} บาท',
       points: 'แต้ม', scanAgain: 'สแกนใบใหม่', bill: 'เลขที่ใบเสร็จ', shop: 'สาขา', date: 'วันที่', amount: 'ยอดที่ใช้รับแต้ม',
-      billTitle: 'ใบเสร็จนี้ได้', billGo: 'รับแต้มเลย', billOpening: 'กำลังเปิดหน้ารับแต้ม', billOnce: 'เปิดได้ครั้งเดียว กดรับให้เสร็จเลย',
+      billTitle: 'ใบเสร็จนี้ได้', billNote: '{shop} ยอด\u00a0{amount}\u00a0บาท', billGo: 'รับแต้มเลย', billOpening: 'กำลังเปิดหน้ารับแต้ม', billOnce: 'เปิดได้ครั้งเดียว กดรับให้เสร็จเลย',
       line: 'รับ {points} แต้มบน LINE', lineNote: 'หน้ารับแต้มเปิดได้ครั้งเดียว กดรับให้เสร็จเลย',
       capped: 'ได้รับแต้มตามเพดานต่อใบเสร็จ',
       duplicateTitle: 'ใบเสร็จนี้ใช้ไปแล้ว',
@@ -1403,13 +1403,14 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
 ;return p&&P.push({alignmentPattern:{x:p.alignmentPattern.x,y:p.alignmentPattern.y},bottomLeft:{x:y.x,y:y.y},topLeft:{x:h.x,y:h.y},topRight:{x:v.x,y:v.y},dimension:p.dimension}),
 0===P.length?null:P}}]).default});
 </script>
-<script src="brand/loader.js?v=4"></script>
+<script src="brand/loader.js?v=5"></script>
+<script src="brand/bill-cup.js?v=1"></script>
 <script id="app-main">
   'use strict';
   const $ = id => document.getElementById(id);
-  const state = {view: 'home', stream: null, timer: null, busy: false, generation: 0, ready: false, detector: null, controller: null, pending: null, liff: false, liffId: '', lineRequired: [], lineLoading: null, customer: null, refusedIat: null, phoneOpen: false, tab: 'All', per: '5', slide: 0, slideTimer: null, loading: null, stopCup: null, request: null, requestTimer: null, shownCards: null, scanned: false};
+  const state = {view: 'home', stream: null, timer: null, busy: false, generation: 0, ready: false, detector: null, controller: null, pending: null, liff: false, liffId: '', lineRequired: [], lineLoading: null, customer: null, refusedIat: null, phoneOpen: false, tab: 'All', per: '5', slide: 0, slideTimer: null, loading: null, loader: null, stopCup: null, request: null, requestTimer: null, shownCards: null, scanned: false};
   const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>';
-  const loader = BeanLoader();
+  const loader = BeanLoader(), billCup = BillCup(CONFIG.bill.files);
   const base = $('base'), work = $('work');
   const baseContext = base.getContext('2d', {willReadFrequently: true});
   const workContext = work.getContext('2d', {willReadFrequently: true});
@@ -1427,9 +1428,13 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
     $('video').srcObject = null;
     $('cam').classList.remove('live');
   }
-  function setLoading(copy) {
-    if (!copy) { if (state.loading) loader.hide(); state.loading = null; return; }
-    if (state.loading !== copy[0]) loader.show(...copy); // reading the photo and sending it are one wait to the customer
+  function setLoading(copy, by = loader) {
+    if (!copy) { if (state.loading) state.loader.hide(); state.loading = null; return; }
+    if (state.loading !== copy[0]) { // reading the photo and sending it are one wait to the customer
+      if (state.loading) state.loader.hide(true);
+      state.loader = by;
+      by.show(...copy);
+    }
     state.loading = copy[0];
   }
   function setBusy(busy, message = 'ready') {
@@ -1438,7 +1443,7 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
     $('start').disabled = busy || !state.ready || lineGate();
     document.querySelector('main').setAttribute('aria-busy', String(busy));
     const loading = busy && CONFIG.loading[message];
-    setLoading(loading);
+    setLoading(loading, CONFIG.bill.cup.includes(message) ? billCup : loader);
     setStatus(loading ? 'ready' : message);
   }
   function waitCup(on) {
@@ -2317,6 +2322,7 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
   }
   async function submit(parsed, generation) {
     setBusy(true, 'submitting');
+    billCup.know([parsed.shop, parsed.bill_no, parsed.bill_date].join('|'), parsed.bill_no);
     state.scanned = true;
     stopCamera();
     const blob = await uploadBlob();
@@ -2359,19 +2365,17 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
     if (!body.claim_id || !body.claim_token) throw new Error('claim');
     saveClaim(body);
     if (body.receive_expired) { setBusy(false); showError('receive_expired', {message: CONFIG.messages.receiveLapsed}); return; }
-    if (fly && !body.reward_received) state.loading = null; // the coffee cup stays on the screen: the bill comes out of it
+    if (fly && !body.reward_received) state.loading = null; // the cup stays on the screen: the points come up over it
     showResult(body);
-    if (fly && state.pending) flyBill(body);
-  }
-  function billRows(body) {
-    return [['bill', body.bill_no], ['shop', body.shop_name], ['date', dateFormat.format(new Date(body.date + CONFIG.dateSuffix))],
-      ['amount', CONFIG.messages.baht.replace('{amount}', moneyFormat.format(body.amount))]].map(([key, value]) => [CONFIG.messages[key], value]);
+    if (fly && state.pending) serveCup(body);
   }
   // The result page is ready underneath: it shows again when LINE cannot be opened or there is more than one card.
-  function flyBill(body) {
+  function serveCup(body) {
     setBusy(true);
-    receiveReward(loader.bill({title: CONFIG.messages.billTitle, points: numberFormat.format(body.points), unit: CONFIG.messages.points,
-      rows: billRows(body), go: CONFIG.messages.billGo, seconds: CONFIG.bill.seconds, logo: CONFIG.bill.logo,
+    state.loader = billCup;
+    receiveReward(billCup.bill({key: [body.shop, body.bill_no, body.date].join('|'), number: body.bill_no, title: CONFIG.messages.billTitle,
+      points: numberFormat.format(body.points), unit: CONFIG.messages.points, go: CONFIG.messages.billGo, seconds: CONFIG.bill.seconds,
+      note: CONFIG.messages.billNote.replace('{shop}', body.shop_name).replace('{amount}', moneyFormat.format(body.amount)),
       loading: CONFIG.loading.submitting, opening: [CONFIG.messages.billOpening, CONFIG.messages.billOnce]}));
   }
   function showResult(body) {
@@ -2404,8 +2408,8 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
     $('result-cup').className = done ? 'joy' : 'in';
     fillSteps($('steps'), done ? 3 : 2, 'li');
   }
-  // act = the flying bill after a scan. The link is given out once, so it is asked for only when the bill is
-  // round the cup: whoever leaves while reading still finds the points waiting on this phone.
+  // act = the cup after a scan. The link is given out once, so it is asked for only when the cup is
+  // on its way out: whoever leaves while reading still finds the points waiting on this phone.
   async function receiveReward(act) {
     if (state.busy && !act || !state.pending) return;
     if (act) await act.wound; else setBusy(true, 'receiving');
@@ -2413,7 +2417,7 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
       const result = await timedFetch(CONFIG.API_URL + CONFIG.endpoints.receive.replace('{id}', state.pending.id),
         {method: 'POST', headers: {Authorization: 'Bearer ' + state.pending.token}});
       const body = await result.json();
-      if (act) { await act.finished; if (!body.ok || body.cards?.length > 1) loader.hide(); }
+      if (act) { await act.finished; if (!body.ok || body.cards?.length > 1) billCup.hide(); }
       if (body.reason === 'already_received') { saveBill({...state.pending.bill, state: 'done'}); showError(body.reason); return; }
       if (body.reason === 'receive_expired') { saveBill({...state.pending.bill, state: 'expired'}); showError(body.reason, body); return; }
       if (!result.ok || !body.ok) throw new Error('receive');
@@ -2441,10 +2445,10 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
       state.pending = null;
       setReceived(true);
       setBusy(false, 'received');
-      if (act) setTimeout(() => loader.hide(), CONFIG.bill.stayMs);
+      if (act) setTimeout(() => billCup.hide(), CONFIG.bill.stayMs);
       window.location.replace(url.href);
     } catch {
-      if (act) loader.hide();
+      if (act) billCup.hide();
       setBusy(false, 'receiveError');
     }
   }
