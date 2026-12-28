@@ -298,7 +298,9 @@ select.white{padding:0 34px 0 14px;appearance:none;-webkit-appearance:none;backg
            messageReasons: ['delivery', 'no_cups', 'cup_expired', 'daily_limit', 'receive_expired']},
     // Bills scanned on this phone. A bill still waiting for step 3 keeps its receive token, so the
     // customer can come back and finish; the token is dropped as soon as the reward link is issued.
-    bills: {storeKey: 'beanhound.bills', perKey: 'beanhound.bills.per', max: 30, home: 3},
+    bills: {storeKey: 'beanhound.bills', perKey: 'beanhound.bills.per', max: 30, home: 3,
+            // Test receipts cleared on the server on 28 Dec 2026 14:54: this phone forgets them too. 32 was not a test.
+            cleared: {from: 23, to: 38, keep: 32, at: 1798444467256}},
     // How-to slides drawn on the page; 'hidden' holds the date they were closed for. The slides are in #howto.
     howto: {hiddenKey: 'beanhound.video.hidden', slideMs: 3200, slides: [
       ['', 'สะสมแต้ม\nBeanhound', 'แค่ 3 ขั้นตอน'], ['1', 'กดสแกน QR', 'ปุ่มสีดำในหน้านี้'], ['1', 'วางใบเสร็จ\nในกรอบ', 'ให้เห็นทั้งใบและ QR'],
@@ -1769,6 +1771,17 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
     const list = readStore(CONFIG.bills.storeKey, []);
     return Array.isArray(list) ? list.filter(bill => bill && bill.bill_no && bill.date) : [];
   }
+  function forgetCleared() {
+    const {from, to, keep, at} = CONFIG.bills.cleared, bills = readBills(), cards = readStore(CONFIG.cups.cardsKey, {});
+    const gone = id => id >= from && id <= to && id !== keep;
+    const left = bills.filter(bill => bill.card_id ? !gone(Number(bill.card_id)) : bill.at >= at);
+    const old = Object.keys(cards).filter(id => gone(Number(id)));
+    if (left.length === bills.length && !old.length) return;
+    old.forEach(id => delete cards[id]);
+    writeStore(CONFIG.bills.storeKey, left);
+    writeStore(CONFIG.cups.cardsKey, cards);
+    writeStore(CONFIG.cups.storeKey, readStore(CONFIG.cups.storeKey, []).filter(token => left.some(bill => bill.request === token)));
+  }
   function saveBill(bill) {
     if (!bill.bill_no || !bill.date) return;
     const list = readBills(), key = billKey(bill), old = list.find(item => billKey(item) === key);
@@ -2731,6 +2744,7 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
   document.querySelector('[data-tab=home]').setAttribute('aria-current', 'page');
   showSlide(0);
   showHowto();
+  forgetCleared();
   renderTodo();
   initialize();
   </script>
