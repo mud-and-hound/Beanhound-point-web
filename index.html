@@ -348,7 +348,8 @@ select.white{padding:0 34px 0 14px;appearance:none;-webkit-appearance:none;backg
            tokenField: 'line_id_token', unavailableField: 'line_unavailable', unavailableValue: '1', pictureProtocol: 'https:',
            // LINE ID tokens last one hour, but isLoggedIn() stays true after that.
            appUrl: 'https://liff.line.me/', seenKey: 'beanhound.line.seen', faceKey: 'beanhound.face', faceSize: 256, faceQuality: .85, phonePrefix: /^0[689]/, phoneDigits: 10, renewBeforeMs: 5 * 60 * 1000,
-           phonePattern: /iPhone|iPad|iPod|Android/i, appTriedKey: 'beanhound.line.app', appBounceMs: 15000},
+           phonePattern: /iPhone|iPad|iPod|Android/i, appTriedKey: 'beanhound.line.app', appBounceMs: 15000,
+           renewKey: 'beanhound.line.renewed', renewGapMs: 60000},
     messages: {
       title: 'รับแต้มจากใบเสร็จ | BEANHOUND',
       brand: 'Beanhound', byline: 'by Greyhound Café',
@@ -2122,6 +2123,7 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
       state.liff = true;
     } catch { state.liff = false; }
     state.lineLoading = null;
+    if (state.liff && liff.isInClient() && renewInLine()) return;
     showIdentity();
     continueWithoutApp();
   }
@@ -2147,6 +2149,17 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
       if (liff.isInClient() || CONFIG.line.phonePattern.test(navigator.userAgent) && !appTried()) openInLine();
       else { if (appTried()) sessionStorage.removeItem(CONFIG.line.appTriedKey); liff.login(); }
     } catch { setStatus(state.lineRequired.length ? 'lineLoginError' : 'lineConnectError'); }
+  }
+  function renewInLine() {
+    // Inside LINE nobody should have to press login: opening the link again gives a fresh login.
+    // At most once a minute, so a login that keeps failing ends at the button and not in a loop.
+    if (!lineGate() || state.busy || state.view !== 'home' || document.body.dataset.screen !== 'home') return false;
+    try {
+      if (Date.now() - (Number(localStorage.getItem(CONFIG.line.renewKey)) || 0) < CONFIG.line.renewGapMs) return false;
+      localStorage.setItem(CONFIG.line.renewKey, String(Date.now()));
+    } catch { return false; }
+    openInLine();
+    return true;
   }
   function appTried() { // when this tab last opened the LINE app link, 0 if it has not
     try { return Number(sessionStorage.getItem(CONFIG.line.appTriedKey)) || 0; } catch { return 0; }
@@ -2646,7 +2659,12 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
   $('howto-chip').addEventListener('click', openHowto);
   $('howto-on').addEventListener('click', () => { writeStore(CONFIG.howto.hiddenKey, ''); showSlide(0); showHowto(); scrollTo(0, 0); $('howto-play').focus(); });
   $('line-connect').addEventListener('click', connectLine);
-  addEventListener('visibilitychange', () => { if (!document.hidden && state.liff) showIdentity(); });
+  addEventListener('visibilitychange', () => {
+    if (document.hidden || !state.liff) return;
+    // Left open in LINE for over an hour: renew. Signing out on purpose leaves isLoggedIn() false.
+    if (liff.isInClient() && liff.isLoggedIn() && renewInLine()) return;
+    showIdentity();
+  });
   $('error-line').addEventListener('click', connectLine);
   $('phone-card').addEventListener('submit', savePhone);
   $('phone').addEventListener('input', typePhone);
