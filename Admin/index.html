@@ -114,7 +114,7 @@ main>section{display:flex;flex-direction:column;gap:28px}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.row.apart{justify-content:space-between}.push{margin-left:auto}
 .paper,.panel{border-radius:24px;background:#fff;min-width:0}.panel{padding:28px}.panel>h2{margin-bottom:6px}.panel>.panel-note{margin-bottom:12px}.panel>.panel-note:last-child{margin-bottom:0}#crm-shop{max-width:340px}
 .stack{display:flex;flex-direction:column;gap:24px}
-.pill{padding:6px 14px;border-radius:14px;background:var(--light-soft);color:#5e3f00;font-weight:500}.pill:empty{display:none}.pill.calm{background:#fff;color:var(--soft);font-weight:400}
+.pill{padding:6px 14px;border-radius:14px;background:var(--light-soft);color:#5e3f00;font-weight:500}.pill:empty{display:none}.pill.calm{background:#fff;color:var(--soft);font-weight:400}.pill.live::before{content:'';display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:#1f8a4c;vertical-align:1px}
 .segments{display:flex;flex-wrap:wrap;overflow:hidden;border:1px solid var(--field);border-radius:14px;background:#fff}
 .segments button{height:38px;padding:0 14px;border:0;border-radius:0;background:#fff;color:var(--ink);font-weight:400}.segments button+button{border-left:1px solid #f0eee9}.segments button:hover:not(:disabled){background:var(--card)}
 .segments button[aria-pressed=true]{background:var(--ink)!important;color:#fff;font-weight:600}.segments :focus-visible{outline-offset:-3px}
@@ -505,7 +505,7 @@ CONFIG.crm={
  svgNs:'http://www.w3.org/2000/svg',
  chart:{height:220,minWidth:280,margin:{top:22,right:8,bottom:26,left:44},barMax:24,barRatio:0.7,radius:4,ticks:4,labelGap:46,labelOffset:16,tickGap:6,peakGap:6},
  percentDigits:1,averageDigits:1,customerIdChars:8,tipOffset:14,secondsPerMinute:60,msPerSecond:1000,hoursPerDay:24,cupWindowDays:31,
- periods:{all:'ทั้งหมดที่มีข้อมูล',last7:'7 วันล่าสุดของข้อมูล',last30:'30 วันล่าสุดของข้อมูล'},lastDays:{last7:7,last30:30},
+ periods:{today:'วันนี้',yesterday:'เมื่อวาน',all:'ทั้งหมดที่มีข้อมูล',last7:'7 วันล่าสุด',last30:'30 วันล่าสุด'},lastDays:{last7:7,last30:30},firstPeriod:{sales:'today',customers:'all',match:'all'},
  weekdays:['จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์','อาทิตย์'],
  monthFormat:{month:'long',year:'numeric'},dayFormat:{day:'numeric',month:'short',year:'2-digit'},timeFormat:{dateStyle:'short',timeStyle:'short'},
  kinds:{journal:'Journal (POS)',line:'แต้ม LINE'},
@@ -535,7 +535,7 @@ Object.assign(CONFIG.messages,{
  feedbackTitleShort:'ส่งข้อเสนอแนะ',perOption:'{n} รายการ',perAll:'ทั้งหมด',shown:'{n} จาก {all}',
  emptyToday:'วันนี้ยังไม่มีการรับแต้ม',emptyRange:'ไม่มีข้อมูลในช่วงนี้',emptyFiltered:'ไม่เจอรายการที่ตรงกับตัวกรอง',emptyPlain:'ยังไม่มีข้อมูล',rangeText:'{start} ถึง {end}',
  waitLogin:'กำลังเข้าสู่ระบบ',waitReport:'กำลังเปิดรายงาน',waitCrm:'กำลังวิเคราะห์ข้อมูล',waitUpload:'กำลังนำเข้าไฟล์',waitCups:'กำลังเปิดบิล',waitPull:'กำลังดึงบิล',waitPullNote:'ประมาณ 20 วินาที',waitInbox:'กำลังเปิดข้อเสนอแนะ',waitExport:'กำลังสร้างไฟล์',waitSend:'กำลังส่งข้อเสนอแนะ',waitNote:'รอสักครู่',
- freshTo:'ข้อมูลถึง {date}',freshOld:' · เก่า {days} วัน',cupsUpdated:'อัปเดต {when}',cupsPullFailed:'ดึงล่าสุดไม่สำเร็จ',cupsTemporary:'ข้อมูลชั่วคราว',todayLabel:'วันนี้ · {date}',allPicked:'ทุกสาขา ({all})',nonePicked:'ยังไม่ได้เลือกสาขา',
+ freshTo:'ข้อมูลถึง {date}',freshOld:' · เก่า {days} วัน',freshLive:'สด · อัปเดต {when} น.',freshPulling:'กำลังดึงบิลล่าสุด…',freshStuck:'ดึงบิลล่าสุดไม่สำเร็จ · ข้อมูลเมื่อ {when} น.',freshLiveTitle:'ดึงบิลจาก CM POS ให้เองทุก {minutes} นาทีขณะเปิดหน้านี้ · มีข้อมูลตั้งแต่ {start}',noSalesYet:'วันนี้ยังไม่มีบิลขาย',noSalesYetNote:'พอสาขาเปิดบิลแรก ยอดจะขึ้นที่หน้านี้เอง',noSales:'ไม่มีบิลขายในช่วงนี้',cupsUpdated:'อัปเดต {when}',cupsPullFailed:'ดึงล่าสุดไม่สำเร็จ',cupsTemporary:'ข้อมูลชั่วคราว',todayLabel:'วันนี้ · {date}',allPicked:'ทุกสาขา ({all})',nonePicked:'ยังไม่ได้เลือกสาขา',
  checkTitle:'ควรตรวจ',habitTitle:'พฤติกรรมการซื้อ',checkStaff:'ส่วนลดพนักงาน',checkReprint:'พิมพ์ใบเสร็จซ้ำ',checkScan:'สแกนรับแต้ม',factTop:'เมนูขายดี',factHour:'ช่วงขายดี',factDay:'วันขายดี',factOption:'ตัวเลือกฮิต',factStamp:'สิทธิ์แต้ม',
  distTitle:'แก้วต่อบิล',filterCount:'{label} {count}',
 });
@@ -547,8 +547,8 @@ Object.assign(CONFIG.messages,{
  uploadsTitle:'ไฟล์ที่นำเข้าแล้ว',uploadsNote:'อัปโหลดช่วงวันที่ซ้ำได้ ระบบจะแทนที่ข้อมูลช่วงนั้นด้วยไฟล์ใหม่ ไม่นับซ้ำ',uploadsEmpty:'ยังไม่มีไฟล์ อัปโหลด Journal เพื่อเริ่มวิเคราะห์',
  uploadRow:'{range} · {count}',uploadBills:'{bills} บิล · {rows} บรรทัด',uploadLines:'{rows} รายการแต้ม',
  uploading:'กำลังนำเข้า {name}…',uploadedJournal:'นำเข้า Journal แล้ว {bills} บิล ({range}){replaced}',uploadedLine:'นำเข้าประวัติแต้ม LINE แล้ว {rows} รายการ ลูกค้า {customers} คน ({range}){replaced}',replacedNote:' · แทนข้อมูลเดิม {count} รายการ',
- crmShop:'สาขา',crmPeriod:'ช่วงเวลา',allShops:'ทุกสาขา',noJournal:'ยังไม่มี Journal',notInSystem:'ไม่อยู่ในระบบรับแต้ม',crmRange:'ข้อมูลยอดขาย {sales} · ลูกค้า LINE {line}',noData:'ไม่มีข้อมูล',
- crmLoading:'กำลังวิเคราะห์ข้อมูล…',crmReady:'อัปเดตการวิเคราะห์แล้ว',crmEmpty:'ยังไม่มีข้อมูลยอดขาย อัปโหลดไฟล์ Journal จาก CM POS ด้านบนเพื่อเริ่มวิเคราะห์',
+ crmShop:'สาขา',crmPeriod:'ช่วงเวลา',allShops:'ทุกสาขา',noJournal:'ยังไม่มียอดขาย',notInSystem:'ไม่อยู่ในระบบรับแต้ม',crmRange:'ข้อมูลยอดขาย {sales} · ลูกค้า LINE {line}',noData:'ไม่มีข้อมูล',
+ crmLoading:'กำลังวิเคราะห์ข้อมูล…',crmReady:'อัปเดตการวิเคราะห์แล้ว',crmEmpty:'ยังไม่มีข้อมูลยอดขาย ระบบจะดึงบิลจาก CM POS ให้เอง หรือนำเข้าไฟล์ Journal ของวันเก่าได้ที่ปุ่มด้านบน',
  kpiBills:'บิลขาย',kpiRevenue:'ยอดขายสุทธิ',kpiAvg:'เฉลี่ยต่อบิล',kpiScan:'บิลที่สแกนรับแต้ม',kpiScanSub:'{claims} ใบ · {points} แต้ม จากระบบสแกน',kpiDays:'{days} วันที่มีขาย',
  baht:'{value} บาท',cups:'{value} แก้ว',billsUnit:'{value} บิล',times:'{value} ครั้ง',daysUnit:'{value} วัน',pointsUnit:'{value} แต้ม',people:'{value} คน',
  insightTop:'เมนูขายดีอันดับ 1',insightTopValue:'{name} · {qty} แก้ว',insightHour:'ช่วงเวลาที่ขายดีที่สุด',insightHourValue:'{hour}:00–{hour}:59 น. · {bills} บิล',insightDay:'วันที่ขายดีที่สุด',insightDayValue:'วัน{day} · {bills} บิล',insightOption:'ตัวเลือกยอดนิยม',insightOptionValue:'{name} · {share} ของตัวเลือกทั้งหมด',insightStaff:'บิลที่ใช้ส่วนลดพนักงาน',insightStaffValue:'{share} ของบิลทั้งหมด ({bills} บิล)',insightReprint:'บิลที่พิมพ์ใบเสร็จซ้ำ',insightReprintValue:'{bills} บิล · ใบพิมพ์ซ้ำอาจถูกนำมาสแกนรับแต้มซ้ำ',insightStamp:'ใช้สิทธิ์บัตรสะสมแต้ม (POS)',insightStampValue:'แก้วฟรี {free} · ลด 50% {half} บิล',
@@ -903,7 +903,7 @@ document.querySelectorAll('[data-per]').forEach(select=>{
 'use strict';
 // CRM workspace, feedback box and image annotation. Shares $, state, api, copy, busy, status,
 // option, localIcon and number from app-main. All copy and settings come from CONFIG.
-const crm={view:'dashboard',tab:'sales',loaded:false,meta:null,generation:0,data:null,attachments:[],annotate:null,inbox:null,inboxFilter:'',images:new Map(),charts:[],resizeFrame:0};
+const crm={view:'dashboard',tab:'sales',loaded:false,meta:null,generation:0,data:null,attachments:[],annotate:null,inbox:null,inboxFilter:'',images:new Map(),charts:[],resizeFrame:0,periods:{},ranges:{},pulling:false,liveTimer:0,shownAt:null};
 const C=CONFIG.crm,F=CONFIG.feedback;
 const percent=new Intl.NumberFormat(CONFIG.locale,{style:'percent',maximumFractionDigits:C.percentDigits});
 const average=new Intl.NumberFormat(CONFIG.locale,{maximumFractionDigits:C.averageDigits});
@@ -930,7 +930,7 @@ function showView(name,focus=true){
  crm.view=name;
  document.querySelectorAll('[data-view]').forEach(section=>section.hidden=section.id!==name);
  markTab();
- if(name==='crm'&&!crm.loaded)crmStart();else if(name==='crm')requestAnimationFrame(drawCharts);
+ if(name==='crm'&&!crm.loaded)crmStart();else if(name==='crm'){requestAnimationFrame(drawCharts);goLive();}
  if(name==='inbox')loadInbox();
  if(name==='people')loadPeople();
  $('person').hidden=$('cups-detail').hidden=true;
@@ -940,12 +940,12 @@ function showView(name,focus=true){
 function showCrmTab(name){
  crm.tab=name;$('crm-title').textContent=C.tabs[name];hideTip();
  document.querySelectorAll('[data-crm-pane]').forEach(pane=>pane.hidden=pane.dataset.crmPane!==name);
- $('crm-shop').hidden=name==='customers';showFreshness();requestAnimationFrame(drawCharts);
+ $('crm-shop').hidden=name==='customers';fillPeriods();showFreshness();requestAnimationFrame(drawCharts);goLive();
 }
 function crmReady(){
  $('views').hidden=false;$('feedback-open').hidden=false;showView('dashboard',false);}
 function crmLock(){
- crm.generation++;crm.loaded=false;crm.meta=null;crm.shopChosen=false;crm.data=null;crm.inbox=null;crm.charts=[];
+ crm.generation++;crm.loaded=false;crm.meta=null;crm.periods={};crm.ranges={};crm.pulling=false;clearTimeout(crm.liveTimer);crm.data=null;crm.inbox=null;crm.charts=[];
  for(const id of ['feedback-dialog','annotate-dialog','image-dialog'])if($(id).open)$(id).close();
  $('views').hidden=true;$('feedback-open').hidden=true;document.querySelectorAll('[data-view]').forEach(section=>section.hidden=true);
  for(const id of ['crm-uploads','crm-sales','crm-customers','crm-match','inbox-list','inbox-filter','crm-shop','crm-period'])$(id).replaceChildren();
@@ -967,43 +967,81 @@ async function loadMeta(){
 }
 function showCrmError(error){if(!state.token)return;$('crm-error-text').textContent=error.message;$('crm-error').hidden=false;}
 function fillFilters(meta){
- const previousShop=$('crm-shop').value,previousPeriod=$('crm-period').value;
+ const previousShop=$('crm-shop').value;
  $('crm-shop').replaceChildren(option('',copy('allShops')),...meta.shops.map(shop=>option(shop.code,shop.code+' · '+shop.name+(shop.has_journal?'':' · '+copy('noJournal'))+(shop.in_system?'':' · '+copy('notInSystem')))));
- const firstWithSales=meta.shops.find(shop=>shop.has_journal);
- $('crm-shop').value=crm.shopChosen&&(previousShop===''||meta.shops.some(shop=>shop.code===previousShop))?previousShop:(firstWithSales?firstWithSales.code:'');
- const ends=[meta.journal.end,meta.line.end].filter(Boolean).sort(),starts=[meta.journal.start,meta.line.start].filter(Boolean).sort();
- const latest=ends[ends.length-1],earliest=starts[0];
- const choices=[option('',C.periods.all)];
+ $('crm-shop').value=meta.shops.some(shop=>shop.code===previousShop)?previousShop:'';
+ fillPeriods();
+}
+// Sales are live, so that page opens on today; LINE points come from a file, so the other pages open on all of it.
+function fillPeriods(){
+ const meta=crm.meta;if(!meta)return;
+ const live=crm.tab!=='customers',part=live?meta.journal:meta.line,today=meta.live.today,previousPeriod=crm.periods[crm.tab]??C.firstPeriod[crm.tab];
+ const latest=live?today:part.end,earliest=part.start||today,back=count=>{const from=new Date(latest+'T00:00:00Z');from.setUTCDate(from.getUTCDate()-count);return from.toISOString().slice(0,10);};
+ const choices=[],add=(key,from,to)=>{const item=option(from?from+'|'+to:'',C.periods[key]);item.dataset.key=key;choices.push(item);};
+ if(live){add('today',today,today);add('yesterday',back(1),back(1));}
  if(latest){
-  for(const [key,days] of Object.entries(C.lastDays)){const from=new Date(latest+'T00:00:00Z');from.setUTCDate(from.getUTCDate()-days+1);choices.push(option(from.toISOString().slice(0,10)+'|'+latest,C.periods[key]));}
+  for(const [key,days] of Object.entries(C.lastDays))add(key,back(days-1),latest);
+  add('all');
   const cursor=new Date(earliest.slice(0,7)+'-01T00:00:00Z'),stop=new Date(latest.slice(0,7)+'-01T00:00:00Z'),months=[];
   while(cursor<=stop){const first=cursor.toISOString().slice(0,10);const next=new Date(cursor);next.setUTCMonth(next.getUTCMonth()+1);const last=new Date(next-1).toISOString().slice(0,10);months.unshift(option(first+'|'+last,monthName.format(new Date(first+'T00:00:00'+CONFIG.offset))));cursor.setUTCMonth(cursor.getUTCMonth()+1);}
   choices.push(...months);
- }
+ }else add('all');
  $('crm-period').replaceChildren(...choices);
- if([...$('crm-period').options].some(item=>item.value===previousPeriod))$('crm-period').value=previousPeriod;
+ const same=choices.find(item=>(item.dataset.key||item.value)===previousPeriod);if(same)$('crm-period').value=same.value;
  showFreshness();
 }
 // How old the data on this page is: sales come from the Journal file, customers from the LINE file.
 function showFreshness(){
  const meta=crm.meta;if(!meta)return;
- const range=part=>part.start?day(part.start)+' – '+day(part.end):copy('noData'),end=(crm.tab==='customers'?meta.line:meta.journal).end,pill=$('crm-range');
+ const pill=$('crm-range');pill.classList.toggle('live',crm.tab==='sales'&&meta.live.ok&&Boolean(meta.live.at));
+ if(crm.tab==='sales'&&(meta.live.at||crm.pulling)){
+  const when=meta.live.at?clockText(meta.live.at):'';
+  pill.textContent=crm.pulling&&!when?copy('freshPulling'):copy(meta.live.ok?'freshLive':'freshStuck',{when});pill.classList.toggle('calm',meta.live.ok);
+  pill.title=copy('freshLiveTitle',{minutes:number.format(meta.live.every/C.secondsPerMinute),start:day(meta.journal.start||meta.live.today)});return;
+ }
+ const range=part=>part.start?day(part.start)+' – '+day(part.end):copy('noData'),end=(crm.tab==='customers'?meta.line:meta.journal).end;
  const today=new Date().toLocaleDateString('en-CA',{timeZone:CONFIG.timezone}),old=end?Math.round((Date.parse(today)-Date.parse(end.slice(0,10)))/864e5):0;
  pill.textContent=end?copy('freshTo',{date:day(end.slice(0,10))})+(old>1?copy('freshOld',{days:number.format(old)}):''):'';pill.classList.toggle('calm',old<=7);
  pill.title=copy('crmRange',{sales:range(meta.journal),line:range(meta.line)});
 }
-function period(){const [start='',end='']=($('crm-period').value||'|').split('|');return {start,end};}
+function clockText(at){return new Date(at*C.msPerSecond).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit',timeZone:CONFIG.timezone});}
+function period(tab){
+ if(tab===crm.tab){const [start='',end='']=($('crm-period').value||'|').split('|');return {start,end};}
+ const kept=crm.ranges[tab];if(kept)return kept;
+ return C.firstPeriod[tab]==='today'?{start:crm.meta.live.today,end:crm.meta.live.today}:{start:'',end:''};
+}
+function keepPeriod(){const pick=$('crm-period').selectedOptions[0];if(!pick)return;crm.periods[crm.tab]=pick.dataset.key||pick.value;crm.ranges[crm.tab]=period(crm.tab);}
+// The sales page is live: while it is on screen it asks for new bills and redraws in place, with no loader.
+function salesOpen(){return Boolean(state.token)&&!document.hidden&&crm.view==='crm'&&crm.tab==='sales'&&crm.loaded;}
+async function goLive(){
+ clearTimeout(crm.liveTimer);if(!salesOpen()||crm.pulling)return;
+ const token=state.token,before=crm.meta.live.today;crm.pulling=true;showFreshness();
+ try{
+  const live=await (await api('/crm/live',{method:'POST'})).json();if(state.token!==token||!crm.meta)return;
+  const fresh=live.at!==crm.meta.live.at||crm.shownAt!==live.at;crm.meta.live=live;
+  if(before!==live.today){crm.ranges={};fillPeriods();}
+  if(fresh&&salesOpen()&&!state.busy)await redrawSales(live.at);
+ }catch{if(crm.meta)crm.meta.live.ok=false;}
+ finally{crm.pulling=false;if(state.token===token){showFreshness();if(salesOpen())crm.liveTimer=setTimeout(goLive,(crm.meta.live.every+1)*C.msPerSecond);}}
+}
+async function redrawSales(at){
+ const generation=crm.generation,{start,end}=period('sales'),shop=$('crm-shop').value;
+ const overview=await (await api('/crm/overview?'+new URLSearchParams({shop,start,end}))).json();
+ if(generation!==crm.generation||!salesOpen()||!crm.data)return;
+ crm.data.overview=overview;crm.shownAt=at;const open=[...document.querySelectorAll('#crm-sales details')].map(box=>box.open);
+ hideTip();crm.charts=crm.charts.filter(chart=>!$('crm-sales').contains(chart.host));renderSales(overview);
+ document.querySelectorAll('#crm-sales details').forEach((box,index)=>{box.open=open[index]||false;});requestAnimationFrame(drawCharts);
+}
 async function loadCrm(){
  if(!state.token||state.busy||!crm.meta)return;
- const generation=++crm.generation,{start,end}=period(),shop=$('crm-shop').value;
+ const generation=++crm.generation,sales=period('sales'),people=period('customers'),checks=period('match'),shop=$('crm-shop').value,at=crm.meta.live.at;
  busy(true);$('crm-error').hidden=true;$('crm').setAttribute('aria-busy','true');const ready=wait('waitCrm',{wait:900});
  try{
-  const scoped=new URLSearchParams({shop,start,end}),dated=new URLSearchParams({start,end});
-  const [overview,customers,match]=await Promise.all([api('/crm/overview?'+scoped),api('/crm/customers?'+dated),api('/crm/reconcile?'+scoped)].map(request=>request.then(response=>response.json())));
+  const [overview,customers,match]=await Promise.all([api('/crm/overview?'+new URLSearchParams({shop,...sales})),api('/crm/customers?'+new URLSearchParams(people)),api('/crm/reconcile?'+new URLSearchParams({shop,...checks}))].map(request=>request.then(response=>response.json())));
   if(generation!==crm.generation||!state.token)return;
-  crm.data={overview,customers,match};renderCrm();
+  crm.data={overview,customers,match};crm.shownAt=at;renderCrm();
  }catch(error){if(generation===crm.generation)showCrmError(error);}
- finally{busy(false);$('crm').removeAttribute('aria-busy');ready();}
+ finally{busy(false);$('crm').removeAttribute('aria-busy');ready();goLive();}
 }
 
 // ── Uploads ────────────────────────────────────────────────────────────────
@@ -1102,6 +1140,7 @@ function renderCrm(){
 }
 function renderSales(data){
  if(data.empty){$('crm-sales').replaceChildren(blank(copy('crmEmpty')));return;}
+ if(!data.kpi.bills){const now=data.start===crm.meta.live.today;$('crm-sales').replaceChildren(blank(copy(now?'noSalesYet':'noSales'),now?copy('noSalesYetNote'):''));return;}
  const k=data.kpi,l=data.loyalty,strong=text=>node('strong',{text});
  const third=(value,label)=>node('div',{},strong(value),node('span',{text:label}));
  const check=(label,share,detail)=>node('div',{},node('p',{},node('span',{text:label}),node('span',{},strong(percent.format(share)),' · '+detail)),node('div',{class:'meter'},node('i',{style:'--w:'+Math.min(100,share*100)+'%'})));
@@ -1109,7 +1148,7 @@ function renderSales(data){
  const billsText=count=>copy('billsUnit',{value:number.format(count)}),facts=[];
  const top=data.top_items[0];if(top)facts.push(fact(copy('factTop'),strong(top.name),' · '+copy('cups',{value:number.format(top.qty)})));
  const hour=[...data.hourly].sort((a,b)=>b.bills-a.bills)[0];if(hour?.bills){const at=String(hour.hour).padStart(2,'0');facts.push(fact(copy('factHour'),strong(at+':00–'+at+':59 น.'),' · '+billsText(hour.bills)));}
- const weekday=[...data.weekday].sort((a,b)=>b.bills-a.bills)[0];if(weekday?.bills)facts.push(fact(copy('factDay'),strong('วัน'+C.weekdays[weekday.weekday]),' · '+billsText(weekday.bills)));
+ const weekday=[...data.weekday].sort((a,b)=>b.bills-a.bills)[0];if(k.days>1&&weekday?.bills)facts.push(fact(copy('factDay'),strong('วัน'+C.weekdays[weekday.weekday]),' · '+billsText(weekday.bills)));
  const optionTotal=data.options.reduce((sum,row)=>sum+row.qty,0);if(data.options[0])facts.push(fact(copy('factOption'),strong(data.options[0].name),' · '+percent.format(data.options[0].qty/optionTotal)));
  if(k.stamp_free||k.stamp_half)facts.push(fact(copy('factStamp'),'แก้วฟรี ',strong(number.format(k.stamp_free)),' · ลด 50% ',strong(number.format(k.stamp_half)),' บิล'));
  const summary=node('div',{class:'trio'},
@@ -1119,17 +1158,17 @@ function renderSales(data){
   node('section',{class:'panel'},node('h2',{text:copy('habitTitle')}),node('dl',{class:'facts'},...facts)));
  const daily=node('div',{class:'chart'}),hourly=node('div',{class:'chart'}),weekly=node('div',{class:'chart'});
  const grid=node('div',{class:'crm-grid'},
-  card(copy('chartDaily'),copy('chartDailyNote'),[daily,tableView(data.daily.map(row=>[day(row.day),baht(row.revenue)+' · '+copy('billsUnit',{value:number.format(row.bills)})]))],true),
+  k.days<2?null:card(copy('chartDaily'),copy('chartDailyNote'),[daily,tableView(data.daily.map(row=>[day(row.day),baht(row.revenue)+' · '+copy('billsUnit',{value:number.format(row.bills)})]))],true),
   card(copy('chartHourly'),copy('chartHourlyNote'),[hourly,tableView(data.hourly.filter(row=>row.bills).map(row=>[copy('hourLabel',{hour:String(row.hour).padStart(2,'0')}),copy('billsUnit',{value:number.format(row.bills)})+(row.top_item?' · '+row.top_item:'')]))]),
-  card(copy('chartWeekday'),'',[weekly,tableView(data.weekday.map(row=>[C.weekdays[row.weekday],copy('billsUnit',{value:number.format(row.bills)})+' · '+baht(row.revenue)]))]),
+  k.days<2?null:card(copy('chartWeekday'),'',[weekly,tableView(data.weekday.map(row=>[C.weekdays[row.weekday],copy('billsUnit',{value:number.format(row.bills)})+' · '+baht(row.revenue)]))]),
   card(copy('chartTop'),copy('chartTopNote'),barList(data.top_items,{label:row=>row.name,value:row=>row.qty,format:value=>number.format(value),sub:row=>baht(row.revenue)+' · '+copy('billsUnit',{value:number.format(row.bills)}),tip:row=>[copy('cups',{value:number.format(row.qty)}),row.name,baht(row.revenue)]})),
   card(copy('chartOptions'),copy('chartOptionsNote'),barList(data.options,{label:row=>row.name,value:row=>row.qty,format:value=>number.format(value),sub:row=>percent.format(row.qty/(optionTotal||1))})),
   card(copy('chartDiscounts'),copy('chartDiscountsNote'),barList(data.discounts,{label:row=>row.name,value:row=>row.bills,format:value=>copy('billsUnit',{value:number.format(value)}),sub:row=>baht(row.amount)})),
   card(copy('chartPayments'),'',[barList(data.payments,{label:row=>row.name,value:row=>row.bills,format:value=>copy('billsUnit',{value:number.format(value)}),sub:row=>baht(row.amount)+' · '+percent.format(row.bills/k.bills)}),node('h2',{text:copy('chartModes'),style:'margin:28px 0 12px'}),barList(data.sale_modes,{label:row=>row.name||copy('dash'),value:row=>row.bills,format:value=>copy('billsUnit',{value:number.format(value)}),sub:row=>baht(row.amount)})]));
  $('crm-sales').replaceChildren(summary,grid);
- columnChart(daily,data.daily,{title:copy('chartDaily'),value:row=>row.revenue,label:row=>day(row.day).replace(/\s\d+$/,''),short:value=>compact.format(value),tip:row=>[baht(row.revenue),day(row.day),copy('billsUnit',{value:number.format(row.bills)})]});
+ if(k.days>1)columnChart(daily,data.daily,{title:copy('chartDaily'),value:row=>row.revenue,label:row=>day(row.day).replace(/\s\d+$/,''),short:value=>compact.format(value),tip:row=>[baht(row.revenue),day(row.day),copy('billsUnit',{value:number.format(row.bills)})]});
  columnChart(hourly,data.hourly,{title:copy('chartHourly'),value:row=>row.bills,label:row=>String(row.hour).padStart(2,'0'),short:value=>number.format(value),tip:row=>[copy('billsUnit',{value:number.format(row.bills)}),copy('hourLabel',{hour:String(row.hour).padStart(2,'0')})+' · '+baht(row.revenue),row.top_item?copy('tipTopItem',{name:row.top_item}):'']});
- columnChart(weekly,data.weekday,{title:copy('chartWeekday'),value:row=>row.bills,label:row=>C.weekdays[row.weekday],short:value=>number.format(value),tip:row=>[copy('billsUnit',{value:number.format(row.bills)}),C.weekdays[row.weekday],baht(row.revenue)]});
+ if(k.days>1)columnChart(weekly,data.weekday,{title:copy('chartWeekday'),value:row=>row.bills,label:row=>C.weekdays[row.weekday],short:value=>number.format(value),tip:row=>[copy('billsUnit',{value:number.format(row.bills)}),C.weekdays[row.weekday],baht(row.revenue)]});
 }
 // Friendly empty state with the cup, used by every list.
 function blank(title,note){const box=node('div',{class:'blank paper'});box.innerHTML=$('happy-cup').innerHTML;box.append(node('h2',{text:title}));if(note)box.append(node('p',{text:note}));return box;}
@@ -1316,7 +1355,8 @@ $('annotate-cancel').addEventListener('click',()=>$('annotate-dialog').close());
 $('annotate-dialog').addEventListener('close',()=>{crm.annotate=null;});
 
 // ── Wiring ─────────────────────────────────────────────────────────────────
-$('crm-shop').addEventListener('change',()=>{crm.shopChosen=true;loadCrm();});$('crm-period').addEventListener('change',loadCrm);
+$('crm-shop').addEventListener('change',loadCrm);$('crm-period').addEventListener('change',()=>{keepPeriod();loadCrm();});
+document.addEventListener('visibilitychange',goLive);
 $('crm-filters').addEventListener('submit',event=>{event.preventDefault();loadCrm();});
 $('crm-retry').addEventListener('click',()=>crm.meta?loadCrm():crmStart());$('inbox-retry').addEventListener('click',loadInbox);
 $('crm-pick').addEventListener('click',()=>$('crm-file').click());
