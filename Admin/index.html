@@ -194,7 +194,10 @@ fieldset{min-width:0;margin:0;padding:0;border:0}legend{padding:0;margin-bottom:
 .people .who{min-width:0;flex:1;display:flex;flex-direction:column;overflow-wrap:anywhere}.people strong{font-size:16px;font-weight:600}.people small{font-size:13px;color:var(--soft)}
 .person-top{display:flex;align-items:center;gap:18px}.person-top .facts{flex:1;min-width:0;margin:0}.person-top .facts div{padding:4px 0}.person-top dd{margin:0;overflow-wrap:anywhere}
 .timeline h3{margin:24px 0 8px;font-size:15px}.timeline li{padding:12px 0;display:flex;align-items:flex-start;gap:14px;border-top:1px solid var(--line)}.timeline time{flex:none;width:52px;color:var(--soft);font-variant-numeric:tabular-nums}.timeline div{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}.timeline strong{font-weight:600}.timeline small{font-size:13px;color:var(--soft)}
-.table-scroll .profile-open,.table-scroll .profile-open:hover:not(:disabled){max-width:100%;padding:0;justify-content:flex-start;border:0;background:none;color:var(--ink);font-weight:400;text-align:left;white-space:normal}@media(min-width:701px){.table-scroll .profile-open{height:28px}}.profile-open .profile-name{text-decoration:underline;text-underline-offset:3px}#person{gap:0}.timeline .chip:not(.warning){background:var(--card)}
+.table-scroll .profile-open,.table-scroll .profile-open:hover:not(:disabled){max-width:100%;padding:0;justify-content:flex-start;border:0;background:none;color:var(--ink);font-weight:400;text-align:left;white-space:normal}@media(min-width:701px){.table-scroll .profile-open{height:28px}}.profile-open .profile-name{text-decoration:underline;text-underline-offset:3px}#person{gap:0}
+.table-scroll .bill-link,.bill-link,.table-scroll .bill-link:hover:not(:disabled),.bill-link:hover:not(:disabled){position:relative;z-index:1;height:auto;min-height:28px;padding:0;border:0;background:none;color:var(--ink);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.receipt{padding:20px;border-radius:20px;background:var(--card)}.receipt li{padding:5px 0;display:flex;justify-content:space-between;gap:16px}.receipt li>:first-child{min-width:0;overflow-wrap:anywhere}.receipt li>:last-child:not(:first-child){flex:none;font-variant-numeric:tabular-nums}.receipt .sub{padding:0 0 4px 14px;font-size:13px;color:var(--soft)}.receipt .cut{color:var(--bad)}.receipt .sum{margin-top:8px;padding-top:12px;border-top:1px solid var(--line);font-size:18px;font-weight:600}.receipt .soft{color:var(--soft)}
+#cups-detail{gap:0}#cups-detail-body{display:flex;flex-direction:column;gap:20px}#cups-detail-body summary{padding:8px 0;font-weight:600;cursor:pointer}.timeline .chip:not(.warning){background:var(--card)}
 /* ---------- feedback ---------- */
 .kind-buttons{width:100%;max-width:840px;margin-top:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:16px}.kind-buttons button{height:auto;padding:18px 20px;flex-direction:column;align-items:flex-start;gap:4px;border-color:var(--field);border-radius:16px;background:var(--card);color:var(--ink);font-weight:400;white-space:normal;text-align:left}.kind-buttons button:hover:not(:disabled){background:#fff}.kind-buttons strong{font-size:16px;font-weight:600}
 .inbox-list{display:grid;gap:12px}.fb-card{padding:20px 24px;display:grid;gap:10px;border-radius:24px;background:#fff}.fb-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.fb-head h2{flex:1 1 200px}.fb-status{margin:0;display:flex;align-items:center;gap:8px}.fb-detail{white-space:pre-wrap;overflow-wrap:anywhere}.fb-meta{font-size:13px;color:var(--soft)}
@@ -240,6 +243,7 @@ main{padding:4px 12px calc(112px + var(--b))}main>section{gap:16px}.paper,.panel
 .table-scroll td.lead{font-weight:600}.table-scroll td.wide,.table-scroll td.cups-why{grid-column:1/-1}.table-scroll td.wide::before,.table-scroll td.pick::before{display:none}.table-scroll td.wide>.cups-name{font-size:16px;font-weight:600}.table-scroll td.pick{width:auto}.table-scroll td.wide .cups-actions button{flex:1}.table-scroll button{height:44px}.table-scroll .chip{white-space:normal}.table-scroll:not(.cards) .chip:not(.warning){background:#fff}input[type=checkbox]{width:24px;height:24px}
 .table-scroll thead:has(.pick-all){display:block}.table-scroll thead:has(.pick-all) th:not(.pick-all){display:none}.table-scroll th.pick-all{width:auto;padding:0 4px 10px;position:static;display:flex;align-items:center;gap:10px;background:none}.table-scroll th.pick-all::after{content:attr(data-label)}
 .bill-cards tbody tr,.bill-cards tbody tr:hover{grid-template-columns:auto auto 1fr auto;padding:18px}.drawer{padding-inline:16px}.drawer>.row{margin-inline:-16px;padding-inline:16px}.kind-options{grid-template-columns:minmax(0,1fr)}
+.table-scroll .bill-link,.bill-link,.table-scroll .bill-link:hover:not(:disabled),.bill-link:hover:not(:disabled){min-height:44px;min-width:44px;justify-content:flex-start}
 calendar-month::part(button){height:44px;block-size:44px}#date-calendar::part(button){height:44px}#status{bottom:calc(92px + var(--b))}.big{font-size:38px}.cups-block{padding:0}
 }
 @media(max-width:389px){.segments button{padding:0 6px;font-size:13px}}
@@ -322,7 +326,6 @@ calendar-month::part(button){height:44px;block-size:44px}#date-calendar::part(bu
    <div class="row apart list-head"><h2 id="cups-bills-title">บิล</h2><div class="row"><div id="cups-bill-show" class="filter-chips" role="group" aria-label="กรองบิล"></div><div class="per"><span id="cups-count" role="status"></span><select id="cups-per" data-per aria-label="จำนวนรายการที่แสดง"></select></div></div></div>
    <div id="cups-bill-table" class="list-body"></div>
   </section>
-  <section class="drawer" id="cups-detail" hidden role="dialog" aria-labelledby="cups-detail-title"><div class="row apart"><div><h2 id="cups-detail-title" tabindex="-1"></h2><p class="panel-note" id="cups-detail-note"></p></div><button type="button" class="secondary" id="cups-detail-close" data-copy="close"></button></div><div id="cups-detail-body"></div></section>
  </div>
  <div id="cups-pane-items" class="stack" data-cups-pane hidden>
   <form id="cups-item-filters" class="panel fields" novalidate>
@@ -366,6 +369,13 @@ calendar-month::part(button){height:44px;block-size:44px}#date-calendar::part(bu
   </section>
   <section class="panel"><h2 data-copy="cupsLogTitle"></h2><p class="panel-note" id="cups-log-note"></p><div id="cups-log-table"></div></section>
  </div>
+ <div id="cups-pane-perks" class="stack" data-cups-pane hidden>
+  <form class="fields" id="perks-filters" novalidate><div><label for="perks-days" data-copy="perksRange"></label><select id="perks-days"></select></div><div><label for="perks-shop" data-copy="cupsShops"></label><select id="perks-shop"></select></div></form>
+  <div id="perks-kpis" class="metrics"></div>
+  <section class="paper" aria-labelledby="perks-title"><div class="row apart list-head"><h2 id="perks-title" data-copy="perksListTitle"></h2><div class="per"><span id="perks-count" role="status"></span><select id="perks-per" data-per aria-label="จำนวนรายการที่แสดง"></select></div></div>
+   <div class="list-body"><p class="panel-note" id="perks-note" style="margin-bottom:14px"></p><div id="perks-table"></div></div></section>
+  <section class="paper" aria-labelledby="perks-shops-title"><div class="row list-head"><h2 id="perks-shops-title" data-copy="perksShopTitle"></h2></div><div class="list-body" id="perks-shops"></div></section>
+ </div>
  <div id="cups-pane-requests" class="stack" data-cups-pane hidden>
   <form id="cups-req-filters" class="fields" novalidate>
    <div><label for="cups-editor" data-copy="cupsEditor"></label><input id="cups-editor" type="text" autocomplete="name" data-copy-placeholder="cupsEditorHint"></div>
@@ -394,6 +404,7 @@ calendar-month::part(button){height:44px;block-size:44px}#date-calendar::part(bu
  <section class="paper blank" id="people-empty" hidden><h2 id="people-empty-title"></h2><p id="people-empty-note"></p></section>
 </section>
 <section class="drawer" id="person" hidden role="dialog" aria-labelledby="person-title"><div class="row apart"><h2 id="person-title" tabindex="-1"></h2><button type="button" class="secondary" id="person-close" data-copy="close"></button></div><div id="person-body"></div></section>
+<section class="drawer" id="cups-detail" hidden role="dialog" aria-labelledby="cups-detail-title"><div class="row apart"><div><h2 id="cups-detail-title" tabindex="-1"></h2><p class="panel-note" id="cups-detail-note"></p></div><button type="button" class="secondary" id="cups-detail-close" data-copy="close"></button></div><div id="cups-detail-body"></div></section>
 <section id="inbox" data-view hidden aria-labelledby="inbox-title">
  <div class="row apart"><h1 tabindex="-1" id="inbox-title" data-copy="inboxTitle"></h1><button type="button" id="inbox-new" aria-haspopup="dialog" aria-controls="feedback-dialog" hidden>เขียนข้อเสนอแนะ</button></div>
  <div class="row apart"><div class="filter-chips" id="inbox-filter" role="group" aria-label="กรองตามสถานะ"></div><div class="per"><span id="inbox-count" role="status"></span><select id="inbox-per" data-per aria-label="จำนวนรายการที่แสดง"></select></div></div>
@@ -515,7 +526,7 @@ CONFIG.feedback={
 // Menu of each workspace: the first group is daily work, the second is set-up.
 // Top menu by job, not by data source. Every entry is section:page; showView() opens the section.
 CONFIG.menu={bills:[['dashboard:claims','cups:bills','cups:requests'],['dashboard:attempts','dashboard:duplicates','people:people']],
- analysis:[['crm:sales','crm:customers','crm:match']],
+ analysis:[['crm:sales','cups:perks','crm:customers','crm:match']],
  setup:[['cups:items','cups:expiry','cups:shops'],['dashboard:shops','dashboard:rules','dashboard:tiers'],['inbox:inbox']]};
 CONFIG.ranges={today:0,yesterday:1,week:6,month:29};
 CONFIG.lists={key:'beanhound.admin.per',first:'5',choices:['5','10','15','20','30','50','100','all']};
@@ -557,11 +568,12 @@ Object.assign(CONFIG.messages,{
  annotateTitle:'วาด วง หรือชี้จุดบนรูป',annotateSave:'บันทึกรูป',annotateUndo:'ย้อนกลับ',annotateClear:'ล้างที่วาด',annotateColor:'สี {color}',imageTitle:'รูปที่แนบ',attachmentAlt:'รูปแนบที่ {n}',
 });
 CONFIG.cups={
- tabs:{bills:'บิลรายวัน',requests:'คำขอจากลูกค้า',items:'ตั้งค่าแก้ว',expiry:'วันหมดอายุ',shops:'สาขาและการดึงข้อมูล'},
+ tabs:{bills:'บิลรายวัน',requests:'คำขอจากลูกค้า',perks:'การใช้สิทธิ์สแตมป์',items:'ตั้งค่าแก้ว',expiry:'วันหมดอายุ',shops:'สาขาและการดึงข้อมูล'},
  billFilters:{all:'ทั้งหมด',zero:'0 แก้ว',new:'ไอเท็มใหม่'},
  scopes:{sold:'ขายใน 30 วันล่าสุด',all:'ทุกรายการใน CM POS'},
  states:{all:'ทั้งหมด',review:'ควรตรวจ',new:'ไอเท็มใหม่',unset:'ยังไม่ได้ตั้ง (ใช้ค่าเริ่ม)',count:'นับเป็นแก้ว',nocount:'ไม่นับ'},
  sources:{admin:'Admin ตั้ง',default:'ค่าเริ่มจากแผนก',unknown:'ไอเท็มใหม่'},
+ perks:{half:'ลด 50%',free:'แก้วฟรี'},perkDays:{1:'วันนี้',7:'7 วันล่าสุด',30:'30 วันล่าสุด',90:'90 วันล่าสุด'},perkDaysFirst:30,
  kinds:{item:'สินค้า',option:'ตัวเลือก',free:'ของฟรี (VF)'},
  pulls:{realtime:'Real Time',closed:'ปิดวัน',items:'รายการสินค้า'},
  triggers:{cron:'อัตโนมัติ',admin:'กดจากหน้านี้',test:'ทดสอบ'},
@@ -600,6 +612,11 @@ Object.assign(CONFIG.messages,{
  cupsRulesTitle:'กติกาการนับ',cupsCountFree:'นับแก้วฟรี (VF) จากโปร/แลกแต้มเป็นแก้วด้วย',cupsRulesNote:'นับเฉพาะสินค้าชนิดภาษี V, VC, VS (ส่วนลดพนักงาน), Vm · ตัวเลือกในแก้ว เช่น เมล็ด/นม ไม่นับ · เปลี่ยนแล้วมีผลกับทุกบิลทันที',
  cupsRuleSaved:'บันทึกกติกาแล้ว',
  cupsTabRequests:'คำขอจากลูกค้า',
+ billSee:'ดูรายละเอียดบิล {bill}',billWait:'กำลังเปิดบิล',billWaitNote:'ถ้ายังไม่มีบิลวันนั้น ระบบจะดึงจาก CM Web Report ให้',
+ billTotal:'ยอดสุทธิ',billPaid:'จ่ายด้วย',billChange:'เงินทอน',billReprint:'พิมพ์ใบเสร็จซ้ำ',billNoExtras:'บิลนี้ยังไม่มีข้อมูลส่วนลดและวิธีจ่าย',billCounting:'การนับแก้วทีละบรรทัด',billScannedBy:'คนที่สแกน',billNotScanned:'ยังไม่มีใครสแกน',
+ perksRange:'ช่วงเวลา',perksListTitle:'รายการที่ใช้สิทธิ์',perksShopTitle:'แยกตามสาขา',perksUses:'{n} ครั้ง',perksAmount:'ลดไป {value}',perksBoth:'ส่วนลดรวม',
+ perksNote:'อ่านจากบิลใน CM POS ตั้งแต่ {since} ถึง {until} · เห็นชื่อลูกค้าเฉพาะบิลที่สแกนรับแต้มด้วย',perksNone:'ไม่มีการใช้สิทธิ์ในช่วงนี้',
+ colPerk:'สิทธิ์',colMenu:'เมนู',colDiscount:'ส่วนลด',colScanner:'ลูกค้า LINE',colAll:'รวม',
  cupsPointsTitle:'ให้แต้มตามแก้ว (ขั้นที่ 2)',cupsPointsNote:'สาขาที่ติ๊กจะให้แต้ม 1 แก้ว = 1 แต้ม ทันทีที่ลูกค้าสแกน (การ์ดละไม่เกิน 10 แต้ม เพดาน 20 แก้วต่อบิล) · สาขาที่ไม่ติ๊กใช้แต้มตามยอดเงินแบบเดิม · ยกเลิกติ๊กเพื่อกลับแบบเดิมได้ทันที',
  staffTitle:'พนักงานที่เข้าหน้า Staff ได้',staffNote:'พนักงานเข้าหน้า /Staff/ ด้วยรหัสสาขา เลขพนักงาน และ PIN 6 หลักที่ตั้งเองตอนเข้าครั้งแรก ดูบิลของสาขาตัวเองได้อย่างเดียว',
  staffShop:'สาขา',staffAll:'ทุกสาขา (เฉพาะ IT / สำนักงานใหญ่)',staffNew:'เพิ่มพนักงาน (บรรทัดละ 1 คน)',staffNewHint:'เลขพนักงาน เว้นวรรค ชื่อ\nวางจาก Excel ได้',staffAdd:'เพิ่มรายชื่อ',
@@ -742,7 +759,7 @@ function render(data){
  // The row number counts rows as shown, continuing across pages; it has no database column to sort.
  const first=(data.page-1)*(data.page_size||0);
  for(const key of columns){const th=document.createElement('th');th.scope='col';if(key===CONFIG.rowNumber){th.className='row-number';th.textContent=CONFIG.columns[key];head.append(th);continue;}const button=document.createElement('button');button.type='button';button.className='sort-button';button.dataset.sort=key;const label=CONFIG.columns[key]||copy('unknownColumn');button.textContent=label;const active=state.sort===key;const next=active&&state.direction==='asc'?'desc':'asc';button.setAttribute('aria-label',copy('sortHint',{column:label,direction:copy(next)}));th.setAttribute('aria-sort',active?CONFIG.sortDirections[state.direction]:'none');const arrow=localIcon(CONFIG.sortIcons[active?state.direction:'none'],'icon sort-arrow');button.append(arrow);button.addEventListener('click',()=>{if(state.busy)return;state.sort=key;state.direction=next;state.page=1;load().then(()=>{Array.from(document.querySelectorAll('.sort-button')).find(el=>el.dataset.sort===key)?.focus({preventScroll:true});});});th.append(button);head.append(th);}$('thead').append(head);
- for(const [index,row] of data.rows.entries()){const tr=document.createElement('tr');for(const key of columns){const td=document.createElement('td');td.dataset.label=CONFIG.columns[key]||copy('unknownColumn');if(key===CONFIG.rowNumber){const content=document.createElement('div');content.className='cell-value cell-short';content.textContent=number.format(first+index+1);td.className='number row-index';td.append(content);tr.append(td);continue;}if(key==='line_user_id'){renderProfile(td,row);tr.append(td);continue;}if(key==='user_agent'){renderDevice(td,row[key]);tr.append(td);continue;}const value=fieldValue(key,row[key],row);const content=document.createElement('div');content.className='cell-value';content.textContent=value;
+ for(const [index,row] of data.rows.entries()){const tr=document.createElement('tr');for(const key of columns){const td=document.createElement('td');td.dataset.label=CONFIG.columns[key]||copy('unknownColumn');if(key===CONFIG.rowNumber){const content=document.createElement('div');content.className='cell-value cell-short';content.textContent=number.format(first+index+1);td.className='number row-index';td.append(content);tr.append(td);continue;}if(key==='line_user_id'){renderProfile(td,row);tr.append(td);continue;}if(key==='user_agent'){renderDevice(td,row[key]);tr.append(td);continue;}if(key==='bill_no'&&row.shop_code&&row.bill_date&&row.bill_no){td.className='lead';td.append(billLink(row));tr.append(td);continue;}const value=fieldValue(key,row[key],row);const content=document.createElement('div');content.className='cell-value';content.textContent=value;
 if(value.length>CONFIG.cellPreviewChars||value.includes('\n')){const detail=document.createElement('details'),summary=document.createElement('summary');detail.className='cell-detail';summary.textContent=copy('detail');const preview=document.createElement('div');preview.className='cell-value';preview.textContent=value.slice(0,CONFIG.cellPreviewChars)+copy('ellipsis');td.append(preview);detail.append(summary,content);detail.addEventListener('toggle',()=>{preview.hidden=detail.open;summary.textContent=copy(detail.open?'collapse':'detail');});td.append(detail);}else{content.classList.add('cell-short');td.append(content);}if(CONFIG.numeric.includes(key))td.className='number';if(key==='bill_no')td.classList.add('lead');tr.append(td);}$('tbody').append(tr);}
  refreshMore();
 
@@ -916,7 +933,7 @@ function showView(name,focus=true){
  if(name==='crm'&&!crm.loaded)crmStart();else if(name==='crm')requestAnimationFrame(drawCharts);
  if(name==='inbox')loadInbox();
  if(name==='people')loadPeople();
- $('person').hidden=true;
+ $('person').hidden=$('cups-detail').hidden=true;
  if(name==='cups'&&!cup.loaded)cupsStart();
  if(focus)$(name==='dashboard'?'report-title':name+'-title')?.focus();
 }
@@ -1153,7 +1170,7 @@ function renderMatch(data){
  const chips=node('div',{class:'chips'},...Object.keys(C.statuses).filter(key=>data.counts[key]).map(key=>statusChip(key,data.counts[key])));
  const rows=[...data.rows].reverse();
  const columns=[[copy('colRow'),(row,index)=>number.format(index+1),true,'row-index'],
-  [copy('colShop'),row=>row.shop_code],[copy('colBill'),row=>row.bill_no+' · '+day(row.bill_date)],
+  [copy('colShop'),row=>row.shop_code],[copy('colBill'),row=>node('span',{},billLink(row),' · '+day(row.bill_date))],
   [copy('colAmount'),row=>baht(row.amount),true],[copy('colPos'),row=>row.pos_total===null?null:baht(row.pos_total),true],
   [copy('colOurPoints'),row=>number.format(row.points),true],[copy('colLinePoints'),row=>row.line_points===null?null:number.format(row.line_points),true],
   [copy('colClicked'),row=>row.clicked_at?moment(row.clicked_at):null],[copy('colLineAt'),row=>row.line_at?moment(row.line_at):null],
@@ -1334,8 +1351,8 @@ const cupStateKeys=Object.keys(CU.states);
 
 const tableName=name=>copy('cupsTableOf',{name});
 function cupsReset(){
- cup.generation++;cup.loaded=false;cup.meta=null;cup.bills=null;cup.items=null;cup.picked.clear();cup.detail=null;cup.show='all';clearTimeout(cup.timer);
- for(const id of ['cups-shop-boxes','cups-kpis','cups-bill-table','cups-detail-body','cups-item-table','cups-shop-table','cups-log-table','cups-dept','cups-item-shop','cups-scope','cups-state'])$(id).replaceChildren();
+ cup.generation++;cup.loaded=false;cup.meta=null;cup.perks=null;cup.trigger=null;cup.bills=null;cup.items=null;cup.picked.clear();cup.detail=null;cup.show='all';clearTimeout(cup.timer);
+ for(const id of ['cups-shop-boxes','cups-kpis','cups-bill-table','cups-detail-body','cups-item-table','cups-shop-table','cups-log-table','cups-dept','cups-item-shop','cups-scope','cups-state','perks-kpis','perks-table','perks-shops','perks-shop'])$(id).replaceChildren();
  for(const id of ['cups-last','cups-bills-note','cups-items-note','cups-log-note','cups-picked'])$(id).textContent='';
  $('cups-detail').hidden=true;$('cups-error').hidden=true;
  cup.staff=[];for(const id of ['staff-shop','staff-table'])$(id).replaceChildren();for(const id of ['staff-state','staff-test'])$(id).textContent='';$('staff-new').value='';
@@ -1351,7 +1368,7 @@ async function cupsStart(){
  try{
   await cupsMeta();if(generation!==cup.generation)return;
   cup.loaded=true;fillCupFilters();await loadCupBills();
-  await loadCupRequests();if(cup.tab==='items'&&!cup.items)await loadCupItems();
+  await loadCupRequests();if(cup.tab==='items'&&!cup.items)await loadCupItems();if(cup.tab==='perks')await loadPerks();
  }catch(error){cupsError(error);}
  finally{ready();}
 }
@@ -1404,6 +1421,7 @@ function fillCupFilters(){
  $('cups-shop-boxes').replaceChildren(...enabledShops().map(shop=>node('label',{class:'cups-check'},node('input',{type:'checkbox',value:shop.shop_code,checked:true}),node('span',{text:shop.shop_code+' '+shop.shop_name.replace(/^[A-Z0-9]+-/,'')}))));
  $('cups-scope').replaceChildren(...Object.entries(CU.scopes).map(([key,label])=>option(key,label)));
  $('cups-item-shop').replaceChildren(option('',copy('cupsAllShops')),...enabledShops().map(shop=>option(shop.shop_code,shop.shop_code+' '+shop.shop_name)));
+ $('perks-shop').replaceChildren(...[...$('cups-item-shop').options].map(item=>option(item.value,item.textContent)));
  $('cups-dept').replaceChildren(option('',copy('cupsAllDepts')));
  $('cups-state').replaceChildren(...cupStateKeys.map(key=>option(key,CU.states[key])));
 }
@@ -1451,13 +1469,28 @@ function renderCupBills(){
   [copy('colOpen'),row=>node('button',{type:'button',class:'secondary',text:copy('cupsOpen'),onclick:()=>openCupBill(row)}),false,'opens'],
  ],rows,tableName(copy('cupsBillsTitle'))),'bill-cards'));
 }
-async function openCupBill(row){
+// Every bill number in the Admin opens the same drawer. A bill that is not stored yet is pulled by the server, which takes some seconds.
+function billLink(row){return node('button',{type:'button',class:'bill-link',title:copy('billSee',{bill:row.bill_no}),text:row.bill_no,onclick:event=>openCupBill(row,event.currentTarget)});}
+async function openCupBill(row,trigger){
+ const opening=cup.opening=(cup.opening||0)+1,ready=wait('billWait',{wait:900},copy('billWaitNote'));
  try{
-  const bill=await cupsJson('/bill?'+new URLSearchParams({shop:row.shop_code,date:cup.bills.date,no:row.bill_no,time:row.bill_time}));
-  cup.detail=row;renderCupBill(bill);
- }catch(error){status(error.message,true);}
+  const bill=await cupsJson('/bill?'+new URLSearchParams({shop:row.shop_code,date:String(row.bill_date||cup.bills.date).slice(0,10),no:row.bill_no,time:row.bill_time||''}));
+  if(opening!==cup.opening||!state.token)return;
+  if(trigger)cup.trigger=trigger;
+  cup.detail={shop_code:bill.shop_code,bill_date:bill.bill_date,bill_no:bill.bill_no,bill_time:bill.bill_time};renderCupBill(bill);
+ }catch(error){if(state.token)status(error.message,true);}
+ finally{ready();}
+}
+function closeCupBill(){$('cups-detail').hidden=true;cup.detail=null;const trigger=cup.trigger;cup.trigger=null;if(trigger?.isConnected)trigger.focus({preventScroll:true});}
+function receipt(bill){
+ const line=(name,value,kind)=>node('li',{class:kind},node('span',{text:name}),value===null?null:node('span',{text:value})),of=kind=>bill.extras.filter(row=>row.kind===kind);
+ return node('ul',{class:'receipt'},...bill.lines.map(row=>row.line_kind==='option'?line(row.description,null,'sub'):line(row.description+(row.qty===1?'':' ×'+number.format(row.qty)),number.format(row.net_amt))),
+  ...of('discount').map(row=>line(row.description,number.format(row.amount),'cut')),line(copy('billTotal'),bill.grand_total===null?copy('dash'):baht(bill.grand_total),'sum'),
+  ...of('payment').map(row=>line(copy('billPaid')+' '+row.description,number.format(row.amount))),...of('change').filter(row=>row.amount).map(row=>line(copy('billChange'),number.format(row.amount))),
+  of('note').length?line(copy('billReprint'),null,'soft'):null,bill.extras.length?null:line(copy('billNoExtras'),null,'soft'));
 }
 function renderCupBill(bill){
+ const same=!$('cups-detail').hidden&&$('cups-detail').querySelector('details'),open=same?same.open:crm.view==='cups'&&cup.tab==='bills';
  $('cups-detail-title').textContent=copy('cupsDetailTitle',{bill:bill.bill_no,shop:bill.shop_code+' '+bill.shop_name});
  $('cups-detail-note').textContent=copy('cupsDetailNote',{date:day(bill.bill_date),time:bill.bill_time,mode:bill.sale_mode,total:bill.grand_total===null?copy('dash'):baht(bill.grand_total),cups:number.format(bill.cups),member:bill.has_member?copy('cupsMember'):''});
  const table=dataTable([
@@ -1473,7 +1506,40 @@ function renderCupBill(bill){
   [copy('colSet'),row=>row.line_kind==='option'?'':node('span',{class:'cups-actions'},node('button',{type:'button',class:'secondary',text:copy('cupsSetYes'),onclick:()=>setCupItems([row.item_code],true)}),node('button',{type:'button',class:'secondary',text:copy('cupsSetNo'),onclick:()=>setCupItems([row.item_code],false)})),false,'wide'],
  ],bill.lines,tableName($('cups-detail-title').textContent));
  table.querySelectorAll('tbody tr').forEach((tr,index)=>{if(bill.lines[index].line_kind==='option')tr.classList.add('cups-option');tr.lastElementChild.previousElementSibling.classList.add('cups-why');});
- $('cups-detail-body').replaceChildren(table);$('cups-detail').hidden=false;$('cups-detail-title').focus();
+ const who=bill.customer;
+ $('cups-detail-body').replaceChildren(receipt(bill),node('p',{},copy('billScannedBy')+': ',who?customerLink(who):copy('billNotScanned')),node('details',{open},node('summary',{text:copy('billCounting')}),table));
+ $('cups-detail').hidden=false;if(!same)$('cups-detail').scrollTop=0;$('cups-detail-title').focus({preventScroll:Boolean(same)});
+}
+function customerLink(row){return node('button',{type:'button',class:'bill-link',text:row.name||copy('lineProfileMissing'),onclick:event=>{const trigger=event.currentTarget;if($('cups-detail').contains(trigger))closeCupBill();openPerson(row.user_id,trigger);}});}
+
+// ── Stamp card rewards used at the shops ──
+async function loadPerks(){
+ const generation=cup.generation,query=new URLSearchParams({days:$('perks-days').value||CU.perkDaysFirst,shop:$('perks-shop').value}),ask=cup.perksAsk=query.toString();
+ const data=await cupsJson('/perks?'+query);if(generation!==cup.generation||ask!==cup.perksAsk)return;
+ cup.perks=data;renderPerks();
+}
+function renderPerks(){
+ const data=cup.perks;if(!data)return;
+ const total=Object.values(data.totals).reduce((sum,row)=>sum+row.discount,0),shops=new Map(),card=(label,value,sub)=>node('div',{class:'metric'},node('span',{text:label}),node('strong',{text:value}),sub?node('span',{class:'sub',text:sub}):null);
+ $('perks-kpis').replaceChildren(...Object.entries(CU.perks).map(([key,label])=>card(label,copy('perksUses',{n:number.format(data.totals[key].uses)}),copy('perksAmount',{value:baht(data.totals[key].discount)}))),card(copy('perksBoth'),baht(total)));
+ $('perks-note').textContent=copy('perksNote',{since:day(data.since),until:day(data.until)});
+ for(const row of data.rows){const shop=shops.get(row.shop_code)||{shop_code:row.shop_code,shop_name:row.shop_name,half:0,free:0,discount:0};shop[row.perk]++;shop.discount+=row.discount;shops.set(row.shop_code,shop);}
+ const rows=perPage(data.rows,'perks-count');
+ $('perks-table').replaceChildren(rows.length?asCards(dataTable([
+  [copy('colBillDate'),row=>day(row.bill_date)+' '+row.bill_time.slice(0,5)],
+  [copy('colShop'),row=>row.shop_code],
+  [copy('colBill'),row=>billLink(row),false,'lead'],
+  [copy('colPerk'),row=>node('span',{class:'chip '+(row.perk==='free'?'good':'info'),text:CU.perks[row.perk]})],
+  [copy('colMenu'),row=>row.items.join(', ')||null],
+  [copy('colDiscount'),row=>number.format(row.discount),true],
+  [copy('colScanner'),row=>row.customer?customerLink(row.customer):null],
+ ],rows,tableName(copy('perksListTitle')))):node('p',{class:'none',text:copy('perksNone')}));
+ $('perks-shops').replaceChildren(shops.size?asCards(dataTable([
+  [copy('colShop'),row=>row.shop_code+' '+row.shop_name.replace(/^[A-Z0-9]+-/,''),false,'lead'],
+  ...Object.entries(CU.perks).map(([key,label])=>[label,row=>number.format(row[key]),true]),
+  [copy('colAll'),row=>number.format(row.half+row.free),true],
+  [copy('colDiscount'),row=>baht(row.discount),true],
+ ],[...shops.values()].sort((a,b)=>b.half+b.free-a.half-a.free),tableName(copy('perksShopTitle')))):node('p',{class:'none',text:copy('perksNone')}));
 }
 
 // ── Items ──
@@ -1611,6 +1677,7 @@ function showCupTab(name){
  $('cups-pull').hidden=$('cups-last').hidden=!['bills','shops'].includes(name);
  document.querySelectorAll('[data-cups-pane]').forEach(pane=>pane.hidden=pane.id!=='cups-pane-'+name);
  if(name==='items'&&!cup.items&&cup.loaded)loadCupItems().catch(error=>status(error.message,true));
+ if(name==='perks'&&cup.loaded)loadPerks().catch(error=>status(error.message,true));
  if(name==='requests'&&cup.loaded)loadCupRequests().catch(error=>status(error.message,true));
 }
 
@@ -1649,7 +1716,7 @@ function renderCupRequests(){
  $('cups-req-table').replaceChildren(asCards(dataTable([
   [copy('colReqAt'),row=>when(row.reported_at||row.created_at)],
   [copy('colShop'),row=>row.shop_code],
-  [copy('colBill'),row=>row.bill_no,false,'lead'],
+  [copy('colBill'),row=>billLink(row),false,'lead'],
   [copy('colBillDate'),row=>day(row.bill_date)],
   [copy('colReqKind'),row=>CU.reqKinds[row.kind]||row.kind],
   [copy('colReqStatus'),row=>CU.reqStatuses[row.status]||row.status],
@@ -1722,7 +1789,10 @@ $('cups-shops-all').addEventListener('click',()=>$('cups-shop-boxes').querySelec
 $('cups-shops-all').addEventListener('click',refreshMore);
 $('cups-shops-none').addEventListener('click',()=>$('cups-shop-boxes').querySelectorAll('input').forEach(box=>box.checked=false));
 $('cups-shops-none').addEventListener('click',refreshMore);
-$('cups-detail-close').addEventListener('click',()=>{$('cups-detail').hidden=true;cup.detail=null;});
+$('cups-detail-close').addEventListener('click',closeCupBill);
+$('perks-days').replaceChildren(...Object.entries(CU.perkDays).map(([value,label])=>option(value,label)));$('perks-days').value=CU.perkDaysFirst;
+$('perks-filters').addEventListener('submit',event=>event.preventDefault());
+for(const id of ['perks-days','perks-shop'])$(id).addEventListener('change',()=>loadPerks().catch(error=>status(error.message,true)));
 $('cups-item-filters').addEventListener('submit',event=>event.preventDefault());
 $('cups-q').addEventListener('input',()=>{clearTimeout(cup.timer);cup.timer=setTimeout(()=>loadCupItems().catch(error=>status(error.message,true)),CU.searchDelayMs);});
 for(const id of ['cups-scope','cups-state','cups-dept','cups-item-shop'])$(id).addEventListener('change',()=>loadCupItems().catch(error=>status(error.message,true)));
@@ -1745,10 +1815,10 @@ $('staff-add').addEventListener('click',addStaff);
 $('cups-retry').addEventListener('click',cupsStart);
 document.addEventListener('keydown',event=>{ // Esc closes an open bill or request
  if(event.key!=='Escape'||document.querySelector('dialog[open]'))return;
- for(const id of ['cups-detail','cups-req-detail'])if(!$(id).hidden)$(id==='cups-detail'?'cups-detail-close':'cups-req-close').click();
+ for(const id of ['cups-detail','cups-req-detail'])if(!$(id).hidden){$(id==='cups-detail'?'cups-detail-close':'cups-req-close').click();event.stopImmediatePropagation();return;} // one key press closes the top one only
 });
 document.addEventListener('click',event=>{const form=$('cups-bill-filters');if(form.classList.contains('open')&&!form.contains(event.target)){form.classList.remove('open');form.querySelector('.filter-more').setAttribute('aria-expanded','false');}});
-lists.redraw.push(renderCupBills,()=>cup.requests&&renderCupRequests());
+lists.redraw.push(renderCupBills,renderPerks,()=>cup.requests&&renderCupRequests());
 renderPicked();
 </script>
 <script id="app-people">
@@ -1781,9 +1851,11 @@ function renderPeople(){
  if(data.total>data.people.length)$('people-count').textContent=copy('shown',{n:number.format($('people-list').children.length),all:number.format(data.total)});
 }
 function eventRow(event){
- const known=PP.results[event.result],where=[event.shop_code&&copy('personShop',{shop:event.shop_code}),event.bill_no&&copy('personBill',{bill:event.bill_no}),event.points!==null&&copy('personPoints',{n:number.format(event.points)})].filter(Boolean).join(' · ');
+ const known=PP.results[event.result],where=[event.shop_code&&copy('personShop',{shop:event.shop_code}),
+  event.bill_no&&(event.bill_date?node('span',{},copy('personBill',{bill:''}),billLink(event)):copy('personBill',{bill:event.bill_no})),
+  event.points!==null&&copy('personPoints',{n:number.format(event.points)})].filter(Boolean).flatMap((part,index)=>index?[' · ',part]:[part]);
  return node('li',{},node('time',{datetime:new Date(event.at*C.msPerSecond).toISOString(),text:clock.format(new Date(event.at*C.msPerSecond))}),
-  node('div',{},node('strong',{text:PP.actions[event.action]||event.action}),event.result?node('span',{class:'chip '+(known?known[1]:'info'),text:known?known[0]:event.result}):null,where?node('small',{text:where}):null));
+  node('div',{},node('strong',{text:PP.actions[event.action]||event.action}),event.result?node('span',{class:'chip '+(known?known[1]:'info'),text:known?known[0]:event.result}):null,where.length?node('small',{},...where):null));
 }
 async function openPerson(id,trigger){
  const opening=++people.opening;
@@ -1823,7 +1895,7 @@ function markTab(){
  document.querySelectorAll('[data-view-target]').forEach(tab=>CONFIG.menu[tab.dataset.viewTarget].flat().includes(now)?tab.setAttribute('aria-current','page'):tab.removeAttribute('aria-current'));
 }
 function openPage(key){
- closeMenus();if(state.busy)return;
+ closeMenus();if(state.busy)return;$('cups-detail').hidden=true;
  const [view,page]=key.split(':'),moved=crm.view!==view;
  if(view==='crm')showCrmTab(page);
  if(view==='cups')showCupTab(page);
