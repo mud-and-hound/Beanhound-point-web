@@ -312,9 +312,9 @@ select.white{padding:0 34px 0 14px;appearance:none;-webkit-appearance:none;backg
       initializing: ['กำลังเปิดหน้าสแกน', 'รอสักครู่', {wait: 0, quick: true}],
       decoding: ['กำลังตรวจใบเสร็จ', 'รอสักครู่ ไม่ต้องกดอะไร'], submitting: ['กำลังตรวจใบเสร็จ', 'รอสักครู่ ไม่ต้องกดอะไร'],
       receiving: ['กำลังเปิดหน้ารับแต้ม', 'รอสักครู่ ไม่ต้องกดอะไร'], checking: ['กำลังตรวจบิล', 'รอสักครู่'], reporting: ['กำลังส่งคำขอ', 'รอสักครู่']},
-    // A scanned receipt pours its own cup (cup: the waits that show it), the points come up, then LINE's receive page opens
-    // by itself. seconds: time to read the points (a tap closes them sooner). stayMs: LINE may open over this page; then the result page shows here.
-    bill: {seconds: 3, stayMs: 2500, cup: ['decoding', 'submitting'], files: {stone: 'brand/concrete.jpg', logo: 'brand/logo.svg'}},
+    // A small box with stacking cups after a scan (cup: the waits that show it), the receipt's details come up in it, then LINE's
+    // receive page opens by itself. seconds: how long the details are up. stayMs: LINE may open over this page; then the result page shows here.
+    bill: {seconds: 2, stayMs: 1500, cup: ['decoding', 'submitting']},
     locale: 'th-TH-u-ca-buddhist',
     currency: 'THB',
     dateOptions: {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Bangkok'},
@@ -376,7 +376,7 @@ select.white{padding:0 34px 0 14px;appearance:none;-webkit-appearance:none;backg
       photo: 'ถ่ายรูปแทน', back: 'กลับหน้าหลัก',
       resultTitle: 'รับแต้มได้แล้ว', resultDone: 'เปิดหน้ารับแต้มบน LINE แล้ว', baht: '{amount} บาท',
       points: 'แต้ม', scanAgain: 'สแกนใบใหม่', bill: 'เลขที่ใบเสร็จ', shop: 'สาขา', date: 'วันที่', amount: 'ยอดที่ใช้รับแต้ม',
-      billTitle: 'ใบเสร็จนี้ได้', billNote: '{shop} ยอด\u00a0{amount}\u00a0บาท', billGo: 'รับแต้มเลย', billOpening: 'กำลังเปิดหน้ารับแต้ม', billOnce: 'เปิดได้ครั้งเดียว กดรับให้เสร็จเลย',
+      billTitle: 'ใบเสร็จนี้ได้', billNo: 'ใบเสร็จ', billAmount: 'ยอด', billOpening: 'กำลังเปิดหน้ารับแต้ม',
       line: 'รับ {points} แต้มบน LINE', lineNote: 'หน้ารับแต้มเปิดได้ครั้งเดียว กดรับให้เสร็จเลย',
       capped: 'ได้รับแต้มตามเพดานต่อใบเสร็จ',
       duplicateTitle: 'ใบเสร็จนี้ใช้ไปแล้ว',
@@ -1410,7 +1410,7 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
   const $ = id => document.getElementById(id);
   const state = {view: 'home', stream: null, timer: null, busy: false, generation: 0, ready: false, detector: null, controller: null, pending: null, liff: false, liffId: '', lineRequired: [], lineLoading: null, customer: null, refusedIat: null, phoneOpen: false, tab: 'All', per: '5', slide: 0, slideTimer: null, loading: null, loader: null, stopCup: null, request: null, requestTimer: null, shownCards: null, scanned: false};
   const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>';
-  const loader = BeanLoader(), billCup = BillCup(CONFIG.bill.files);
+  const loader = BeanLoader(), billCup = BillCup();
   const base = $('base'), work = $('work');
   const baseContext = base.getContext('2d', {willReadFrequently: true});
   const workContext = work.getContext('2d', {willReadFrequently: true});
@@ -2322,7 +2322,6 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
   }
   async function submit(parsed, generation) {
     setBusy(true, 'submitting');
-    billCup.know([parsed.shop, parsed.bill_no, parsed.bill_date].join('|'), parsed.bill_no);
     state.scanned = true;
     stopCamera();
     const blob = await uploadBlob();
@@ -2365,7 +2364,7 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
     if (!body.claim_id || !body.claim_token) throw new Error('claim');
     saveClaim(body);
     if (body.receive_expired) { setBusy(false); showError('receive_expired', {message: CONFIG.messages.receiveLapsed}); return; }
-    if (fly && !body.reward_received) state.loading = null; // the cup stays on the screen: the points come up over it
+    if (fly && !body.reward_received) state.loading = null; // the box stays on the screen: the points come up in it
     showResult(body);
     if (fly && state.pending) serveCup(body);
   }
@@ -2373,10 +2372,10 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
   function serveCup(body) {
     setBusy(true);
     state.loader = billCup;
-    receiveReward(billCup.bill({key: [body.shop, body.bill_no, body.date].join('|'), number: body.bill_no, title: CONFIG.messages.billTitle,
-      points: numberFormat.format(body.points), unit: CONFIG.messages.points, go: CONFIG.messages.billGo, seconds: CONFIG.bill.seconds,
-      note: CONFIG.messages.billNote.replace('{shop}', body.shop_name).replace('{amount}', moneyFormat.format(body.amount)),
-      loading: CONFIG.loading.submitting, opening: [CONFIG.messages.billOpening, CONFIG.messages.billOnce]}));
+    const text = CONFIG.messages;
+    receiveReward(billCup.bill({title: text.billTitle, points: numberFormat.format(body.points), unit: text.points, seconds: CONFIG.bill.seconds,
+      rows: [[text.billNo, body.bill_no], [text.shop, body.shop_name], [text.billAmount, text.baht.replace('{amount}', moneyFormat.format(body.amount))]],
+      loading: CONFIG.loading.submitting, opening: text.billOpening}));
   }
   function showResult(body) {
     const open = !body.reward_received && body.claim_id && body.claim_token;
@@ -2408,8 +2407,8 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
     $('result-cup').className = done ? 'joy' : 'in';
     fillSteps($('steps'), done ? 3 : 2, 'li');
   }
-  // act = the cup after a scan. The link is given out once, so it is asked for only when the cup is
-  // on its way out: whoever leaves while reading still finds the points waiting on this phone.
+  // act = the box after a scan. The link is given out once, so it is asked for only when the details have
+  // nearly had their time: whoever leaves while reading still finds the points waiting on this phone.
   async function receiveReward(act) {
     if (state.busy && !act || !state.pending) return;
     if (act) await act.wound; else setBusy(true, 'receiving');
