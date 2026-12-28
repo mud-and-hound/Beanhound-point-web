@@ -192,6 +192,7 @@ fieldset{min-width:0;margin:0;padding:0;border:0}legend{padding:0;margin-bottom:
 .people{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:12px}
 .people button,.people button:hover:not(:disabled){width:100%;height:auto;padding:16px 18px;justify-content:flex-start;gap:14px;border:0;border-radius:20px;background:#fff;color:var(--ink);font-weight:400;text-align:left;white-space:normal}.people button:hover:not(:disabled){box-shadow:0 8px 20px rgba(30,24,16,.12)}
 .people .who{min-width:0;flex:1;display:flex;flex-direction:column;overflow-wrap:anywhere}.people strong{font-size:16px;font-weight:600}.people small{font-size:13px;color:var(--soft)}
+.watch{display:flex;flex-direction:column;gap:12px}.watch>li{padding:20px 24px;border-radius:24px;background:#fff}.watch .who{display:flex;align-items:center;gap:14px}.watch .who small{display:block;font-size:13px;color:var(--soft)}#crm-match{display:flex;flex-direction:column;gap:12px}.watch .who>div{min-width:0;overflow-wrap:anywhere}.watch .who button,.watch .who button:hover:not(:disabled){height:auto;min-height:32px;padding:0;border:0;background:none;color:var(--ink);font-size:17px;font-weight:600;text-align:left;text-decoration:underline;text-underline-offset:3px;white-space:normal}.watch .why{margin-top:14px}.watch .why li{padding:10px 0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;border-top:1px solid var(--line)}.watch .chip:not(.warning){background:var(--card)}.watch-bills{display:flex;flex-wrap:wrap;gap:4px 14px}@media(max-width:700px){.watch>li{padding:16px}.watch .who button,.watch-bills .bill-link,.watch-bills .bill-link:hover:not(:disabled){min-height:44px}}
 .person-top{display:flex;align-items:center;gap:18px}.person-top .facts{flex:1;min-width:0;margin:0}.person-top .facts div{padding:4px 0}.person-top dd{margin:0;overflow-wrap:anywhere}
 .timeline h3{margin:24px 0 8px;font-size:15px}.timeline li{padding:12px 0;display:flex;align-items:flex-start;gap:14px;border-top:1px solid var(--line)}.timeline time{flex:none;width:52px;color:var(--soft);font-variant-numeric:tabular-nums}.timeline div{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}.timeline strong{font-weight:600}.timeline small{font-size:13px;color:var(--soft)}
 .table-scroll .profile-open,.table-scroll .profile-open:hover:not(:disabled){max-width:100%;padding:0;justify-content:flex-start;border:0;background:none;color:var(--ink);font-weight:400;text-align:left;white-space:normal}@media(min-width:701px){.table-scroll .profile-open{height:28px}}.profile-open .profile-name{text-decoration:underline;text-underline-offset:3px}#person{gap:0}
@@ -403,6 +404,15 @@ calendar-month::part(button){height:44px;block-size:44px}#date-calendar::part(bu
  <ul class="people" id="people-list"></ul>
  <section class="paper blank" id="people-empty" hidden><h2 id="people-empty-title"></h2><p id="people-empty-note"></p></section>
 </section>
+<section id="watch" data-view hidden aria-labelledby="watch-title">
+ <h1 tabindex="-1" id="watch-title" data-copy="watchTitle"></h1>
+ <div class="row apart"><div class="filter-chips" id="watch-days" role="group" aria-label="เลือกช่วงเวลา"></div><div class="per"><span id="watch-count" role="status"></span><select id="watch-per" data-per aria-label="จำนวนรายการที่แสดง"></select></div></div>
+ <p class="panel-note" id="watch-note"></p>
+ <div id="watch-error" class="paper problem" hidden><p id="watch-error-text" role="status"></p><button id="watch-retry" type="button" data-copy="retry"></button></div>
+ <ul class="watch" id="watch-list"></ul>
+ <section class="paper blank" id="watch-empty" hidden><h2 data-copy="watchEmpty"></h2><p id="watch-empty-note"></p></section>
+ <section class="panel" id="watch-anonymous" hidden><h2 data-copy="watchNoLine"></h2><p class="panel-note" id="watch-anonymous-note"></p><p class="watch-bills" id="watch-anonymous-bills"></p></section>
+</section>
 <section class="drawer" id="person" hidden role="dialog" aria-labelledby="person-title"><div class="row apart"><h2 id="person-title" tabindex="-1"></h2><button type="button" class="secondary" id="person-close" data-copy="close"></button></div><div id="person-body"></div></section>
 <section class="drawer" id="cups-detail" hidden role="dialog" aria-labelledby="cups-detail-title"><div class="row apart"><div><h2 id="cups-detail-title" tabindex="-1"></h2><p class="panel-note" id="cups-detail-note"></p></div><button type="button" class="secondary" id="cups-detail-close" data-copy="close"></button></div><div id="cups-detail-body"></div></section>
 <section id="inbox" data-view hidden aria-labelledby="inbox-title">
@@ -525,7 +535,7 @@ CONFIG.feedback={
 };
 // Menu of each workspace: the first group is daily work, the second is set-up.
 // Top menu by job, not by data source. Every entry is section:page; showView() opens the section.
-CONFIG.menu={bills:[['dashboard:claims','cups:bills','cups:requests'],['dashboard:attempts','dashboard:duplicates','people:people']],
+CONFIG.menu={bills:[['dashboard:claims','cups:bills','cups:requests'],['dashboard:attempts','dashboard:duplicates','people:people','watch:watch']],
  analysis:[['crm:sales','cups:perks','crm:customers','crm:match']],
  setup:[['cups:items','cups:expiry','cups:shops'],['dashboard:shops','dashboard:rules','dashboard:tiers'],['inbox:inbox']]};
 CONFIG.ranges={today:0,yesterday:1,week:6,month:29};
@@ -651,6 +661,12 @@ Object.assign(CONFIG.messages,{peopleTitle:'ลูกค้าและประ
 CONFIG.people={
  actions:{first_login:'ล็อกอินครั้งแรก',visit:'เข้าหน้าเว็บ',phone_saved:'บันทึกเบอร์มือถือ',phone_removed:'ลบเบอร์มือถือ',scan:'สแกนใบเสร็จ',receive:'กดรับแต้ม',receive_again:'กดรับแต้มซ้ำ',report:'แจ้งปัญหาใบเสร็จ'},
  results:{ok:['ผ่าน','good'],duplicate:['ใบเสร็จซ้ำ','critical'],bill_mismatch:['เลขบิลไม่ตรง','critical'],reprint:['ใบพิมพ์ซ้ำ','critical'],mismatch:['ยอดไม่ตรง','critical'],expired:['เกินเวลา','warning'],cup_expired:['เกินเวลา','warning'],daily_limit:['ครบจำนวนบิลต่อวัน','warning'],below_min:['ยอดไม่ถึง','info'],no_cups:['ไม่มีแก้วที่ได้แต้ม','info'],delivery:['บิลเดลิเวอรี','info'],not_found:['ยังไม่พบบิล','warning'],new_item:['มีเมนูใหม่','warning'],shop_closed:['สาขาปิดใช้งาน','info'],unreadable:['อ่านไม่ได้','info'],no_link:['ไม่มีลิงก์รับแต้ม','critical'],rate_limited:['เกินจำนวนครั้ง','warning'],error:['ระบบขัดข้อง','critical']}
+};
+
+Object.assign(CONFIG.messages,{watchTitle:'บัญชีน่าสงสัย',watchNote:'ตรวจ {n} บัญชี · {range} · ระบบแค่เตือน ไม่ได้พักบัญชีหรือหักแต้มใคร',watchEmpty:'ไม่มีบัญชีผิดปกติ',watchEmptyNote:'ตรวจแล้ว {n} บัญชีในช่วงนี้',watchTotals:'รับแต้ม {bills} บิล รวม {points} แต้ม',watchNoLine:'สแกนโดยไม่มีบัญชี LINE',watchNoLineNote:'{n} บิล · ปกติเกิดเฉพาะตอนระบบ LINE ล่ม',
+ outsideTitle:'แต้ม LINE ที่ไม่ได้มาจากเว็บเรา',outsideNote:'{n} รายการ · ไฟล์ LINE ล่าสุดถึง {until} · อาจเป็นแต้มที่สาขาให้ผ่าน QR ของร้าน ถ้ามีป้าย "อาจเปิดลิงก์ซ้ำ" ให้ตรวจก่อน',outsideNone:'แต้มทุกรายการในช่วงนี้ตรงกับการกดรับในเว็บเรา',outsideAgain:'อาจเปิดลิงก์ซ้ำ',outsideOther:'ไม่พบการกดรับ'});
+CONFIG.watch={days:[[1,'วันนี้'],[7,'7 วัน'],[30,'30 วัน']],first:7,outsideMax:100,
+ signs:{mismatch:['ยอดไม่ตรงหลายครั้ง','critical','{n} บิล อาจเดายอดบิลของคนอื่น'],taken:['สแกนบิลที่คนอื่นรับแล้ว','critical','{n} บิล อาจเก็บใบเสร็จคนอื่นมาสแกน'],shops:['สองสาขาใกล้กัน','warning','ซื้อห่างกัน {n} นาที เมื่อ {day}'],bills:['หลายบิลในวันเดียว','warning','{n} บิล เมื่อ {day}'],points:['แต้มเยอะในวันเดียว','warning','{n} แต้ม เมื่อ {day}'],staff:['บิลส่วนลดพนักงาน','warning','{n} บิล']}
 };
 </script>
 <script id="app-main">
@@ -933,6 +949,7 @@ function showView(name,focus=true){
  if(name==='crm'&&!crm.loaded)crmStart();else if(name==='crm'){requestAnimationFrame(drawCharts);goLive();}
  if(name==='inbox')loadInbox();
  if(name==='people')loadPeople();
+ if(name==='watch')loadWatch();
  $('person').hidden=$('cups-detail').hidden=true;
  if(name==='cups'&&!cup.loaded)cupsStart();
  if(focus)$(name==='dashboard'?'report-title':name+'-title')?.focus();
@@ -951,7 +968,7 @@ function crmLock(){
  for(const id of ['crm-uploads','crm-sales','crm-customers','crm-match','inbox-list','inbox-filter','crm-shop','crm-period'])$(id).replaceChildren();
  $('crm-range').textContent='';$('crm-files').hidden=true;$('crm-files-open').setAttribute('aria-expanded','false');$('crm-match-note').textContent='';$('crm-error').hidden=true;$('inbox-error').hidden=true;hideTip();
  for(const url of crm.images.values())URL.revokeObjectURL(url);crm.images.clear();
- resetFeedback();cupsReset();peopleReset();
+ resetFeedback();cupsReset();peopleReset();watchReset();
 }
 
 // ── CRM data ───────────────────────────────────────────────────────────────
@@ -1205,7 +1222,8 @@ function renderMatch(data){
  const host=$('crm-match');
  const minutes=Math.round(data.window_seconds/C.secondsPerMinute);
  $('crm-match-note').textContent=copy('matchNote',{window:number.format(minutes),typical:data.typical_gap_seconds===null||data.typical_gap_seconds===undefined?'':copy(data.typical_gap_seconds<0?'matchEarlier':'matchLater',{gap:number.format(Math.abs(data.typical_gap_seconds))})});
- if(!data.rows.length){host.replaceChildren(blank(copy('matchEmpty')));return;}
+ const outside=outsideCard(data);
+ if(!data.rows.length){host.replaceChildren(blank(copy('matchEmpty')),...outside);return;}
  const chips=node('div',{class:'chips'},...Object.keys(C.statuses).filter(key=>data.counts[key]).map(key=>statusChip(key,data.counts[key])));
  const rows=[...data.rows].reverse();
  const columns=[[copy('colRow'),(row,index)=>number.format(index+1),true,'row-index'],
@@ -1217,7 +1235,13 @@ function renderMatch(data){
   [copy('colCustomer'),row=>row.line_customer?node('span',{title:row.line_customer,text:shortId(row.line_customer)}):null],
   [copy('colItems'),row=>row.items.length?row.items.map(item=>item.name+(item.qty===1?'':' ×'+number.format(item.qty))).join(', '):null],
   [copy('colStatus'),row=>node('div',{class:'flags'},...(row.flags.length?row.flags:['ok']).map(flag=>statusChip(flag)))]];
- host.replaceChildren(node('section',{class:'panel'},chips,dataTable(columns,rows,copy('matchTable'))));
+ host.replaceChildren(node('section',{class:'panel'},chips,dataTable(columns,rows,copy('matchTable'))),...outside);
+}
+// The other way round: points in the LINE file that no receive on our page explains.
+function outsideCard(data){
+ if(!data.outside||!data.line_until)return [];
+ const rows=[...data.outside].sort((a,b)=>b.again-a.again||(a.at<b.at?1:-1)).slice(0,CONFIG.watch.outsideMax);
+ return [card(copy('outsideTitle'),rows.length?copy('outsideNote',{n:number.format(data.outside.length),until:moment(data.line_until)}):copy('outsideNone'),rows.length?dataTable([[copy('colLineAt'),row=>moment(row.at)],[copy('colCustomer'),row=>node('span',{title:row.customer,text:shortId(row.customer)})],[copy('colLinePoints'),row=>number.format(row.points),true],[copy('colStatus'),row=>node('span',{class:'chip '+(row.again?'critical':'info'),text:copy(row.again?'outsideAgain':'outsideOther')})]],rows,copy('outsideTitle')):null)];
 }
 
 // ── Inbox ──────────────────────────────────────────────────────────────────
@@ -1919,6 +1943,47 @@ $('people-q').addEventListener('input',()=>{clearTimeout(people.timer);people.ti
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!$('person').hidden&&!document.querySelector('dialog[open]'))closePerson();});
 lists.redraw.push(renderPeople);
 </script>
+<script id="app-watch">
+'use strict';
+// ── Accounts worth a look: the server counts, a person decides ──
+const watch={data:null,days:CONFIG.watch.first,generation:0};
+function watchReset(){
+ watch.generation++;watch.data=null;watch.days=CONFIG.watch.first;
+ for(const id of ['watch-list','watch-anonymous-bills'])$(id).replaceChildren();
+ for(const id of ['watch-note','watch-count','watch-empty-note','watch-anonymous-note'])$(id).textContent='';
+ $('watch-empty').hidden=$('watch-error').hidden=$('watch-anonymous').hidden=true;
+}
+async function loadWatch(){
+ if(!state.token)return;
+ const generation=++watch.generation,ready=watch.data?null:wait('watchTitle',{wait:900});$('watch-error').hidden=true;drawWatchDays();
+ const today=new Date(new Date().toLocaleString('en-US',{timeZone:CONFIG.timezone})),iso=date=>[date.getFullYear(),date.getMonth()+1,date.getDate()].map(part=>String(part).padStart(2,'0')).join('-'),start=new Date(today);start.setDate(start.getDate()-watch.days+1);
+ try{const data=await (await api('/watch?'+new URLSearchParams({start:iso(start),end:iso(today)}))).json();if(generation!==watch.generation)return;watch.data=data;renderWatch();}
+ catch(error){if(state.token&&generation===watch.generation){$('watch-error-text').textContent=error.message;$('watch-error').hidden=false;}}
+ finally{ready?.();}
+}
+function drawWatchDays(){
+ const focused=document.activeElement?.dataset?.days;
+ $('watch-days').replaceChildren(...CONFIG.watch.days.map(([days,label])=>node('button',{type:'button','data-days':days,'aria-pressed':String(days===watch.days),text:label,onclick:()=>{watch.days=days;loadWatch();}})));
+ if(focused)$('watch-days').querySelector('[data-days="'+focused+'"]').focus();
+}
+function signRow(sign){
+ const [label,tone,text]=CONFIG.watch.signs[sign.kind]||[sign.kind,'info','{n}'];
+ return node('li',{},node('span',{class:'chip '+tone,text:label}),node('span',{text:text.replace('{n}',number.format(sign.n)).replace('{day}',day(sign.day))}),sign.bills?node('span',{class:'watch-bills'},...sign.bills.map(billLink)):null);
+}
+function renderWatch(){
+ const data=watch.data;if(!data)return;
+ const checked=number.format(data.checked);
+ $('watch-note').textContent=copy('watchNote',{n:checked,range:data.start===data.end?day(data.end):day(data.start)+' – '+day(data.end)});
+ $('watch-empty').hidden=data.accounts.length>0;$('watch-empty-note').textContent=copy('watchEmptyNote',{n:checked});
+ $('watch-list').replaceChildren(...perPage(data.accounts,'watch-count').map(row=>node('li',{},
+  node('div',{class:'who'},face(row),node('div',{},node('button',{type:'button',title:copy('peopleOpen'),text:personName(row),onclick:event=>openPerson(row.user_id,event.currentTarget)}),node('small',{text:copy('watchTotals',{bills:number.format(row.bills),points:number.format(row.points)})}))),
+  node('ul',{class:'why'},...row.signs.map(signRow)))));
+ $('watch-anonymous').hidden=!data.without_line_total;$('watch-anonymous-note').textContent=copy('watchNoLineNote',{n:number.format(data.without_line_total)});
+ $('watch-anonymous-bills').replaceChildren(...data.without_line.map(billLink));
+}
+$('watch-retry').addEventListener('click',loadWatch);
+lists.redraw.push(renderWatch);
+</script>
 <script id="app-menu">
 // ── Top menu: every workspace opens its own pages from the bar, with the coffee-cup animation ──
 const TRIP={
@@ -1926,8 +1991,8 @@ const TRIP={
  pour:'<svg class="bh-drop" width="14" height="18" viewBox="0 0 12 16" fill="none"><path d="M6 0C6 5 11 7.500 11 11a5 5 0 0 1-10 0C1 7.500 6 5 6 0z" fill="#f2f1ee" stroke="#0e0e0f" stroke-width="0.8"/></svg><span class="bh-stream"></span><span class="bh-dot"></span><span class="bh-dot"></span>'};
 const TICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>';
 const nav={open:null,timer:0},account=$('account'),phone=matchMedia('(max-width:700px)');
-const pageNames={dashboard:CONFIG.datasets,people:{people:copy('peopleTitle')},inbox:{inbox:copy('viewInbox')},crm:C.tabs,cups:CU.tabs};
-const pageNow={dashboard:()=>$('kind').value,people:()=>'people',inbox:()=>'inbox',crm:()=>crm.tab,cups:()=>cup.tab};
+const pageNames={dashboard:CONFIG.datasets,people:{people:copy('peopleTitle')},watch:{watch:copy('watchTitle')},inbox:{inbox:copy('viewInbox')},crm:C.tabs,cups:CU.tabs};
+const pageNow={dashboard:()=>$('kind').value,people:()=>'people',watch:()=>'watch',inbox:()=>'inbox',crm:()=>crm.tab,cups:()=>cup.tab};
 function currentPage(){return crm.view+':'+pageNow[crm.view]();}
 function pageName(key){const [view,page]=key.split(':');return pageNames[view][page];}
 function markTab(){

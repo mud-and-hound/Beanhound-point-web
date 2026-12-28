@@ -295,7 +295,7 @@ select.white{padding:0 34px 0 14px;appearance:none;-webkit-appearance:none;backg
     // kept on this phone (localStorage) and in the address (?r=) so a refresh keeps the page.
     cups: {autoCheckSeconds: [30, 60], tickMs: 1000, storeKey: 'beanhound.requests', cardsKey: 'beanhound.cards',
            param: 'r', requestReasons: ['not_found', 'new_item', 'mismatch'],
-           messageReasons: ['delivery', 'no_cups', 'cup_expired', 'daily_limit', 'receive_expired']},
+           messageReasons: ['delivery', 'no_cups', 'cup_expired', 'daily_limit', 'wrong_amounts', 'receive_expired']},
     // Bills scanned on this phone. A bill still waiting for step 3 keeps its receive token, so the
     // customer can come back and finish; the token is dropped as soon as the reward link is issued.
     bills: {storeKey: 'beanhound.bills', perKey: 'beanhound.bills.per', max: 30, home: 3,
@@ -401,6 +401,7 @@ select.white{padding:0 34px 0 14px;appearance:none;-webkit-appearance:none;backg
       lineLoginError: 'เข้าสู่ระบบ LINE ไม่สำเร็จ ลองอีกครั้ง',
       lineRequiredNote: 'เข้าสู่ระบบ LINE ก่อนสแกนรับแต้ม เพื่อให้แต้มผูกกับ LINE ของคุณ',
       lineRequiredTitle: 'เข้าสู่ระบบ LINE ก่อนรับแต้ม',
+      lineNotLoadedBody: 'เครื่องนี้โหลดระบบ LINE ไม่ได้ กดปุ่มเพื่อเปิดหน้านี้ในแอป LINE แล้วสแกนใบเสร็จอีกครั้ง',
       lineRequiredBody: 'สาขานี้รับแต้มผ่าน LINE กดปุ่มเข้าสู่ระบบด้วย LINE แล้วสแกนใบเสร็จอีกครั้ง',
       linePrivacy: 'เราเก็บรหัสผู้ใช้ ชื่อ และรูปโปรไฟล์ LINE เพื่อแสดงบัญชีของคุณ ให้แต้ม และตรวจสอบการรับแต้ม',
       privacyLink: 'นโยบายความเป็นส่วนตัว',
@@ -437,7 +438,7 @@ select.white{padding:0 34px 0 14px;appearance:none;-webkit-appearance:none;backg
       cardsNote: 'บิลนี้ได้ {n} การ์ด เหลืออีก {left} ใบ', cardsDone: 'เปิดครบทุกการ์ดแล้ว',
       deliveryTitle: 'บิลเดลิเวอรี', no_cupsTitle: 'บิลนี้ไม่มีแก้วที่นับแต้ม',
       cup_expiredTitle: 'เกินเวลาสแกน', receive_expiredTitle: 'หมดเวลากดรับแต้ม',
-      receiveLapsed: 'ใบเสร็จนี้สแกนแล้ว แต่ไม่ได้กดรับแต้มภายในกำหนด จึงรับแต้มไม่ได้', receiveUntil: 'กดรับแต้มได้ถึง {date}', daily_limitTitle: 'ครบจำนวนบิลของวันนี้',
+      receiveLapsed: 'ใบเสร็จนี้สแกนแล้ว แต่ไม่ได้กดรับแต้มภายในกำหนด จึงรับแต้มไม่ได้', receiveUntil: 'กดรับแต้มได้ถึง {date}', daily_limitTitle: 'ครบจำนวนบิลของวันนี้', wrong_amountsTitle: 'พักการสแกนถึงพรุ่งนี้',
       retry: 'ลองอีกครั้ง', ready: '',
       skipAct: 'ข้ามไปเปิดกล้องเลย', openingCamera: 'กำลังเปิดกล้อง…', cameraFallback: 'เปิดกล้องไม่ได้ กดถ่ายรูปแทนได้เลย',
       
@@ -1469,9 +1470,9 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
   function showError(reason, details = {}) {
     const kind = reason === 'already_received' ? 'alreadyReceived' : reason === 'duplicate' ? 'duplicate'
       : reason === 'line_required' ? 'lineRequired' : 'error';
-    $('error-line').hidden = !(reason === 'line_required' && state.liff);
+    $('error-line').hidden = !(reason === 'line_required' && (state.liff || state.liffId));
     $('error-title').textContent = CONFIG.messages[kind + 'Title'];
-    document.querySelector('#error .copy').textContent = CONFIG.messages[kind + 'Body'];
+    document.querySelector('#error .copy').textContent = CONFIG.messages[kind === 'lineRequired' && !state.liff ? 'lineNotLoadedBody' : kind + 'Body'];
     if (!state.ready) {
       $('error-title').textContent = CONFIG.messages.loadTitle;
       document.querySelector('#error .copy').textContent = CONFIG.messages.loadBody;
@@ -2145,10 +2146,10 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
   }
   async function startLine(remote) {
     if (!remote.line_login_enabled || !remote.line_liff_id) return;
+    state.liffId = remote.line_liff_id;
     try {
       await loadScript(CONFIG.line.sdkUrl);
       await liff.init({liffId: remote.line_liff_id});
-      state.liffId = remote.line_liff_id;
       state.liff = true;
     } catch { state.liff = false; }
     state.lineLoading = null;
@@ -2168,7 +2169,7 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
   }
   function connectLine() {
     if (state.busy) return;
-    if (!state.liff) { setStatus('lineConnectError'); return; }
+    if (!state.liff) { if (state.liffId && document.body.dataset.screen === 'error') openInLine(); else setStatus('lineConnectError'); return; }
     setStatus('lineConnecting');
     try {
       if (liff.isLoggedIn()) liff.logout(); // Expired or refused token: login() alone keeps the old one.
