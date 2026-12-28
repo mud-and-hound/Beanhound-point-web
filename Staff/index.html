@@ -215,10 +215,10 @@ function row(b){
 function nextText(b){
  const again=b.again?' มีคนสแกนซ้ำ '+b.again+' ครั้ง รับอีกไม่ได้':'';
  return {none:'ให้ลูกค้าสแกนใบเสร็จ'+(b.scan_until?' ได้ถึง '+shortDay.format(dayDate(b.scan_until.slice(0,10)))+' '+b.scan_until.slice(11,16)+' น.':''),
-  claim:'ให้ลูกค้าเปิดหน้าสแกนในมือถือเครื่องที่ใช้สแกน แล้วกดที่บิลนี้เพื่อรับแต้ม',
+  claim:'ให้ลูกค้าเปิดหน้าสแกนในมือถือเครื่องที่ใช้สแกน แล้วกดที่บิลนี้เพื่อรับแต้ม'+(b.receive_until?' ได้ถึง '+shortDay.format(dayDate(b.receive_until.slice(0,10))):''),
   report:b.reason==='not_found'?'บิลยังไม่เข้าระบบ รอ 1–2 นาที แล้วให้ลูกค้ากดตรวจอีกครั้ง':'ให้ลูกค้ากดแจ้งคำขอแต้มในหน้าสแกน',
   review:'รอแอดมินตรวจ ลูกค้าไม่ต้องสแกนใหม่',done:'ลูกค้าเปิดหน้ารับแต้มบน LINE แล้ว'+again,
-  rejected:b.reason||'แอดมินตรวจแล้ว ไม่ผ่าน',expired:'เกินเวลาสแกนแล้ว รับแต้มไม่ได้',
+  rejected:b.reason||'แอดมินตรวจแล้ว ไม่ผ่าน',expired:b.reason==='receive'?'ลูกค้าสแกนแล้ว แต่ไม่ได้กดรับแต้มภายในกำหนด รับแต้มไม่ได้':'เกินเวลาสแกนแล้ว รับแต้มไม่ได้',
   zero:{below_min:'ยอดไม่ถึง '+money.format(state.data.minimum||0)+' บาท จึงไม่ได้แต้ม',delivery:'บิลเดลิเวอรียังไม่ได้แต้ม',no_cups:'บิลนี้ไม่มีเครื่องดื่มที่นับแต้ม'}[b.reason]||'บิลนี้ไม่ได้แต้ม'}[b.state];
 }
 function openBill(b){

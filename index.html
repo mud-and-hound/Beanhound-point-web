@@ -230,6 +230,7 @@ select.white{padding:0 34px 0 14px;appearance:none;-webkit-appearance:none;backg
       </div><svg class="tear" viewBox="0 0 358 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L0 8L12 8.9L14 13.9L34 15L36 9.2L56 6.8L58 12.7L78 13.1L95 14.5L97 15L118 13.9L120 15L200 15L202 10.6L213 8.2L227 7.4L243 7.8L255 11.8L260 15L282 15L295 12.8L297 15L317 10.9L335 14.9L357 15L358 13.8L358 0Z" fill="#fff"/></svg></div>
       <p id="linked" class="linked" hidden><img id="linked-avatar" alt=""><span id="linked-name"></span></p>
       <button id="line-link" class="btn g" type="button"></button>
+      <p id="until" class="hint" hidden></p>
       <p id="line-note" class="sub" data-copy="lineNote"></p>
       <p id="received" class="hint" data-copy="receivedNote" hidden></p>
       <div id="cards" class="stack"></div>
@@ -294,7 +295,7 @@ select.white{padding:0 34px 0 14px;appearance:none;-webkit-appearance:none;backg
     // kept on this phone (localStorage) and in the address (?r=) so a refresh keeps the page.
     cups: {autoCheckSeconds: [30, 60], tickMs: 1000, storeKey: 'beanhound.requests', cardsKey: 'beanhound.cards',
            param: 'r', requestReasons: ['not_found', 'new_item', 'mismatch'],
-           messageReasons: ['delivery', 'no_cups', 'cup_expired', 'daily_limit']},
+           messageReasons: ['delivery', 'no_cups', 'cup_expired', 'daily_limit', 'receive_expired']},
     // Bills scanned on this phone. A bill still waiting for step 3 keeps its receive token, so the
     // customer can come back and finish; the token is dropped as soon as the reward link is issued.
     bills: {storeKey: 'beanhound.bills', perKey: 'beanhound.bills.per', max: 30, home: 3},
@@ -362,10 +363,10 @@ select.white{padding:0 34px 0 14px;appearance:none;-webkit-appearance:none;backg
       billsNone: 'ยังไม่มีบิล', billsNoneNote: 'สแกนใบแรก แล้วเริ่มสะสมแต้มกัน',
       billsNoMatch: 'ไม่เจอบิลนี้', billsNoMatchNote: 'ลองดูเลขบนใบเสร็จอีกครั้ง', billsEmptyTab: 'ยังไม่มีบิลในช่องนี้',
       billsPer: 'จำนวนรายการที่แสดง', billsCount: '{n} จาก {all} บิล',
-      reward: 'มี {points} แต้มรอรับ', rewardBill: 'บิล {bill}', rewardGo: 'รับเลย',
+      reward: 'มี {points} แต้มรอรับ', rewardBill: 'บิล {bill}', rewardUntil: 'รับได้ถึง {date}', rewardGo: 'รับเลย',
       todoTitle: 'ยังไม่ครบขั้นตอน {n} บิล', billMeta: '{date} {shop}',
       step1: 'สแกน', step2: 'ตรวจ', step3: 'รับแต้ม',
-      say_claim: 'เหลือกดรับแต้ม', say_cards: 'เหลือเปิดการ์ด', say_review: 'รอแอดมินตรวจ', say_report: 'รอตรวจบิล', say_done: 'ครบแล้ว', say_rejected: 'ไม่ผ่านการตรวจ',
+      say_claim: 'เหลือกดรับแต้ม', say_expired: 'หมดเวลารับแต้ม', say_cards: 'เหลือเปิดการ์ด', say_review: 'รอแอดมินตรวจ', say_report: 'รอตรวจบิล', say_done: 'ครบแล้ว', say_rejected: 'ไม่ผ่านการตรวจ',
       cameraTitle: 'วางใบเสร็จในกรอบ', cameraBody: 'ให้เห็นทั้งใบ รวมถึง QR ด้านล่าง',
       photo: 'ถ่ายรูปแทน', back: 'กลับหน้าหลัก',
       resultTitle: 'รับแต้มได้แล้ว', resultDone: 'เปิดหน้ารับแต้มบน LINE แล้ว', baht: '{amount} บาท',
@@ -429,7 +430,8 @@ select.white{padding:0 34px 0 14px;appearance:none;-webkit-appearance:none;backg
       cardName: 'การ์ดที่ {n} · {points} แต้ม', cardOpen: 'เปิดบน LINE', cardOpened: 'เปิดแล้ว',
       cardsNote: 'บิลนี้ได้ {n} การ์ด เหลืออีก {left} ใบ', cardsDone: 'เปิดครบทุกการ์ดแล้ว',
       deliveryTitle: 'บิลเดลิเวอรี', no_cupsTitle: 'บิลนี้ไม่มีแก้วที่นับแต้ม',
-      cup_expiredTitle: 'เกินเวลาสแกน', daily_limitTitle: 'ครบจำนวนบิลของวันนี้',
+      cup_expiredTitle: 'เกินเวลาสแกน', receive_expiredTitle: 'หมดเวลากดรับแต้ม',
+      receiveLapsed: 'ใบเสร็จนี้สแกนแล้ว แต่ไม่ได้กดรับแต้มภายในกำหนด จึงรับแต้มไม่ได้', receiveUntil: 'กดรับแต้มได้ถึง {date}', daily_limitTitle: 'ครบจำนวนบิลของวันนี้',
       retry: 'ลองอีกครั้ง', ready: '',
       skipAct: 'ข้ามไปเปิดกล้องเลย', openingCamera: 'กำลังเปิดกล้อง…', cameraFallback: 'เปิดกล้องไม่ได้ กดถ่ายรูปแทนได้เลย',
       
@@ -1770,9 +1772,9 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
     writeStore(CONFIG.bills.storeKey, [next, ...list.filter(item => item !== old)].sort((a, b) => b.at - a.at).slice(0, CONFIG.bills.max));
   }
   function saveClaim(body) {
-    const {bill_no, shop, shop_name, date, amount, points, capped, mode, claim_id, claim_token} = body;
-    saveBill({bill_no, shop, shop_name, date, amount, points, capped, mode, card_id: claim_id, claim_id, claim_token,
-              request: null, state: body.reward_received ? 'done' : 'claim'});
+    const {bill_no, shop, shop_name, date, amount, points, capped, mode, claim_id, claim_token, receive_until} = body;
+    saveBill({bill_no, shop, shop_name, date, amount, points, capped, mode, card_id: claim_id, claim_id, claim_token, receive_until,
+              request: null, state: body.reward_received ? 'done' : body.receive_expired ? 'expired' : 'claim'});
   }
   function saveRequestBill(token, body) {
     if (body.status === 'claimed' && body.claim) { saveClaim(body.claim); return; }
@@ -1780,11 +1782,12 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
               state: body.status === 'rejected' ? 'rejected' : body.status === 'open' || body.status === 'approved' ? 'review' : 'report'});
   }
   function billState(bill) {
+    if (bill.state === 'claim' && bill.receive_until && Date.now() > Date.parse(bill.receive_until)) return 'expired';
     if (bill.state !== 'done') return bill.state;
     const cards = readStore(CONFIG.cups.cardsKey, {})[bill.card_id];
     return cards?.some(card => !card.opened) ? 'cards' : 'done';
   }
-  const STEP = {report: 1, review: 1, claim: 2, cards: 2, done: 3, rejected: 3};
+  const STEP = {report: 1, review: 1, claim: 2, cards: 2, done: 3, rejected: 3, expired: 3};
   function fillSteps(target, reached, tag) {
     target.replaceChildren(...[1, 2, 3].map(number => {
       const item = document.createElement(tag);
@@ -1805,20 +1808,22 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
     row.className = 'bill';
     left.append(span('no', bill.bill_no), span('meta', CONFIG.messages.billMeta
       .replace('{date}', shortDate.format(new Date(bill.date + CONFIG.dateSuffix))).replace('{shop}', bill.shop_name ?? '').trim()));
-    right.append(span('say ' + (kind === 'done' ? 't-done' : kind === 'rejected' ? 't-alert' : 't-todo'), CONFIG.messages['say_' + kind]));
-    if (kind !== 'rejected') { bar.setAttribute('aria-hidden', 'true'); fillSteps(bar, STEP[kind], 'i'); right.append(bar); }
+    right.append(span('say ' + (kind === 'done' ? 't-done' : kind === 'rejected' || kind === 'expired' ? 't-alert' : 't-todo'), CONFIG.messages['say_' + kind]));
+    if (kind !== 'rejected' && kind !== 'expired') { bar.setAttribute('aria-hidden', 'true'); fillSteps(bar, STEP[kind], 'i'); right.append(bar); }
     row.append(left, right);
     row.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>');
     row.addEventListener('click', () => openBill(bill, kind));
     return row;
   }
-  function rewardCard(billNo, points, open) {
+  function untilText(key, until) { return until ? CONFIG.messages[key].replace('{date}', shortDate.format(new Date(until))) : ''; }
+  function rewardCard(billNo, points, until, open) {
     const card = document.createElement('button'), text = document.createElement('span');
     const line = (tag, key, name, value) => { const node = document.createElement(tag); node.textContent = CONFIG.messages[key].replace(name, value); return node; };
     card.type = 'button';
     card.className = 'reward';
     card.innerHTML = $('light-cup').innerHTML;
     text.append(line('strong', 'reward', '{points}', numberFormat.format(points)), line('span', 'rewardBill', '{bill}', billNo));
+    if (until) { const last = document.createElement('span'); last.textContent = untilText('rewardUntil', until); text.append(last); }
     card.append(text, line('b', 'rewardGo', '', ''));
     card.addEventListener('click', open);
     return card;
@@ -1826,6 +1831,7 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
   function openBill(bill, kind) {
     if (state.busy) return;
     if (bill.request && kind !== 'claim' && kind !== 'done') { checkRequest(bill.request); return; }
+    if (kind === 'expired') { showError('receive_expired', {message: CONFIG.messages.receiveLapsed}); return; }
     showResult({...bill, reward_received: kind === 'claim' ? 0 : 1});
     const cards = readStore(CONFIG.cups.cardsKey, {})[bill.card_id];
     if (kind === 'cards') renderCards(bill.card_id, cards);
@@ -1833,7 +1839,7 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
   function renderTodo(shown = []) {
     const left = readBills().filter(bill => STEP[billState(bill)] < 3 && !shown.includes(billKey(bill)));
     const ready = left.filter(bill => billState(bill) === 'claim'), other = left.filter(bill => !ready.includes(bill));
-    $('rewards').replaceChildren(...ready.slice(0, CONFIG.bills.home).map(bill => rewardCard(bill.bill_no, bill.points, () => openBill(bill, 'claim'))));
+    $('rewards').replaceChildren(...ready.slice(0, CONFIG.bills.home).map(bill => rewardCard(bill.bill_no, bill.points, bill.receive_until, () => openBill(bill, 'claim'))));
     $('todo').hidden = !other.length;
     $('todo-title').textContent = CONFIG.messages.todoTitle.replace('{n}', other.length);
     $('todo-rows').replaceChildren(...other.slice(0, CONFIG.bills.home).map(billRow));
@@ -2333,6 +2339,7 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
   function showClaim(body) {
     if (!body.claim_id || !body.claim_token) throw new Error('claim');
     saveClaim(body);
+    if (body.receive_expired) { setBusy(false); showError('receive_expired', {message: CONFIG.messages.receiveLapsed}); return; }
     showResult(body);
   }
   function showResult(body) {
@@ -2349,6 +2356,7 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
     $('amount-value').textContent = CONFIG.messages.baht.replace('{amount}', moneyFormat.format(body.amount));
     $('result').classList.remove('cards');
     $('capped').hidden = !body.capped;
+    $('until').textContent = untilText('receiveUntil', body.receive_until);
     setReceived(!open);
     showIdentity();
     setBusy(false);
@@ -2358,6 +2366,7 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
   function setReceived(done) {
     $('line-link').hidden = done;
     $('line-note').hidden = done;
+    $('until').hidden = done || !$('until').textContent;
     $('received').hidden = !done;
     $('result-title').textContent = CONFIG.messages[done ? 'resultDone' : 'resultTitle'];
     $('result-cup').className = done ? 'joy' : 'in';
@@ -2371,6 +2380,7 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
         {method: 'POST', headers: {Authorization: 'Bearer ' + state.pending.token}});
       const body = await result.json();
       if (body.reason === 'already_received') { saveBill({...state.pending.bill, state: 'done'}); showError(body.reason); return; }
+      if (body.reason === 'receive_expired') { saveBill({...state.pending.bill, state: 'expired'}); showError(body.reason, body); return; }
       if (!result.ok || !body.ok) throw new Error('receive');
       saveBill({...state.pending.bill, card_id: state.pending.id, state: 'done'});
       const url = new URL(body.line_url);
@@ -2570,8 +2580,8 @@ y:w.alignmentPattern.y},bottomLeft:{x:f.x,y:f.y},dimension:w.dimension,topLeft:{
     for (const token of tokens) {
       try {
         const body = await fetchRequest(token);
-        if (body.status === 'claimed' && body.claim && !body.claim.reward_received) {
-          nodes.push(rewardCard(body.bill_no, body.claim.points, () => { forgetRequest(token); showClaim(body.claim); }));
+        if (body.status === 'claimed' && body.claim && !body.claim.reward_received && !body.claim.receive_expired) {
+          nodes.push(rewardCard(body.bill_no, body.claim.points, body.claim.receive_until, () => { forgetRequest(token); showClaim(body.claim); }));
           shown.push(billKey(body.claim));
         } else if (body.status === 'claimed' || body.status === 'rejected') {
           if (body.status === 'claimed') forgetRequest(token);

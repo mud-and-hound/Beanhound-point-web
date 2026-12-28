@@ -233,7 +233,7 @@ main{padding:4px 12px calc(112px + var(--b))}main>section{gap:16px}.paper,.panel
 #filter-form{padding:16px 16px 0}#filter-form>:not(.push){flex:1 1 100%;max-width:none;width:100%}.segments{flex-wrap:nowrap;overflow-x:auto}.segments button{flex:1 0 auto;height:44px;padding:0 12px}.custom>div{flex:1 1 100%}.date-trigger{width:100%}
 .report .metrics{margin:16px 16px 0}.metric{padding:12px 14px}.metric strong{font-size:26px}#report-body{padding:16px}.list-head{padding:18px 16px 12px}.list-body{padding:4px 12px 16px}.pagination p{flex:1}
 .per{margin-left:auto}.search>button,.search>button:hover:not(:disabled),.search>button:first-of-type{width:44px;height:44px;padding:14px}
-#crm-filters select,#crm-filters .pill{width:100%}.fields>div,.fields .grow{flex:1 1 100%;max-width:none}#crm-shop{max-width:none}.cups-fields>div,.cups-fields select{width:100%;max-width:none}.table-scroll:not(.cards) .cups-actions{flex-wrap:wrap}.view-tab[data-view-target=inbox] .name{font-size:0}.view-tab[data-view-target=inbox] .name::after{content:"ข้อเสนอแนะ";font-size:12px}.filter-more{width:100%}form:not(.open)>.more{display:none}#cups-bill-filters .filter-more{width:auto;flex:1}.day-pick{flex:1 1 100%}.day-pick label{flex:1;text-align:center}.day-pick :is(button,input){height:44px}.day-pick label{height:44px;line-height:44px}.pop{top:104px}
+#crm-filters select,#crm-filters .pill{width:100%}.fields>div,.fields .grow{flex:1 1 100%;max-width:none}#crm-shop{max-width:none}.cups-fields>div,.cups-fields select{width:100%;max-width:none}.table-scroll:not(.cards) .cups-actions{flex-wrap:wrap}.filter-more{width:100%}form:not(.open)>.more{display:none}#cups-bill-filters .filter-more{width:auto;flex:1}.day-pick{flex:1 1 100%}.day-pick label{flex:1;text-align:center}.day-pick :is(button,input){height:44px}.day-pick label{height:44px;line-height:44px}.pop{top:104px}
 .table-scroll{max-height:none;overflow:visible;border:0;border-radius:0}.table-scroll table,.table-scroll tbody{display:block}.table-scroll tbody{display:grid;gap:10px}.table-scroll thead{display:none}
 .table-scroll tbody tr,.table-scroll tbody tr:hover,.cards tbody tr,.cards tbody tr:hover{position:relative;display:grid;grid-auto-flow:dense;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;padding:16px;border-radius:18px;background:var(--card)}
 .table-scroll td{min-width:0;padding:0;border:0;overflow-wrap:anywhere}.table-scroll td[data-label]::before{content:attr(data-label);display:block;font-size:13px;color:var(--soft);font-weight:400}.table-scroll td:empty,.table-scroll td:has(>:is(.flags,.cups-row):empty),.table-scroll td.row-index{display:none}
@@ -243,13 +243,13 @@ main{padding:4px 12px calc(112px + var(--b))}main>section{gap:16px}.paper,.panel
 calendar-month::part(button){height:44px;block-size:44px}#date-calendar::part(button){height:44px}#status{bottom:calc(92px + var(--b))}.big{font-size:38px}.cups-block{padding:0}
 }
 @media(max-width:389px){.segments button{padding:0 6px;font-size:13px}}
-@media(max-width:359px){.view-tab,.view-tab[data-view-target=inbox] .name::after{font-size:10px}}
+@media(max-width:359px){.view-tab{font-size:11px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body class="stone signed-out">
 <header id="top" class="top"><svg class="logo" role="img" aria-label="Beanhound by Greyhound Café"><use href="../brand/logo.svg#logo"/></svg>
- <nav id="views" class="views" hidden data-copy-label="viewsLabel"><button type="button" class="view-tab" data-view-target="dashboard" aria-expanded="false"><span class="icon" data-icon="receipt" aria-hidden="true"></span><span class="name" data-copy="viewReports"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><button type="button" class="view-tab" data-view-target="crm" aria-expanded="false"><span class="icon" data-icon="crm" aria-hidden="true"></span><span class="name" data-copy="viewCrm"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><button type="button" class="view-tab" data-view-target="cups" aria-expanded="false"><span class="icon" data-icon="coffee" aria-hidden="true"></span><span class="name" data-copy="viewCups"></span><span class="badge-n" id="cups-req-count"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><button type="button" class="view-tab" data-view-target="inbox"><span class="icon" data-icon="feedback" aria-hidden="true"></span><span class="name" data-copy="viewInbox"></span></button></nav>
+ <nav id="views" class="views" hidden data-copy-label="viewsLabel"><button type="button" class="view-tab" data-view-target="bills" aria-expanded="false"><span class="icon" data-icon="receipt" aria-hidden="true"></span><span class="name" data-copy="viewBills"></span><span class="badge-n" id="cups-req-count"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><button type="button" class="view-tab" data-view-target="analysis" aria-expanded="false"><span class="icon" data-icon="crm" aria-hidden="true"></span><span class="name" data-copy="viewAnalysis"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><button type="button" class="view-tab" data-view-target="setup" aria-expanded="false"><span class="icon" data-icon="settings" aria-hidden="true"></span><span class="name" data-copy="viewSetup"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></nav>
  <div id="acct" class="bh-acct"><button type="button" id="account" aria-label="เมนูบัญชีแอดมิน" title="เมนูบัญชีแอดมิน" aria-expanded="false" aria-controls="account-menu"><span class="bh-pool" aria-hidden="true"><svg class="bh-spin" width="44" height="44" viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="22" fill="#f2f1ee"/><g class="bh-arms" stroke="#0e0e0f" stroke-width="2.6" stroke-linecap="round"><path d="M22 22C28 20 32 26 28 32C25 37 17 40 8 38"/><path d="M22 22C28 20 32 26 28 32C25 37 17 40 8 38" transform="rotate(120 22 22)"/><path d="M22 22C28 20 32 26 28 32C25 37 17 40 8 38" transform="rotate(240 22 22)"/></g></svg></span><span class="bh-pour" aria-hidden="true"></span><span class="bh-dot" aria-hidden="true"></span><span class="bh-dot" aria-hidden="true"></span><svg class="bh-cup" width="25" height="30" viewBox="0 0 84 100" fill="none" aria-hidden="true"><path class="bh-body" d="M14 26h56l-6 58a8 8 0 0 1-8 7H28a8 8 0 0 1-8-7z"/><g class="bh-lid"><rect x="18" y="6" width="48" height="14" rx="6"/><rect x="8" y="15" width="68" height="14" rx="7"/></g><g class="bh-face"><circle cx="32" cy="52" r="4.500"/><circle cx="52" cy="52" r="4.500"/><path d="M32 64q10 9 20 0" stroke-width="5" stroke-linecap="round"/></g></svg></button>
   <div id="account-menu" class="bh-panel" hidden><button id="feedback-open" type="button" data-copy="feedbackTitleShort" data-button-icon="feedback" aria-haspopup="dialog" aria-controls="feedback-dialog" hidden></button><hr><button id="logout" type="button" data-copy="logout" data-button-icon="logout" hidden></button></div></div>
 </header>
@@ -338,13 +338,20 @@ calendar-month::part(button){height:44px;block-size:44px}#date-calendar::part(bu
    <div id="cups-item-table" class="list-body"></div>
   </section>
  </div>
+ <div id="cups-pane-expiry" class="stack" data-cups-pane hidden>
+  <section class="panel"><h2 data-copy="expiryScanTitle"></h2><p class="panel-note" data-copy="expiryScanNote"></p>
+   <div class="cups-fields"><div><label for="cups-window" data-copy="cupsWindow"></label><select id="cups-window"></select></div></div>
+  </section>
+  <section class="panel"><h2 data-copy="expiryReceiveTitle"></h2><p class="panel-note" data-copy="expiryReceiveNote"></p>
+   <div class="cups-fields"><div><label for="cups-receive" data-copy="cupsReceive"></label><select id="cups-receive"></select></div></div>
+  </section>
+ </div>
  <div id="cups-pane-shops" class="stack" data-cups-pane hidden>
   <section class="panel"><h2 data-copy="cupsShopListTitle"></h2><p class="panel-note" data-copy="cupsShopListNote"></p><div id="cups-shop-table"></div></section>
   <section class="panel"><h2 data-copy="cupsRulesTitle"></h2><label class="cups-check"><input type="checkbox" id="cups-count-free"><span data-copy="cupsCountFree"></span></label><p class="panel-note" data-copy="cupsRulesNote"></p></section>
   <section class="panel"><h2 data-copy="cupsPointsTitle"></h2><p class="panel-note" data-copy="cupsPointsNote"></p>
    <fieldset><legend data-copy="cupsPointsShops"></legend><div id="cups-points-shops" class="cups-boxes"></div></fieldset>
    <div class="cups-fields">
-    <div><label for="cups-window" data-copy="cupsWindow"></label><select id="cups-window"></select></div>
     <div><label for="cups-daily" data-copy="cupsDaily"></label><input id="cups-daily" type="number" min="0" step="1" inputmode="numeric"></div>
     <label class="cups-check"><input type="checkbox" id="cups-delivery"><span data-copy="cupsDelivery"></span></label>
    </div>
@@ -482,7 +489,7 @@ const CONFIG = {
  statuses:{ok:'สแกนผ่าน / กลับมารับแต้ม',duplicate:'ใบเสร็จซ้ำ',bill_mismatch:'เลขบิลไม่ตรง',reprint:'ใบพิมพ์ซ้ำ',expired:'เกินเวลา',shop_closed:'สาขาปิดใช้งาน',unreadable:'อ่านไม่ได้',below_min:'ยอดไม่ถึง',no_link:'ไม่มีลิงก์รับแต้ม',rate_limited:'เกินจำนวนครั้ง',error:'ข้อผิดพลาด'},
  messages:{exportOpen:'Export',exportTitle:'ดาวน์โหลดรายงาน',exportHelp:'เลือกข้อมูลที่ต้องการในไฟล์ Excel โดยใช้ตัวกรองที่แสดงรายงานแล้ว',exportChoose:'รูปแบบข้อมูล',exportSummary:'สรุป · ตามหน้าเว็บ',exportDetail:'Detail · รายละเอียดทั้งหมด',exportSummaryHint:'{columns} คอลัมน์ตามตารางนี้ · ครบทุกรายการที่ตรงตัวกรอง',exportDetailHint:'{reports} รายงาน · ทุกคอลัมน์ แยกเป็นชีตในไฟล์เดียว',exportCancel:'ยกเลิก',dateHelp:'เลือกวันและเวลา (เวลาไทย) แล้วกดตกลงเพื่ออัปเดตรายงาน',datePending:'ยังไม่ได้ใช้วันเวลาที่เลือก กดตกลงเพื่อแสดงรายงาน หรือยกเลิกเพื่อใช้ค่าเดิม',dateConfirm:'ตกลงและแสดงรายงาน',dateCancel:'ยกเลิก',dateHour:'ชั่วโมง',dateMinute:'นาที',dateSecond:'วินาที',datePrevious:'เดือนก่อน',dateNext:'เดือนถัดไป',dateInvalidTime:'ระบุเวลาให้ครบ ชั่วโมง 0–23 และนาที/วินาที 0–59',dateUnavailable:'เปิดปฏิทินไม่ได้ กรุณารีเฟรชหน้าเว็บแล้วลองใหม่',reportReady:'อัปเดตรายงานแล้ว',reportUpdated:'อัปเดตรายงานตามช่วงเวลาที่เลือกแล้ว',close:'ปิด',retry:'ลองโหลดอีกครั้ง',reportRequired:'โหลดรายงานให้สำเร็จก่อนดาวน์โหลดข้อมูล',appliedRange:'ข้อมูลที่แสดง: {start} ถึง {end}',currentConfig:'ข้อมูลตั้งค่าปัจจุบัน',unknownColumn:'ข้อมูลเพิ่มเติม',lineMissing:'ยังไม่มีข้อมูล LINE',lineProfileMissing:'ยังไม่มีชื่อโปรไฟล์',lineId:'เลขไอดี LINE',customerPhone:'เบอร์',lineDetail:'ดูรายละเอียด LINE',deviceDetail:'ดูรายละเอียดอุปกรณ์ที่สแกน',deviceUnknown:'ไม่สามารถระบุอุปกรณ์ได้',deviceMissing:'ไม่มีข้อมูลอุปกรณ์',deviceSource:'ข้อมูลที่เบราว์เซอร์ส่งมา',sortHint:'กดเพื่อเรียง {column} {direction}',asc:'จากน้อยไปมาก',desc:'จากมากไปน้อย',brand:'BEANHOUND',byline:'by Greyhound Café · REPORTS',workspace:'BEANHOUND / REPORTS',loginTitle:'เข้าสู่ระบบแอดมิน',loginHint:'ดูรายงานการรับแต้มและประวัติการสแกน',username:'ชื่อบัญชี',password:'รหัสผ่าน',showPassword:'แสดง',hidePassword:'ซ่อน',login:'เข้าสู่ระบบ',logout:'ออกจากระบบ',reportTitle:'รายงานการรับแต้ม',intro:'ตรวจสอบใบเสร็จ การสแกน และแต้มในที่เดียว',dataset:'รายงาน',start:'ตั้งแต่ (เวลาไทย)',end:'ถึง (เวลาไทย)',shop:'สาขา',bill:'ค้นหาเลขใบเสร็จ',clear:'ล้าง',result:'สถานะ',search:'ค้นหา',clearFilters:'ล้างตัวกรอง',clearFiltersHint:'กลับเป็นวันนี้ และล้างสาขา เลขใบเสร็จ สถานะ และการเรียง',filtersReset:'ล้างตัวกรองแล้ว แสดงข้อมูลของวันนี้',claims:'ใบเสร็จผ่านการตรวจ',points:'แต้มที่คำนวณได้',scans:'จำนวนสแกน',duplicates:'สแกนซ้ำ',exportExcel:'ดาวน์โหลด Excel',empty:'ไม่พบข้อมูลตามตัวกรอง ลองเลือกช่วงเวลาอื่น',prev:'ก่อนหน้า',next:'ถัดไป',footer:'สถานะกดรับบันทึกการเปิด LINE ไม่ยืนยันว่าแต้มเข้าแล้ว • รายการเดิมที่ไม่มีเวลากดรับจะแสดงว่าไม่ทราบการกดรับ • Export เลือกแบบสรุปหรือ Detail ได้',all:'ทั้งหมด',detail:'ดูรายละเอียด',collapse:'ย่อรายละเอียด',loading:'กำลังโหลดข้อมูล…',exporting:'กำลังสร้างไฟล์รายงาน…',ready:'',error:'โหลดข้อมูลไม่ได้ กรุณาลองใหม่',required:'กรอกชื่อบัญชีและรหัสผ่านให้ครบ',invalidRange:'วันเวลาเริ่มต้นต้องไม่เกินวันเวลาสิ้นสุด กรุณาเลือกใหม่',session:'session หมดอายุ กรุณาเข้าสู่ระบบใหม่',loggedOut:'ออกจากระบบแล้ว',logoutOffline:'ออกจากระบบบนเครื่องนี้แล้ว แต่ติดต่อเซิร์ฟเวอร์ไม่ได้ session เดิมจะสิ้นสุดเมื่อหมดอายุ',saved:'ดาวน์โหลดรายงานแล้ว',rangeNote:'ยืนยันวันเวลา หรือเลือกสาขาและสถานะแล้วรายงานจะอัปเดตทันที • ค้นหาเลขใบเสร็จด้วยปุ่มค้นหาหรือ Enter',configNote:'ข้อมูลตั้งค่าปัจจุบัน ไม่ใช้ตัวกรองวันเวลา สาขา หรือเลขบิล',summaryNote:'สรุปธุรกรรมตามช่วงเวลา สาขา และเลขบิล ไม่จำกัดสถานะ',records:'{shown} จาก {count}',page:'หน้า {page} / {pages}',timezone:'เขตเวลา {zone}',caption:'กดหัวคอลัมน์เพื่อสลับการเรียง • เลื่อนซ้าย–ขวาเพื่อดูทุกคอลัมน์ • กดดูรายละเอียดสำหรับข้อมูลยาว • Export รวมทุกรายการที่ตรงตัวกรอง',ellipsis:'…',dash:'—',pageSize:'แสดง',pageSizeUnit:'รายการต่อหน้า',noScript:'กรุณาเปิด JavaScript เพื่อใช้งานรายงานแอดมิน'}
 };
-Object.assign(CONFIG.icons,{crm:'icons/crm.svg',upload:'icons/upload.svg',feedback:'icons/feedback.svg',pen:'icons/pen.svg',undo:'icons/undo.svg',image:'icons/image.svg',capture:'icons/capture.svg',customer:'icons/customer.svg',clock:'icons/clock.svg',coffee:'icons/coffee.svg',match:'icons/match.svg',warning:'icons/warning.svg',checklist:'icons/checklist.svg'});
+Object.assign(CONFIG.icons,{crm:'icons/crm.svg',upload:'icons/upload.svg',feedback:'icons/feedback.svg',pen:'icons/pen.svg',undo:'icons/undo.svg',image:'icons/image.svg',capture:'icons/capture.svg',customer:'icons/customer.svg',clock:'icons/clock.svg',coffee:'icons/coffee.svg',match:'icons/match.svg',settings:'icons/settings.svg',warning:'icons/warning.svg',checklist:'icons/checklist.svg'});
 CONFIG.crm={
  svgNs:'http://www.w3.org/2000/svg',
  chart:{height:220,minWidth:280,margin:{top:22,right:8,bottom:26,left:44},barMax:24,barRatio:0.7,radius:4,ticks:4,labelGap:46,labelOffset:16,tickGap:6,peakGap:6},
@@ -498,7 +505,7 @@ CONFIG.crm={
 CONFIG.crm.tabs={sales:'ยอดขาย',customers:'ลูกค้า LINE',match:'เทียบใบเสร็จ'};
 CONFIG.feedback={
  kinds:{fix:{label:'แก้ไข',hint:'มีจุดที่ทำงานผิด หรือแสดงผลไม่ถูก'},adjust:{label:'ปรับ',hint:'ใช้ได้แล้ว แต่อยากให้ปรับให้ดีขึ้น'},add:{label:'ต้องเพิ่ม',hint:'อยากได้ความสามารถหรือข้อมูลใหม่'}},
- topics:['รายงานรับแต้ม','ตัวกรองและช่วงวันที่','Export Excel','CRM · ยอดขายและเมนูขายดี','CRM · ลูกค้า LINE','CRM · เทียบข้อมูล POS และ LINE','อัปโหลดไฟล์','หน้าลูกค้าสแกนใบเสร็จ','อื่น ๆ'],
+ topics:['บิลและการรับแต้ม','ตัวกรองและช่วงวันที่','Export Excel','ยอดขายและเมนูขายดี','ลูกค้า LINE','เทียบใบเสร็จ','อัปโหลดไฟล์','ตั้งค่าหลังบ้าน','หน้าลูกค้าสแกนใบเสร็จ','อื่น ๆ'],
  statuses:{new:'ใหม่',seen:'รับทราบ',doing:'กำลังทำ',done:'เสร็จ'},
  maxImages:5,maxPx:2400,stroke:4,strokeRatio:0.004,arrowAngle:0.5,arrowScale:5,
  tools:{pen:'ปากกา',circle:'วงกลม',rect:'สี่เหลี่ยม',arrow:'ลูกศร'},
@@ -506,7 +513,10 @@ CONFIG.feedback={
  imageType:'image/png',
 };
 // Menu of each workspace: the first group is daily work, the second is set-up.
-CONFIG.menu={dashboard:[['claims','attempts','duplicates','people'],['shops','rules','tiers']],crm:[['sales','customers','match']],cups:[['bills','requests'],['items','shops']]};
+// Top menu by job, not by data source. Every entry is section:page; showView() opens the section.
+CONFIG.menu={bills:[['dashboard:claims','cups:bills','cups:requests'],['dashboard:attempts','dashboard:duplicates','people:people']],
+ analysis:[['crm:sales','crm:customers','crm:match']],
+ setup:[['cups:items','cups:expiry','cups:shops'],['dashboard:shops','dashboard:rules','dashboard:tiers'],['inbox:inbox']]};
 CONFIG.ranges={today:0,yesterday:1,week:6,month:29};
 CONFIG.lists={key:'beanhound.admin.per',first:'5',choices:['5','10','15','20','30','50','100','all']};
 CONFIG.toast={ok:4000,error:12000};
@@ -520,7 +530,7 @@ Object.assign(CONFIG.messages,{
 });
 Object.assign(CONFIG.messages,{
  moreReport:'วันที่ สาขา สถานะ',moreBills:'เลือกสาขา',moreItems:'ตัวกรองเพิ่มเติม',moreShops:'สาขา {picked} จาก {all}',pickAllShown:'เลือกทั้งหมดที่แสดง',
- viewsLabel:'เลือกพื้นที่ทำงาน',viewReports:'รายงานรับแต้ม',viewCrm:'CRM วิเคราะห์',viewInbox:'กล่องข้อเสนอแนะ',close:'ปิด',
+ viewsLabel:'เลือกพื้นที่ทำงาน',viewBills:'บิล',viewAnalysis:'วิเคราะห์ข้อมูล',viewSetup:'ตั้งค่าหลังบ้าน',viewInbox:'กล่องข้อเสนอแนะ',close:'ปิด',
  crmEyebrow:'CRM · วิเคราะห์ลูกค้าและยอดขาย',crmTitle:'ยอดขาย',crmIntro:'อัปโหลด Journal จาก CM POS และประวัติแต้มจาก LINE แล้วระบบจะสรุปเมนูขายดี ช่วงเวลา ลูกค้าที่กลับมาซ้ำ และตรวจว่าใบเสร็จในระบบตรงกับ POS และ LINE หรือไม่',
  dropTitle:'ลากไฟล์มาวางที่นี่ หรือกดเพื่อเลือกไฟล์',dropHint:'Journal (.xlsx) จาก CM POS หรือประวัติแต้มบัตร LINE (.csv) · เลือกหลายไฟล์พร้อมกันได้',dropButton:'เลือกไฟล์',
  uploadsTitle:'ไฟล์ที่นำเข้าแล้ว',uploadsNote:'อัปโหลดช่วงวันที่ซ้ำได้ ระบบจะแทนที่ข้อมูลช่วงนั้นด้วยไฟล์ใหม่ ไม่นับซ้ำ',uploadsEmpty:'ยังไม่มีไฟล์ อัปโหลด Journal เพื่อเริ่มวิเคราะห์',
@@ -547,7 +557,7 @@ Object.assign(CONFIG.messages,{
  annotateTitle:'วาด วง หรือชี้จุดบนรูป',annotateSave:'บันทึกรูป',annotateUndo:'ย้อนกลับ',annotateClear:'ล้างที่วาด',annotateColor:'สี {color}',imageTitle:'รูปที่แนบ',attachmentAlt:'รูปแนบที่ {n}',
 });
 CONFIG.cups={
- tabs:{bills:'บิลรายวัน',requests:'คำขอจากลูกค้า',items:'ตั้งค่าแก้ว',shops:'สาขาและการดึงข้อมูล'},
+ tabs:{bills:'บิลรายวัน',requests:'คำขอจากลูกค้า',items:'ตั้งค่าแก้ว',expiry:'วันหมดอายุ',shops:'สาขาและการดึงข้อมูล'},
  billFilters:{all:'ทั้งหมด',zero:'0 แก้ว',new:'ไอเท็มใหม่'},
  scopes:{sold:'ขายใน 30 วันล่าสุด',all:'ทุกรายการใน CM POS'},
  states:{all:'ทั้งหมด',review:'ควรตรวจ',new:'ไอเท็มใหม่',unset:'ยังไม่ได้ตั้ง (ใช้ค่าเริ่ม)',count:'นับเป็นแก้ว',nocount:'ไม่นับ'},
@@ -563,12 +573,12 @@ CONFIG.cups={
  reqWaits:{'':'พร้อมให้ลูกค้ารับ',not_found:'ยังไม่มีบิลใน Journal',new_item:'ตั้งค่าเมนูใหม่',mismatch:'รออนุมัติยอด',no_cups:'ไม่มีแก้ว'},
 };
 Object.assign(CONFIG.messages,{
- viewCups:'นับแก้ว',cupsEyebrow:'แต้มแบบนับแก้ว · ขั้นที่ 2 · ให้แต้มจริงเฉพาะสาขาที่ติ๊กไว้ในแท็บสาขา',cupsTitle:'บิลรายวัน',
+ cupsEyebrow:'แต้มแบบนับแก้ว · ขั้นที่ 2 · ให้แต้มจริงเฉพาะสาขาที่ติ๊กไว้ในหน้าสาขา',cupsTitle:'บิลรายวัน',
  cupsIntro:'ระบบดึงบิลจาก CM Web Report เอง (อ่านอย่างเดียว) แล้วนับแก้วตามตั้งค่าในหน้านี้ ใช้ตรวจว่าการนับถูกก่อนเปิดให้ลูกค้าได้แต้มตามแก้ว',
  cupsPull:'ดึงบิล',cupsPulling:'กำลังดึงบิลวันนี้จาก CM Web Report… (ประมาณ 20 วินาที)',cupsPulled:'ดึงแล้ว {bills} บิล จาก {shops} สาขา ใช้ {seconds} วินาที',
  cupsNoLogin:'ยังไม่ได้ตั้งรหัสบอท CM Web Report บนเครื่อง .88 จึงดึงเองไม่ได้',
  cupsLast:'ดึงล่าสุด {when} · {kind} วันที่ {date} · {bills} บิล',cupsLastFail:'ดึงล่าสุดไม่สำเร็จ {when}: {message}',cupsNever:'ยังไม่เคยดึงข้อมูล',
- cupsLoading:'กำลังโหลดข้อมูลนับแก้ว…',cupsTabsLabel:'เลือกหน้าย่อย',cupsTabBills:'บิลรายวัน',cupsTabItems:'ตั้งค่าแก้ว',cupsTabShops:'สาขาและการดึงข้อมูล',
+ cupsLoading:'กำลังโหลดข้อมูลบิล…',cupsTabsLabel:'เลือกหน้าย่อย',cupsTabBills:'บิลรายวัน',cupsTabItems:'ตั้งค่าแก้ว',cupsTabShops:'สาขาและการดึงข้อมูล',
  cupsDate:'วันที่บิล',cupsShops:'สาขา',cupsAll:'เลือกทั้งหมด',cupsNone:'ไม่เลือก',cupsShow:'แสดงบิล',
  cupsBillsTitle:'บิลและจำนวนแก้ว',cupsBillsNote:'กดที่บิลเพื่อดูว่าแต่ละบรรทัดนับหรือไม่นับเพราะอะไร',
  kpiCupBills:'บิล',kpiCups:'แก้วรวม',kpiCupAvg:'เฉลี่ยต่อบิล',kpiCupNew:'ไอเท็มใหม่',
@@ -598,9 +608,12 @@ Object.assign(CONFIG.messages,{
  colEmployee:'เลขพนักงาน',colPerson:'ชื่อ',colSeen:'เข้าล่าสุด',colManage:'จัดการ',staffPinSet:'ตั้งเมื่อ {when}',staffPinNone:'ยังไม่ตั้ง',
  staffClear:'ล้าง PIN',staffRemove:'เอาออก',staffClearAsk:'{who} จะออกจากระบบทุกเครื่อง และต้องตั้ง PIN ใหม่ ทำต่อไหม',staffRemoveAsk:'เอา {who} ออกจาก {shop} ไหม',
  staffCleared:'ล้าง PIN ของ {who} แล้ว',staffRemoved:'เอา {who} ออกแล้ว',
- cupsPointsShops:'สาขาที่ให้แต้มตามแก้ว',cupsWindow:'สแกนบิลย้อนหลังได้กี่วัน (นับจากเวลาในบิล)',cupsWindowDays:'{n} วัน',cupsWindowHours:'{n} ชั่วโมง',cupsWindowOff:'ไม่จำกัด',cupsWindowSaved:'บันทึกแล้ว: สแกนย้อนหลังได้ {window}',cupsDaily:'จำกัดบิลต่อบัญชี LINE ต่อวัน (0 = ไม่จำกัด)',
+ cupsPointsShops:'สาขาที่ให้แต้มตามแก้ว',expiryScanTitle:'ใบเสร็จที่ยังไม่ได้สแกน',expiryScanNote:'เกินกำหนดแล้วสแกนไม่ได้ คำขอที่แอดมินอนุมัติไม่ติดกำหนดนี้ เพราะความล่าช้ามาจากระบบ',
+ expiryReceiveTitle:'ใบที่สแกนแล้วแต่ยังไม่กดรับแต้ม',expiryReceiveNote:'วันสุดท้ายกดได้ถึงสิ้นวัน ลูกค้าจะเห็นวันที่ในหน้าสแกน มีผลทันทีกับใบที่สแกนค้างไว้แล้วด้วย ถ้าเพิ่มวัน ใบที่หมดอายุไปแล้วจะกดรับได้อีก',
+ cupsReceive:'ต้องกดรับแต้มภายใน (นับจากวันที่สแกน)',cupsReceiveOff:'ไม่หมดอายุ',cupsReceiveSaved:'บันทึกแล้ว: กดรับแต้มภายใน {days}',cupsReceiveNone:'บันทึกแล้ว: ใบที่สแกนแล้วไม่หมดอายุ',
+ cupsWindow:'สแกนได้ภายใน (นับจากเวลาในบิล)',cupsWindowDays:'{n} วัน',cupsWindowHours:'{n} ชั่วโมง',cupsWindowOff:'ไม่จำกัด',cupsWindowSaved:'บันทึกแล้ว: สแกนย้อนหลังได้ {window}',cupsDaily:'จำกัดบิลต่อบัญชี LINE ต่อวัน (0 = ไม่จำกัด)',
  cupsDelivery:'บิลเดลิเวอรี (Grab, LINE MAN, Robinhood) ได้แต้ม',
- cupsFieldsNote:'จำกัดต่อบัญชี LINE ใช้ได้เมื่อเปิด LINE Login เท่านั้น · คำขอที่แอดมินอนุมัติไม่ติดเวลาสแกน เพราะความล่าช้ามาจากระบบ',
+ cupsFieldsNote:'จำกัดต่อบัญชี LINE ใช้ได้เมื่อเปิด LINE Login เท่านั้น',
  cupsPointsSaved:'บันทึกแล้ว: {name}',cupsPointsOn:'สาขา {shop} ให้แต้มตามแก้วแล้ว',cupsPointsOff:'สาขา {shop} กลับไปให้แต้มตามยอดเงิน',
  cupsEditor:'ชื่อผู้แก้ไข',cupsEditorHint:'ชื่อจริงของคุณ',cupsNeedEditor:'กรุณาใส่ชื่อผู้แก้ไขก่อน',
  cupsReqScope:'แสดง',cupsReqTitle:'คำขอจากลูกค้า',cupsReqNote:'ลูกค้ากดแจ้งจากหน้าสแกน · คำขอเมนูใหม่จะผ่านเองเมื่อตั้งค่าเมนูแล้ว · ยอดไม่ตรงต้องอนุมัติหรือปฏิเสธ',
@@ -609,7 +622,7 @@ Object.assign(CONFIG.messages,{
  cupsReqApprove:'อนุมัติ (ให้แต้มตาม Journal)',cupsReqReject:'ปฏิเสธ',cupsReqNoteLabel:'เหตุผล (ถ้ามี)',cupsReqDone:'บันทึกคำขอ #{id} แล้ว: {status}',
  cupsReqAsked:'เมนูที่ลูกค้าแจ้ง',cupsReqSetBy:'ตั้งค่าโดย {editor} เมื่อ {when}',cupsReqNotSet:'ยังไม่ได้ตั้งค่า',
  colReqAt:'แจ้งเมื่อ',colReqKind:'เรื่อง',colReqStatus:'สถานะ',colReqWait:'รออะไร',colReqBy:'ผู้ตัดสิน',
- cupsBlockTitle:'มีเมนูใหม่ที่ลูกค้าแจ้งคำขอแต้ม',cupsBlockBody:'ต้องตั้งค่าเมนูเหล่านี้ก่อนจึงจะใช้หน้านับแก้วต่อได้ ระบบจะบันทึกชื่อผู้แก้ไขและเวลา แล้วลูกค้าจะรับแต้มของบิลนั้นได้ทันที',
+ cupsBlockTitle:'มีเมนูใหม่ที่ลูกค้าแจ้งคำขอแต้ม',cupsBlockBody:'ต้องตั้งค่าเมนูเหล่านี้ก่อนจึงจะใช้หน้านี้ต่อได้ ระบบจะบันทึกชื่อผู้แก้ไขและเวลา แล้วลูกค้าจะรับแต้มของบิลนั้นได้ทันที',
  cupsBlockDone:'ตั้งค่าเมนูใหม่ครบแล้ว',
  cupsLogTitle:'ประวัติการดึงข้อมูล',cupsLogNote:'อัตโนมัติ: Real Time ทุก 30 นาที 07:00–22:30 · ปิดวันของเมื่อวาน 05:30 ทุกวัน · รายการสินค้า วันจันทร์ 05:00 · รายการสินค้าในระบบ {items} รายการ (อัปเดต {when})',
  colAt:'เวลา',colPullKind:'ชนิด',colBillDate:'วันที่บิล',colShops:'สาขา',colBills:'บิล/รายการ',colSeconds:'วินาที',colResult:'ผล',colTrigger:'สั่งโดย',cupsOk:'สำเร็จ',cupsTableOf:'ตาราง: {name}',cupsFail:'ไม่สำเร็จ',
@@ -899,7 +912,7 @@ function showView(name,focus=true){
  if(state.busy&&focus)return;
  crm.view=name;
  document.querySelectorAll('[data-view]').forEach(section=>section.hidden=section.id!==name);
- document.querySelectorAll('[data-view-target]').forEach(tab=>tab.dataset.viewTarget===(name==='people'?'dashboard':name)?tab.setAttribute('aria-current','page'):tab.removeAttribute('aria-current'));
+ markTab();
  if(name==='crm'&&!crm.loaded)crmStart();else if(name==='crm')requestAnimationFrame(drawCharts);
  if(name==='inbox')loadInbox();
  if(name==='people')loadPeople();
@@ -1234,7 +1247,7 @@ async function sendFeedback(event){
  if(!topic){fbMessage(copy('fbNeedTopic'),true);$('fb-topic').focus();return;}
  if(!detail){fbMessage(copy('fbNeedDetail'),true);$('fb-detail').focus();return;}
  const form=new FormData();form.append('kind',kind);form.append('topic',topic);form.append('detail',detail);form.append('reporter',$('fb-reporter').value.trim());
- form.append('page',document.querySelector('[data-view-target][aria-current=page] .name')?.textContent||'');
+ form.append('page',[document.querySelector('[data-view-target][aria-current=page] .name')?.textContent,pageName(currentPage())].filter(Boolean).join(' · '));
  crm.attachments.forEach((attachment,index)=>form.append('image',attachment.blob,'image-'+(index+1)+'.png'));
  busy(true);fbMessage();const ready=dialogWait('feedback-dialog','waitSend');
  try{await api('/feedback',{method:'POST',body:form});ready();resetFeedback();$('feedback-dialog').close();status(copy('fbSent'));if(crm.view==='inbox'){busy(false);await loadInbox();}}
@@ -1338,7 +1351,7 @@ async function cupsStart(){
  try{
   await cupsMeta();if(generation!==cup.generation)return;
   cup.loaded=true;fillCupFilters();await loadCupBills();
-  await loadCupRequests();
+  await loadCupRequests();if(cup.tab==='items'&&!cup.items)await loadCupItems();
  }catch(error){cupsError(error);}
  finally{ready();}
 }
@@ -1354,7 +1367,7 @@ function renderCupsMeta(){
  $('cups-pull').disabled=!meta.login_ready;$('cups-pull').title=meta.login_ready?'':copy('cupsNoLogin');
  $('cups-count-free').checked=meta.settings.count_free;
  $('cups-delivery').checked=meta.settings.count_delivery;
- fillCupWindow(meta.settings.window_hours);$('cups-daily').value=meta.settings.daily_limit;
+ fillCupWindow(meta.settings.window_hours);fillCupReceive(meta.settings.receive_days||0);$('cups-daily').value=meta.settings.daily_limit;
  $('cups-req-count').textContent=meta.open_requests?number.format(meta.open_requests):'';
  $('cups-points-shops').replaceChildren(...meta.shops.filter(shop=>shop.active).map(shop=>{
   const box=node('input',{type:'checkbox',value:shop.shop_code,onchange:event=>setPointsShop(shop.shop_code,event.target)});
@@ -1369,6 +1382,16 @@ function fillCupWindow(hours){
  if(hours&&!values.includes(hours))values.push(hours);
  $('cups-window').replaceChildren(...[...values.sort((a,b)=>a-b),0].map(value=>option(value,cupWindowText(value))));
  $('cups-window').value=hours;
+}
+function fillCupReceive(days){
+ const values=Array.from({length:C.cupWindowDays},(_,i)=>i+1);if(days&&!values.includes(days))values.push(days);
+ $('cups-receive').replaceChildren(...[...values,0].map(value=>option(value,value?copy('cupsWindowDays',{n:value}):copy('cupsReceiveOff'))));
+ $('cups-receive').value=days;
+}
+async function saveCupReceive(){
+ const input=$('cups-receive');
+ try{const days=await saveCupSetting('receive_days',Number(input.value),'');status(days?copy('cupsReceiveSaved',{days:copy('cupsWindowDays',{n:days})}):copy('cupsReceiveNone'));}
+ catch(error){input.value=cup.meta.settings.receive_days||0;status(error.message,true);}
 }
 async function saveCupWindow(){
  const input=$('cups-window');
@@ -1711,7 +1734,7 @@ $('cups-req-close').addEventListener('click',()=>{$('cups-req-detail').hidden=tr
 for(const id of ['cups-editor','cups-block-editor'])$(id).addEventListener('input',keepEditor);
 try{$('cups-editor').value=$('cups-block-editor').value=localStorage.getItem(CU.editorKey)||'';}catch{}
 $('cups-delivery').addEventListener('change',async event=>{try{await saveCupSetting('count_delivery',event.target.checked,copy('cupsDelivery'));}catch(error){event.target.checked=!event.target.checked;status(error.message,true);}});
-$('cups-window').addEventListener('change',saveCupWindow);
+$('cups-window').addEventListener('change',saveCupWindow);$('cups-receive').addEventListener('change',saveCupReceive);
 $('cups-daily').addEventListener('change',event=>saveCupNumber(event.target,'daily_limit'));
 $('cups-bulk-no').addEventListener('click',()=>setCupItems([...cup.picked],false));
 $('cups-bulk-reset').addEventListener('click',()=>setCupItems([...cup.picked],null));
@@ -1791,16 +1814,22 @@ const TRIP={
  pour:'<svg class="bh-drop" width="14" height="18" viewBox="0 0 12 16" fill="none"><path d="M6 0C6 5 11 7.500 11 11a5 5 0 0 1-10 0C1 7.500 6 5 6 0z" fill="#f2f1ee" stroke="#0e0e0f" stroke-width="0.8"/></svg><span class="bh-stream"></span><span class="bh-dot"></span><span class="bh-dot"></span>'};
 const TICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>';
 const nav={open:null,timer:0},account=$('account'),phone=matchMedia('(max-width:700px)');
-const pageNames={dashboard:{...CONFIG.datasets,people:copy('peopleTitle')},crm:C.tabs,cups:CU.tabs},pageNow={dashboard:()=>crm.view==='people'?'people':$('kind').value,crm:()=>crm.tab,cups:()=>cup.tab};
-function openPage(view,page){
+const pageNames={dashboard:CONFIG.datasets,people:{people:copy('peopleTitle')},inbox:{inbox:copy('viewInbox')},crm:C.tabs,cups:CU.tabs};
+const pageNow={dashboard:()=>$('kind').value,people:()=>'people',inbox:()=>'inbox',crm:()=>crm.tab,cups:()=>cup.tab};
+function currentPage(){return crm.view+':'+pageNow[crm.view]();}
+function pageName(key){const [view,page]=key.split(':');return pageNames[view][page];}
+function markTab(){
+ const now=currentPage();
+ document.querySelectorAll('[data-view-target]').forEach(tab=>CONFIG.menu[tab.dataset.viewTarget].flat().includes(now)?tab.setAttribute('aria-current','page'):tab.removeAttribute('aria-current'));
+}
+function openPage(key){
  closeMenus();if(state.busy)return;
- if(page==='people'){showView('people');scrollTo(0,0);return;}
- const moved=crm.view!==view;
+ const [view,page]=key.split(':'),moved=crm.view!==view;
  if(view==='crm')showCrmTab(page);
  if(view==='cups')showCupTab(page);
  if(moved||view!=='dashboard')showView(view);
  if(view==='dashboard'&&$('kind').value!==page){$('kind').value=page;$('kind').dispatchEvent(new Event('change'));}
- scrollTo(0,0);
+ markTab();scrollTo(0,0);
 }
 function closeMenus(){
  clearTimeout(nav.timer);document.querySelectorAll('.drop-menu,.bh-trip').forEach(item=>item.remove());nav.open=null;
@@ -1808,16 +1837,16 @@ function closeMenus(){
  $('acct').classList.remove('bh-fly');
  if(!$('account-menu').hidden){$('account-menu').hidden=true;account.setAttribute('aria-expanded','false');$('acct').classList.remove('bh-in');$('acct').classList.add('bh-out');}
 }
-function menuItem(view,page){
- const button=node('button',{type:'button','aria-current':(crm.view===view||page==='people'&&crm.view===page)&&pageNow[view]()===page?'page':null,onclick:()=>openPage(view,page)},node('span',{text:pageNames[view][page]}));
- if(view==='cups'&&page==='requests'&&$('cups-req-count').textContent)button.append(node('span',{class:'badge-n',text:$('cups-req-count').textContent}));
+function menuItem(key){
+ const button=node('button',{type:'button','aria-current':currentPage()===key?'page':null,onclick:()=>openPage(key)},node('span',{text:pageName(key)}));
+ if(key==='cups:requests'&&$('cups-req-count').textContent)button.append(node('span',{class:'badge-n',text:$('cups-req-count').textContent}));
  button.insertAdjacentHTML('beforeend',TICK);return button;
 }
 function openMenu(tab){
  const view=tab.dataset.viewTarget,again=nav.open===view;closeMenus();if(again||state.busy)return;
  nav.open=view;
  const menu=node('div',{class:'drop-menu',role:'group','aria-label':tab.querySelector('.name').textContent});
- CONFIG.menu[view].forEach((group,index)=>{if(index)menu.append(node('hr'));menu.append(...group.map(page=>menuItem(view,page)));});
+ CONFIG.menu[view].forEach((group,index)=>{if(index)menu.append(node('hr'));menu.append(...group.map(menuItem));});
  const bar=$('top'),box=tab.getBoundingClientRect(),base=bar.getBoundingClientRect(),left=box.left-base.left,bottom=box.bottom-base.top,room=base.width;
  const dropX=Math.max(16,Math.min(left+box.width/2,room-16)),at=Math.min(left,room-272);
  Object.assign(menu.style,{top:bottom+6+'px',left:at+'px',transformOrigin:Math.max(16,Math.min(dropX-at,232))+'px 30px'});
@@ -1829,7 +1858,7 @@ function openMenu(tab){
   spot(TRIP.gate,Math.min(left+box.width+26,room-26),box.top-base.top+box.height/2);spot(TRIP.pour,dropX,bottom);show();
  },34);
 }
-document.querySelectorAll('[data-view-target]').forEach(tab=>tab.addEventListener('click',()=>{if(CONFIG.menu[tab.dataset.viewTarget])openMenu(tab);else{closeMenus();showView(tab.dataset.viewTarget);scrollTo(0,0);}}));
+document.querySelectorAll('[data-view-target]').forEach(tab=>tab.addEventListener('click',()=>openMenu(tab)));
 account.addEventListener('click',()=>{
  const open=$('account-menu').hidden;closeMenus();if(!open)return;
  $('account-menu').hidden=false;account.setAttribute('aria-expanded','true');$('acct').classList.remove('bh-out');$('acct').classList.add('bh-in');
