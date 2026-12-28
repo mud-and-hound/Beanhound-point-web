@@ -344,7 +344,7 @@ calendar-month::part(button){height:44px;block-size:44px}#date-calendar::part(bu
   <section class="panel"><h2 data-copy="cupsPointsTitle"></h2><p class="panel-note" data-copy="cupsPointsNote"></p>
    <fieldset><legend data-copy="cupsPointsShops"></legend><div id="cups-points-shops" class="cups-boxes"></div></fieldset>
    <div class="cups-fields">
-    <div><label for="cups-window" data-copy="cupsWindow"></label><input id="cups-window" type="number" min="0" step="1" inputmode="numeric"></div>
+    <div><label for="cups-window" data-copy="cupsWindow"></label><select id="cups-window"></select></div>
     <div><label for="cups-daily" data-copy="cupsDaily"></label><input id="cups-daily" type="number" min="0" step="1" inputmode="numeric"></div>
     <label class="cups-check"><input type="checkbox" id="cups-delivery"><span data-copy="cupsDelivery"></span></label>
    </div>
@@ -486,7 +486,7 @@ Object.assign(CONFIG.icons,{crm:'icons/crm.svg',upload:'icons/upload.svg',feedba
 CONFIG.crm={
  svgNs:'http://www.w3.org/2000/svg',
  chart:{height:220,minWidth:280,margin:{top:22,right:8,bottom:26,left:44},barMax:24,barRatio:0.7,radius:4,ticks:4,labelGap:46,labelOffset:16,tickGap:6,peakGap:6},
- percentDigits:1,averageDigits:1,customerIdChars:8,tipOffset:14,secondsPerMinute:60,msPerSecond:1000,
+ percentDigits:1,averageDigits:1,customerIdChars:8,tipOffset:14,secondsPerMinute:60,msPerSecond:1000,hoursPerDay:24,cupWindowDays:31,
  periods:{all:'ทั้งหมดที่มีข้อมูล',last7:'7 วันล่าสุดของข้อมูล',last30:'30 วันล่าสุดของข้อมูล'},lastDays:{last7:7,last30:30},
  weekdays:['จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์','อาทิตย์'],
  monthFormat:{month:'long',year:'numeric'},dayFormat:{day:'numeric',month:'short',year:'2-digit'},timeFormat:{dateStyle:'short',timeStyle:'short'},
@@ -598,7 +598,7 @@ Object.assign(CONFIG.messages,{
  colEmployee:'เลขพนักงาน',colPerson:'ชื่อ',colSeen:'เข้าล่าสุด',colManage:'จัดการ',staffPinSet:'ตั้งเมื่อ {when}',staffPinNone:'ยังไม่ตั้ง',
  staffClear:'ล้าง PIN',staffRemove:'เอาออก',staffClearAsk:'{who} จะออกจากระบบทุกเครื่อง และต้องตั้ง PIN ใหม่ ทำต่อไหม',staffRemoveAsk:'เอา {who} ออกจาก {shop} ไหม',
  staffCleared:'ล้าง PIN ของ {who} แล้ว',staffRemoved:'เอา {who} ออกแล้ว',
- cupsPointsShops:'สาขาที่ให้แต้มตามแก้ว',cupsWindow:'ต้องสแกนภายใน (ชั่วโมงหลังซื้อ, 0 = ไม่จำกัด)',cupsDaily:'จำกัดบิลต่อบัญชี LINE ต่อวัน (0 = ไม่จำกัด)',
+ cupsPointsShops:'สาขาที่ให้แต้มตามแก้ว',cupsWindow:'สแกนบิลย้อนหลังได้กี่วัน (นับจากเวลาในบิล)',cupsWindowDays:'{n} วัน',cupsWindowHours:'{n} ชั่วโมง',cupsWindowOff:'ไม่จำกัด',cupsWindowSaved:'บันทึกแล้ว: สแกนย้อนหลังได้ {window}',cupsDaily:'จำกัดบิลต่อบัญชี LINE ต่อวัน (0 = ไม่จำกัด)',
  cupsDelivery:'บิลเดลิเวอรี (Grab, LINE MAN, Robinhood) ได้แต้ม',
  cupsFieldsNote:'จำกัดต่อบัญชี LINE ใช้ได้เมื่อเปิด LINE Login เท่านั้น · คำขอที่แอดมินอนุมัติไม่ติดเวลาสแกน เพราะความล่าช้ามาจากระบบ',
  cupsPointsSaved:'บันทึกแล้ว: {name}',cupsPointsOn:'สาขา {shop} ให้แต้มตามแก้วแล้ว',cupsPointsOff:'สาขา {shop} กลับไปให้แต้มตามยอดเงิน',
@@ -1354,13 +1354,26 @@ function renderCupsMeta(){
  $('cups-pull').disabled=!meta.login_ready;$('cups-pull').title=meta.login_ready?'':copy('cupsNoLogin');
  $('cups-count-free').checked=meta.settings.count_free;
  $('cups-delivery').checked=meta.settings.count_delivery;
- $('cups-window').value=meta.settings.window_hours;$('cups-daily').value=meta.settings.daily_limit;
+ fillCupWindow(meta.settings.window_hours);$('cups-daily').value=meta.settings.daily_limit;
  $('cups-req-count').textContent=meta.open_requests?number.format(meta.open_requests):'';
  $('cups-points-shops').replaceChildren(...meta.shops.filter(shop=>shop.active).map(shop=>{
   const box=node('input',{type:'checkbox',value:shop.shop_code,onchange:event=>setPointsShop(shop.shop_code,event.target)});
   box.checked=meta.settings.points_shops.includes(shop.shop_code);
   return node('label',{class:'cups-check'},box,node('span',{text:shop.shop_code+' '+shop.shop_name}));}));
  renderCupShops();renderCupLog();
+}
+function cupWindowText(hours){return !hours?copy('cupsWindowOff'):hours%C.hoursPerDay?copy('cupsWindowHours',{n:hours}):copy('cupsWindowDays',{n:hours/C.hoursPerDay});}
+function fillCupWindow(hours){
+ // Stored in hours. The Journal is only fetched this many days back, so longer choices would not find the bill.
+ const values=Array.from({length:C.cupWindowDays},(_,i)=>(i+1)*C.hoursPerDay);
+ if(hours&&!values.includes(hours))values.push(hours);
+ $('cups-window').replaceChildren(...[...values.sort((a,b)=>a-b),0].map(value=>option(value,cupWindowText(value))));
+ $('cups-window').value=hours;
+}
+async function saveCupWindow(){
+ const input=$('cups-window');
+ try{const hours=await saveCupSetting('window_hours',Number(input.value),'');status(copy('cupsWindowSaved',{window:cupWindowText(hours)}));}
+ catch(error){input.value=cup.meta.settings.window_hours;status(error.message,true);}
 }
 function fillCupFilters(){
  const meta=cup.meta;
@@ -1698,7 +1711,7 @@ $('cups-req-close').addEventListener('click',()=>{$('cups-req-detail').hidden=tr
 for(const id of ['cups-editor','cups-block-editor'])$(id).addEventListener('input',keepEditor);
 try{$('cups-editor').value=$('cups-block-editor').value=localStorage.getItem(CU.editorKey)||'';}catch{}
 $('cups-delivery').addEventListener('change',async event=>{try{await saveCupSetting('count_delivery',event.target.checked,copy('cupsDelivery'));}catch(error){event.target.checked=!event.target.checked;status(error.message,true);}});
-$('cups-window').addEventListener('change',event=>saveCupNumber(event.target,'window_hours'));
+$('cups-window').addEventListener('change',saveCupWindow);
 $('cups-daily').addEventListener('change',event=>saveCupNumber(event.target,'daily_limit'));
 $('cups-bulk-no').addEventListener('click',()=>setCupItems([...cup.picked],false));
 $('cups-bulk-reset').addEventListener('click',()=>setCupItems([...cup.picked],null));
